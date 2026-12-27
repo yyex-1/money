@@ -1,4 +1,4 @@
-// 云备份：把六个存储键打包成一份快照 JSON。
+// 云备份：把八个存储键打包成一份快照 JSON。
 // 本机永远保留最近 3 份轮换快照（防手滑清除 / 数据写坏）；云端可选——
 // wx.cloud 可用才启用，没有云环境时接口全部优雅降级，不报错不打扰。
 // 纯函数尽量不碰 wx（pack / validate 可以单测），落盘与云操作用 Promise<{data, error}>。
@@ -10,7 +10,7 @@ const SNAPSHOT_VERSION = 1;
 const BACKUP_SLOTS = ['ledger:backup:v1:slot0', 'ledger:backup:v1:slot1', 'ledger:backup:v1:slot2'];
 const CLOUD_PATH = 'ledger-backup/latest.json';
 
-// 参与备份的全部键：流水、分类、预算、周期、目标、草稿
+// 参与备份的全部键：流水、分类、预算、周期、目标、草稿、账户基准、上次账户
 const BACKUP_KEYS = [
     STORAGE_KEYS.RECORDS,
     STORAGE_KEYS.CATEGORIES,
@@ -18,6 +18,8 @@ const BACKUP_KEYS = [
     STORAGE_KEYS.RECURRING,
     STORAGE_KEYS.GOALS,
     STORAGE_KEYS.DRAFT,
+    STORAGE_KEYS.ACCOUNT_BASELINE,
+    STORAGE_KEYS.ACCOUNT_LAST,
 ];
 
 /* ---------- 快照 ---------- */
@@ -51,7 +53,7 @@ function pack() {
     };
 }
 
-// 恢复前的形状校验：六个键全在、流水是数组。防呆但不做逐条校验（恢复后各 store 自己兜底）
+// 恢复前的形状校验：流水是数组。新增键允许缺失，以兼容旧版六键快照。
 function validateSnapshot(snapshot) {
     if (!snapshot || typeof snapshot !== 'object' || Array.isArray(snapshot)) {
         return { ok: false, reason: '快照内容不是合法对象' };

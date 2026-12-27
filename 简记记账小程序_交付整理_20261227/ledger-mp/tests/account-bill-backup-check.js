@@ -255,7 +255,10 @@ async function main() {
     check('通用 CSV 仍走原解析', gResult.format === 'generic' && gResult.valid.length === 1, true);
 
     /* ---------- 6. 备份：打包 / 轮换 / 恢复 ---------- */
-    check('备份键覆盖六个存储键', backup.BACKUP_KEYS.length === 6 && backup.BACKUP_KEYS[0] === STORAGE_KEYS.RECORDS, true);
+    check('备份键覆盖八个存储键', backup.BACKUP_KEYS.length === 8
+        && backup.BACKUP_KEYS[0] === STORAGE_KEYS.RECORDS
+        && backup.BACKUP_KEYS.indexOf(STORAGE_KEYS.ACCOUNT_BASELINE) !== -1
+        && backup.BACKUP_KEYS.indexOf(STORAGE_KEYS.ACCOUNT_LAST) !== -1, true);
 
     const snapshot = backup.pack();
     check('快照带版本与应用标识', snapshot.version === 1 && snapshot.app === 'ledger-mp', true);
