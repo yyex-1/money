@@ -1,0 +1,7 @@
+{
+  "appId": "com.yyex.jianji",
+  "appName": "简记",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#f8f8f8" }
+}

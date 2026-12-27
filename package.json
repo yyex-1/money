@@ -1,0 +1,20 @@
+{
+  "name": "jianji-ledger",
+  "version": "0.1.0",
+  "private": true,
+  "description": "简记 Android 第一轮：离线记账主线",
+  "scripts": {
+    "build": "node scripts/build-web.cjs",
+    "preview": "node scripts/preview.cjs",
+    "test": "node --test tests/mobile-core.test.cjs",
+    "android:sync": "npm run build && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.1",
+    "@capacitor/app": "8.0.1",
+    "@capacitor/core": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}

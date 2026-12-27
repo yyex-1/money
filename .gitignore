@@ -3,6 +3,11 @@ node_modules/
 .gradle/
 **/build/
 dist/
+.playwright-mcp/
+.validation/
+.tools/
+.npm-cache/
+artifacts/
 
 # Local editor and platform settings
 .idea/

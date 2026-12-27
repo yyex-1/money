@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f8f8f8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://localhost; object-src 'none'; base-uri 'self'">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>简记 · 记账</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">简记 · 本地记账</div>
+        <h1 id="page-title">明细</h1>
+      </div>
+      <button class="icon-button" id="quick-add" aria-label="记一笔">＋</button>
+    </header>
+
+    <section class="page page-active" data-page="home">
+      <div class="month-row">
+        <button class="text-button" id="prev-month">‹</button>
+        <strong id="month-label"></strong>
+        <button class="text-button" id="next-month">›</button>
+      </div>
+      <div class="hero-number"><span>本月支出</span><strong id="expense-total">¥0.00</strong></div>
+      <div class="summary-grid">
+        <div><span>收入</span><strong id="income-total">¥0.00</strong></div>
+        <div><span>结余</span><strong id="balance-total">¥0.00</strong></div>
+        <div><span>笔数</span><strong id="record-count">0</strong></div>
+      </div>
+      <div class="section-heading"><span>本月记录</span><span class="muted">点账单可编辑或删除</span></div>
+      <div id="record-list" class="record-list"></div>
+      <div id="empty-state" class="empty-state">还没有记录，先记一笔吧</div>
+    </section>
+
+    <section class="page" data-page="add">
+      <div class="form-card">
+        <button type="button" id="cancel-edit" class="link-button">返回明细</button>
+        <div class="segmented" id="type-switch">
+          <button data-type="expense" class="selected">支出</button>
+          <button data-type="income">收入</button>
+        </div>
+        <label class="amount-label">金额（元）<input id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off"></label>
+        <label>分类<select id="category"></select></label>
+        <label>账户<select id="account"></select></label>
+        <label>日期<input id="date" type="date"></label>
+        <label>备注<input id="note" maxlength="40" placeholder="可选"></label>
+        <button class="primary-button" id="save-record">保存这笔</button>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="page" data-page="stats">
+      <div class="stats-hero"><span id="stats-month"></span><span>所选月份结余</span><strong id="stats-balance">¥0.00</strong></div>
+      <div class="bar-chart" id="category-chart"></div>
+      <div class="section-heading"><span>分类构成</span></div>
+      <div id="category-list" class="category-list"></div>
+    </section>
+
+    <section class="page" data-page="mine">
+      <div class="profile-block"><div class="avatar">简</div><div><strong>我的账本</strong><span>离线记账，收支心中有数</span></div></div>
+      <div class="settings-list">
+        <div><span>记录总数</span><strong id="all-count">0</strong></div>
+        <div><span>数据存储</span><strong>本地</strong></div>
+        <div><span>当前版本</span><strong>第一轮 · 0.1.0</strong></div>
+      </div>
+      <p class="storage-note">账单保存在当前应用内。卸载应用或清除应用数据会删除本机账单。</p>
+    </section>
+
+    <nav class="tabbar" aria-label="主导航">
+      <button data-nav="home" class="active">明细</button>
+      <button data-nav="stats">统计</button>
+      <button data-nav="mine">我的</button>
+    </nav>
+  </main>
+  <dialog id="record-actions" aria-labelledby="record-dialog-title">
+    <h2 id="record-dialog-title">账单详情</h2>
+    <p id="record-detail"></p>
+    <button id="edit-record" class="primary-button">编辑这笔</button>
+    <button id="delete-record" class="danger-button">删除这笔</button>
+    <button id="close-actions" class="secondary-button">取消</button>
+    <p id="action-error" role="alert"></p>
+  </dialog>
+  <dialog id="confirm-delete" aria-labelledby="delete-title">
+    <h2 id="delete-title">删除这笔账单？</h2><p>删除后将同步更新明细和统计，无法撤销。</p>
+    <button id="confirm-delete-button" class="danger-button">确认删除</button>
+    <button id="cancel-delete" class="secondary-button">保留账单</button>
+  </dialog>
+  <p id="status-message" role="status" aria-live="polite" hidden></p>
+  <script src="core.bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
