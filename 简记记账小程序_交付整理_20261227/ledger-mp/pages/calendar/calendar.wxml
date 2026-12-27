@@ -1,0 +1,141 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg">
+    </view>
+
+    <nav-bar title="日历" showBack="{{true}}"></nav-bar>
+
+    <view class="month-bar {{animClass}} rd1">
+        <view class="month-nav" hover-class="month-nav-press" bind:tap="handlePrevMonth" bind:longpress="handleJumpPrevYear">
+            <text class="chev">‹</text>
+        </view>
+        <picker class="month-pick" mode="date" fields="month" value="{{month}}" end="{{maxMonth}}" bindchange="handlePickMonth">
+            <view class="month-pick-inner">
+                <text class="month-label">{{monthLabel}}</text>
+                <text class="month-caret">▾</text>
+            </view>
+        </picker>
+        <view class="month-nav {{nextDisabled ? 'month-nav-off' : ''}}" hover-class="month-nav-press" bind:tap="handleNextMonth" bind:longpress="handleJumpNextYear">
+            <text class="chev">›</text>
+        </view>
+        <view wx:if="{{!nextDisabled}}" class="month-today" hover-class="month-today-press" bind:tap="handleBackToday">
+            <text class="month-today-text">本月</text>
+        </view>
+    </view>
+
+    <scroll-view class="scroll" type="list" scroll-y="{{true}}">
+        <view class="inner">
+            <!-- 汇总压成两行：金额一行，密度注释一行。
+             * 这一页的主角是日历格，汇总不能比它更抢眼。 -->
+            <view class="sum {{animClass}} rd2">
+                <view class="sum-line">
+                    <text class="kicker">本月支出</text>
+                    <text class="sum-value num">¥{{summary.expenseText}}</text>
+                </view>
+                <text class="sum-side">共 {{summary.count}} 笔 · 记账 {{summary.activeDays}} 天 · 日均 ¥{{summary.avgText}}</text>
+            </view>
+
+            <!-- 日历格：满宽出血，7 列均分。
+             * 格子之间只有极浅的横线，唯一的颜色变化来自支出深浅。 -->
+            <view class="cal {{animClass}} rd3">
+                <view class="cal-week">
+                    <text class="cal-week-item" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+                </view>
+                <view class="cal-grid">
+                    <view
+                        class="cal-cell"
+                        wx:for="{{cells}}"
+                        wx:key="key"
+                        data-date="{{item.date}}"
+                        bind:tap="handlePickDay"
+                        hover-class="cal-cell-press"
+                    >
+                        <view class="cal-day lv{{item.level}} {{item.today ? 'is-today' : ''}} {{item.date === selectedDate ? 'is-picked' : ''}} {{item.inMonth ? '' : 'is-out'}}">
+                            <text class="cal-num num">{{item.day}}</text>
+                            <view wx:if="{{item.goal}}" class="cal-goal-dot"></view>
+                        </view>
+                        <text class="cal-amt {{item.inMonth ? '' : 'is-out'}}">{{item.amountText}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="cal-legend">
+                <text class="cal-legend-text">支出越深，这天花得越多；格下的红点是这天动了目标</text>
+                <view class="cal-legend-bar">
+                    <view class="cal-legend-dot lv1"></view>
+                    <view class="cal-legend-dot lv2"></view>
+                    <view class="cal-legend-dot lv3"></view>
+                    <view class="cal-legend-dot lv4"></view>
+                </view>
+            </view>
+
+            <!-- 与本月的目标：起始 / 到期 / 达成日在格子上留红点，这里可便捷删除 -->
+            <view wx:if="{{goalRows.length > 0}}" class="cal-goals {{animClass}} rd3">
+                <view class="cal-goals-head">
+                    <text class="kicker">这段日子的目标</text>
+                    <text class="cal-goals-sum num">{{goalRows.length}} 个</text>
+                </view>
+                <view class="cal-goal-row {{index === goalRows.length - 1 ? 'cal-goal-row-last' : ''}}" wx:for="{{goalRows}}" wx:key="id">
+                    <view class="cal-goal-main">
+                        <view class="cal-goal-title">
+                            <text class="cal-goal-name">{{item.title}}</text>
+                            <text class="cal-goal-state {{item.over ? '' : (item.done ? 'is-done' : (item.failed || item.ended ? 'is-fail' : ''))}}">{{item.stateText}}</text>
+                        </view>
+                        <text class="cal-goal-sub num">{{item.kindText}} · {{item.rangeText}}</text>
+                        <text class="cal-goal-sub num cal-goal-sub2">{{item.progressText}} · {{item.footText}}</text>
+                        <view wx:if="{{item.hasTarget}}" class="cal-goal-track">
+                            <view class="cal-goal-fill" style="width: {{item.barWidth}}; background: {{item.barColor}};"></view>
+                        </view>
+                    </view>
+                    <view class="cal-goal-del" hover-class="cal-goal-del-press" data-id="{{item.id}}" bind:tap="handleDeleteGoal">
+                        <text class="cal-goal-del-text">删除</text>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 当日记录：一条眉标 + 若干行，行间细线，没有卡 -->
+            <view wx:if="{{selectedDate}}" class="day-panel {{animClass}} rd4">
+                <view class="day-panel-head">
+                    <text class="kicker">{{selectedLabel}}</text>
+                    <text class="day-panel-sum num">{{selectedSummary}}</text>
+                </view>
+
+                <view wx:if="{{dayEvents.length > 0}}" class="day-goal-events">
+                    <view class="day-goal-event" wx:for="{{dayEvents}}" wx:key="key">
+                        <view class="day-goal-dot {{item.done ? 'is-done' : ''}}"></view>
+                        <text class="day-goal-text">{{item.text}}</text>
+                    </view>
+                </view>
+
+                <view wx:if="{{dayItems.length === 0}}" class="day-empty">
+                    <text class="day-empty-text">这天还没有记账</text>
+                    <view class="day-empty-btn" hover-class="day-empty-btn-press" bind:tap="handleAdd">
+                        <text class="day-empty-btn-text">记一笔</text>
+                    </view>
+                </view>
+
+                <view wx:else class="day-body">
+                    <view
+                        class="rec {{index === dayItems.length - 1 ? 'rec-last' : ''}}"
+                        wx:for="{{dayItems}}"
+                        wx:for-item="rec"
+                        wx:key="id"
+                        data-id="{{rec.id}}"
+                        bind:tap="handleOpenRecord"
+                        hover-class="rec-press"
+                    >
+                        <view class="rec-icon" style="background: {{rec.bgColor}};">
+                            <text class="rec-emoji">{{rec.icon}}</text>
+                        </view>
+                        <view class="rec-main">
+                            <text class="rec-name">{{rec.name}}</text>
+                            <text wx:if="{{rec.note !== ''}}" class="rec-note">{{rec.note}}</text>
+                        </view>
+                        <text class="rec-amount num {{rec.amountClass}}">{{rec.amountText}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="tab-space"></view>
+        </view>
+    </scroll-view>
+</view>

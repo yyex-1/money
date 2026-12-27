@@ -1,0 +1,291 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg">
+    </view>
+
+    <nav-bar title="{{mode === 'edit' ? '编辑记录' : '记一笔'}}" showBack="{{true}}"></nav-bar>
+
+    <!-- 支出 / 收入 / 转账：三个文字标签 + 选中项一条 2rpx 红线，
+     * 与统计页、年度页的切换同一套语言 -->
+    <view class="seg rise rd1">
+        <view class="seg-item {{segIndex === 0 ? 'seg-item-on' : ''}}" data-index="0" bind:tap="handleSegTap">
+            <text class="seg-text {{segIndex === 0 ? 'seg-text-on' : ''}}">支出</text>
+        </view>
+        <view class="seg-item {{segIndex === 1 ? 'seg-item-on' : ''}}" data-index="1" bind:tap="handleSegTap">
+            <text class="seg-text {{segIndex === 1 ? 'seg-text-on' : ''}}">收入</text>
+        </view>
+        <view class="seg-item {{segIndex === 2 ? 'seg-item-on' : ''}}" data-index="2" bind:tap="handleSegTap">
+            <text class="seg-text {{segIndex === 2 ? 'seg-text-on' : ''}}">转账</text>
+        </view>
+    </view>
+
+    <!-- 草稿恢复条：上次没记完的内容已自动填回表单 -->
+    <view wx:if="{{mode === 'create' && draftRestored}}" class="draft-banner rise rd1">
+        <text class="draft-banner-text">已恢复上次没记完的草稿</text>
+        <view class="draft-banner-clear" hover-class="draft-banner-clear-press" bind:tap="handleClearDraft">
+            <text class="draft-banner-clear-text">清除</text>
+        </view>
+    </view>
+
+    <!-- 一句话记账：不是卡片，是一条带下划线的输入行（转账用不上） -->
+    <view wx:if="{{mode === 'create' && type !== 'transfer'}}" class="smart rise rd2">
+        <view class="smart-row">
+            <text class="smart-spark">✨</text>
+            <input
+                class="smart-input"
+                value="{{smartText}}"
+                placeholder="一句话记账：昨天打车 25"
+                placeholder-class="smart-placeholder"
+                maxlength="40"
+                confirm-type="done"
+                adjust-position="{{false}}"
+                cursor-spacing="24"
+                bindinput="handleSmartInput"
+                bindconfirm="handleSmartParse"
+            />
+            <view class="smart-btn" hover-class="smart-btn-press" bind:tap="handleSmartParse">
+                <text class="smart-btn-text">识别</text>
+            </view>
+        </view>
+        <view wx:if="{{smartTip !== ''}}" class="smart-tip-row">
+            <text class="smart-tip {{smartTipType === 'err' ? 'smart-tip-err' : 'smart-tip-ok'}}">{{smartTip}}</text>
+        </view>
+    </view>
+
+    <view class="amount-area rise rd2">
+        <view wx:if="{{mode === 'edit'}}" class="del-btn" hover-class="del-btn-press" bind:tap="handleDelete">
+            <text class="del-text">删除</text>
+        </view>
+
+        <view class="amount-cat">
+            <block wx:if="{{type === 'transfer'}}">
+                <view class="amount-cat-icon" style="background: rgba(110, 110, 110, 0.16);">
+                    <text class="amount-cat-emoji">🔁</text>
+                </view>
+                <text class="amount-cat-name">账户间转账</text>
+            </block>
+            <block wx:else>
+                <view class="amount-cat-icon" style="background: {{currentCategoryBg}};">
+                    <text class="amount-cat-emoji">{{currentCategoryIcon}}</text>
+                </view>
+                <text class="amount-cat-name">{{currentCategoryName}}</text>
+            </block>
+        </view>
+
+        <view class="amount-row">
+            <text class="amount-symbol">¥</text>
+            <text class="amount-value num">{{amountText}}</text>
+            <view class="amount-caret"></view>
+            <view wx:if="{{amountText !== '0'}}" class="amount-clear" data-key="clear" bind:tap="handleKey" hover-class="amount-clear-press">
+                <text class="amount-clear-text">清空</text>
+            </view>
+        </view>
+
+        <text wx:if="{{errorText !== ''}}" class="amount-error">{{errorText}}</text>
+    </view>
+
+    <view class="meta rise rd3">
+        <!-- 账户：支出/收入选「从哪个账户花的」，转入 / 转出分开选 -->
+        <block wx:if="{{type !== 'transfer'}}">
+            <view class="meta-row meta-row-account">
+                <text class="meta-label">账户</text>
+                <view class="account-chips">
+                    <view
+                        wx:for="{{accounts}}"
+                        wx:key="id"
+                        class="account-chip {{account === item.id ? 'account-chip-on' : ''}}"
+                        data-id="{{item.id}}"
+                        bind:tap="handleAccountTap"
+                        hover-class="account-chip-press"
+                    >
+                        <view class="account-chip-badge" style="color: {{item.tone}}; background: {{item.toneBg}};"><text>{{item.badge}}</text></view>
+                        <text class="account-chip-text">{{item.name}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="hairline"></view>
+        </block>
+        <block wx:else>
+            <view class="meta-row meta-row-account">
+                <text class="meta-label">转出</text>
+                <view class="account-chips">
+                    <view
+                        wx:for="{{accounts}}"
+                        wx:key="id"
+                        class="account-chip {{accountFrom === item.id ? 'account-chip-on' : ''}}"
+                        data-id="{{item.id}}"
+                        bind:tap="handleFromTap"
+                        hover-class="account-chip-press"
+                    >
+                        <view class="account-chip-badge" style="color: {{item.tone}}; background: {{item.toneBg}};"><text>{{item.badge}}</text></view>
+                        <text class="account-chip-text">{{item.name}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="hairline"></view>
+            <view class="meta-row meta-row-account">
+                <text class="meta-label">转入</text>
+                <view class="account-chips">
+                    <view
+                        wx:for="{{accounts}}"
+                        wx:key="id"
+                        class="account-chip {{accountTo === item.id ? 'account-chip-on' : ''}}"
+                        data-id="{{item.id}}"
+                        bind:tap="handleToTap"
+                        hover-class="account-chip-press"
+                    >
+                        <view class="account-chip-badge" style="color: {{item.tone}}; background: {{item.toneBg}};"><text>{{item.badge}}</text></view>
+                        <text class="account-chip-text">{{item.name}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="hairline"></view>
+        </block>
+        <view class="meta-row">
+            <text class="meta-label">备注</text>
+            <input
+                class="meta-input"
+                value="{{note}}"
+                placeholder="写点什么"
+                placeholder-class="meta-placeholder"
+                maxlength="40"
+                confirm-type="done"
+                bindinput="handleNoteInput"
+            />
+        </view>
+        <view class="hairline"></view>
+        <picker mode="date" value="{{date}}" end="{{today}}" bindchange="handleDateChange">
+            <view class="meta-row">
+                <text class="meta-label">日期</text>
+                <text class="meta-value">{{dateLabel}}</text>
+                <text class="meta-arrow">›</text>
+            </view>
+        </picker>
+        <view wx:if="{{mode === 'create' && type !== 'transfer'}}" class="hairline"></view>
+        <view wx:if="{{mode === 'create' && type !== 'transfer'}}" class="meta-row">
+            <text class="meta-label">重复</text>
+            <text class="meta-repeat">每月 {{repeatDay}} 日自动记一笔</text>
+            <view class="toggle {{repeatMonthly ? 'toggle-on' : ''}}" hover-class="toggle-press" bind:tap="handleToggleRepeat">
+                <view class="toggle-knob {{repeatMonthly ? 'toggle-knob-on' : ''}}"></view>
+            </view>
+        </view>
+
+        <view wx:if="{{mode === 'create' && goalLine !== ''}}" class="hairline"></view>
+        <view wx:if="{{mode === 'create' && goalLine !== ''}}" class="meta-row">
+            <text class="meta-label">目标</text>
+            <text class="meta-goal">{{goalLine}}</text>
+        </view>
+
+        <view wx:if="{{mode === 'create' && type !== 'transfer'}}" class="hairline"></view>
+        <view wx:if="{{mode === 'create' && type !== 'transfer'}}" class="meta-row">
+            <text class="meta-label">草稿</text>
+            <text class="meta-draft-hint">{{hasDraft ? '已存草稿，下次进来自动恢复' : '没记完可以先存着'}}</text>
+            <view class="draft-btn" hover-class="draft-btn-press" bind:tap="handleSaveDraft">
+                <text class="draft-btn-text">存草稿</text>
+            </view>
+            <view wx:if="{{hasDraft}}" class="draft-btn" hover-class="draft-btn-press" bind:tap="handleClearDraft">
+                <text class="draft-btn-text draft-btn-clear-text">清除</text>
+            </view>
+        </view>
+    </view>
+
+    <scroll-view class="cat-scroll" type="list" scroll-y="{{true}}">
+        <view wx:if="{{type !== 'transfer'}}" class="cat-grid">
+            <view
+                class="cat-cell"
+                wx:for="{{categories}}"
+                wx:key="id"
+                data-id="{{item.id}}"
+                bind:tap="handlePickCategory"
+                hover-class="cat-cell-press"
+            >
+                <view class="cat-icon {{item.active ? 'cat-icon-on' : ''}}" style="background: {{item.bgColor}};">
+                    <text class="cat-emoji">{{item.icon}}</text>
+                </view>
+                <text class="cat-name {{item.active ? 'cat-name-on' : ''}}">{{item.name}}</text>
+            </view>
+
+            <view class="cat-cell" bind:tap="handleOpenCategories" hover-class="cat-cell-press">
+                <view class="cat-icon cat-icon-manage">
+                    <text class="cat-emoji">＋</text>
+                </view>
+                <text class="cat-name">管理</text>
+            </view>
+        </view>
+
+        <view wx:if="{{catEmpty}}" class="cat-empty">
+            <text class="cat-empty-text">该类型下还没有分类，点「管理」添加一个</text>
+        </view>
+
+        <view style="height: {{padExpanded ? '660rpx' : '60rpx'}};"></view>
+    </scroll-view>
+
+    <view class="pad-wrap {{padExpanded ? '' : 'pad-collapsed'}}">
+        <view class="pad-handle" bind:tap="handlePadToggle" hover-class="pad-handle-press">
+            <view class="pad-handle-bar"></view>
+        </view>
+        <view class="pad">
+        <!-- 键盘布局（对照 Bookkeeping）：0 键左侧小数点、右侧删除；
+         * 保存独立成通栏主色按钮，避免误触数字时蹭到保存 -->
+        <view class="pad-grid">
+            <view class="pad-row">
+                <view class="pad-key" data-key="1" bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">1</text>
+                </view>
+                <view class="pad-key" data-key="2" bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">2</text>
+                </view>
+                <view class="pad-key" data-key="3" bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">3</text>
+                </view>
+            </view>
+            <view class="pad-row">
+                <view class="pad-key" data-key="4" bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">4</text>
+                </view>
+                <view class="pad-key" data-key="5" bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">5</text>
+                </view>
+                <view class="pad-key" data-key="6" bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">6</text>
+                </view>
+            </view>
+            <view class="pad-row">
+                <view class="pad-key" data-key="7" bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">7</text>
+                </view>
+                <view class="pad-key" data-key="8" bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">8</text>
+                </view>
+                <view class="pad-key" data-key="9" bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">9</text>
+                </view>
+            </view>
+            <view class="pad-row">
+                <view class="pad-key" data-key="." bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">.</text>
+                </view>
+                <view class="pad-key" data-key="0" bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">0</text>
+                </view>
+                <view class="pad-key" data-key="del" bind:tap="handleKey" hover-class="pad-key-press">
+                    <text class="pad-key-text">⌫</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="pad-save" bind:tap="handleSave" hover-class="pad-save-press">
+            <text class="pad-save-text">{{saving ? '保存中' : '保存'}}</text>
+        </view>
+        </view>
+    </view>
+
+    <!-- 键盘收起后的迷你操作条：展开键盘 + 保存 -->
+    <view wx:if="{{!padExpanded}}" class="pad-mini rise">
+        <view class="pad-mini-open" hover-class="pad-mini-press" bind:tap="handlePadToggle">
+            <text class="pad-mini-open-text">︿ 展开键盘</text>
+        </view>
+        <view class="pad-mini-save" hover-class="pad-save-press" bind:tap="handleSave">
+            <text class="pad-save-text">{{saving ? '保存中' : '保存'}}</text>
+        </view>
+    </view>
+</view>

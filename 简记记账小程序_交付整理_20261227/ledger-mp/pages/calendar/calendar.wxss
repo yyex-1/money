@@ -1,0 +1,526 @@
+/* 日历页：杂志式。
+ * 主角是日历格本身——满宽出血、7 列均分，格线只画极浅的横线。
+ * 汇总被压成两行细字，当日记录是一条眉标 + 若干行，全部没有卡片。 */
+
+/* ———————— 刊头：月份 ———————— */
+.month-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 14rpx 48rpx 6rpx 4rpx;
+    flex-shrink: 0;
+}
+
+.month-nav {
+    width: 44rpx;
+    height: 60rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.month-nav-press {
+    opacity: 0.4;
+}
+
+.month-nav-off {
+    opacity: 0.2;
+}
+
+.chev {
+    font-size: 36rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    line-height: 36rpx;
+    margin-top: -4rpx;
+}
+
+.month-label {
+    font-size: 36rpx;
+    color: #323232;
+    color: var(--c-04);
+    letter-spacing: 3rpx;
+}
+
+.inner {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ———————— 汇总：两行细字 ———————— */
+.sum {
+    padding: 12rpx 48rpx 0 48rpx;
+}
+
+.sum-line {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.sum-value {
+    font-size: 40rpx;
+    line-height: 48rpx;
+    font-weight: 400;
+    letter-spacing: -1rpx;
+    color: #323232;
+    color: var(--c-04);
+    margin-left: 16rpx;
+}
+
+.sum-side {
+    display: block;
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-top: 10rpx;
+    letter-spacing: 0.5rpx;
+}
+
+/* ———————— 日历格：通栏 ———————— */
+.cal {
+    margin-top: 40rpx;
+    display: flex;
+    flex-direction: column;
+}
+
+.cal-week {
+    display: flex;
+    flex-direction: row;
+    padding: 0 0 10rpx 0;
+}
+
+.cal-week-item {
+    width: 14.2857%;
+    text-align: center;
+    font-size: 19rpx;
+    color: #9A9A9A;
+    color: var(--c-39);
+    letter-spacing: 1rpx;
+}
+
+.cal-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.cal-cell {
+    width: 14.2857%;
+    height: 96rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.cal-cell-press {
+    background: rgba(50,50,50, 0.05);
+    background: var(--c-24);
+}
+
+/* 日号是一个 58rpx 的圆：不选中时无底色，有支出时才着色 */
+.cal-day {
+    position: relative;
+    width: 58rpx;
+    height: 58rpx;
+    border-radius: 29rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(212,60,51, 0);
+    background: var(--c-41);
+}
+
+.cal-num {
+    font-size: 25rpx;
+    font-weight: 500;
+    color: #4A4A4A;
+    color: var(--c-09);
+}
+
+/* 支出强度四档：越深花得越多 */
+.lv1 { background: rgba(212,60,51, 0.14);
+    background: var(--c-28); }
+.lv2 { background: rgba(212,60,51, 0.28);
+    background: var(--c-42); }
+.lv3 { background: rgba(212,60,51, 0.44);
+    background: var(--c-43); }
+.lv4 { background: #D43C33;
+    background: var(--c-08); }
+
+.cal-day.lv4 .cal-num {
+    color: #FFFFFF;
+}
+
+.cal-day.lv3 .cal-num {
+    color: #1E1E1E;
+    color: var(--c-44);
+}
+
+/* 今天：一圈描边，和「选中」区分开（选中是实心） */
+.is-today {
+    border: 2rpx solid rgba(212,60,51, 0.55);
+}
+
+/* 选中：实心红压过其它状态 */
+.is-picked {
+    background: #D43C33;
+    background: var(--c-45);
+    border: 2rpx solid #D43C33;
+}
+
+.cal-day.is-picked .cal-num {
+    color: #FFFFFF;
+}
+
+.is-out .cal-num {
+    color: #C8C8C8;
+    color: var(--c-46);
+}
+
+.cal-amt {
+    font-size: 16rpx;
+    color: #6E6E6E;
+    color: var(--c-38);
+    line-height: 22rpx;
+    height: 22rpx;
+    margin-top: 2rpx;
+}
+
+.cal-amt.is-out {
+    color: #E0E0E0;
+    color: var(--c-47);
+}
+
+/* 图例：一行小字 + 四个色阶点 */
+.cal-legend {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16rpx 48rpx 0 48rpx;
+}
+
+.cal-legend-text {
+    font-size: 19rpx;
+    color: #9A9A9A;
+    color: var(--c-48);
+}
+
+.cal-legend-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.cal-legend-dot {
+    width: 14rpx;
+    height: 14rpx;
+    border-radius: 7rpx;
+    margin-left: 6rpx;
+}
+
+/* ———————— 当日记录 ———————— */
+.day-panel {
+    margin-top: 64rpx;
+    display: flex;
+    flex-direction: column;
+}
+
+.day-panel-head {
+    padding: 0 48rpx 10rpx 48rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.day-panel-sum {
+    font-size: 21rpx;
+    color: #6E6E6E;
+    color: var(--c-38);
+}
+
+.day-body {
+    display: flex;
+    flex-direction: column;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.day-empty {
+    padding: 28rpx 48rpx 32rpx 48rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.day-empty-text {
+    font-size: 22rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+}
+
+/* 空日期的「记一笔」：文字 + 下划线，不用胶囊 */
+.day-empty-btn {
+    padding: 8rpx 0;
+    border-bottom: 2rpx solid #D43C33;
+    border-bottom: 2rpx solid var(--c-08);
+}
+
+.day-empty-btn-press {
+    opacity: 0.6;
+}
+
+.day-empty-btn-text {
+    font-size: 22rpx;
+    color: #D43C33;
+    color: var(--c-45);
+    letter-spacing: 2rpx;
+}
+
+/* 记录行（与明细页同一套尺码） */
+.rec {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 48rpx;
+    height: 108rpx;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.rec-last {
+    border-bottom: 0;
+}
+
+.rec-press {
+    background: rgba(50,50,50, 0.05);
+    background: var(--c-24);
+}
+
+.rec-icon {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rec-emoji {
+    font-size: 28rpx;
+    line-height: 32rpx;
+}
+
+.rec-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding-left: 22rpx;
+}
+
+.rec-name {
+    font-size: 27rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.rec-note {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    margin-top: 3rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.rec-amount {
+    font-size: 32rpx;
+    margin-left: 14rpx;
+    font-weight: 500;
+}
+
+.amount-out {
+    color: #4A4A4A;
+    color: var(--c-09);
+}
+
+.amount-in {
+    color: #2E9E77;
+    color: var(--c-49);
+}
+
+/* ———————— 目标：格上红点 + 目标列表（可便捷删除） ———————— */
+
+/* 日期格里的目标圆点：格底居中一个 8rpx 红点 */
+.cal-goal-dot {
+    width: 8rpx;
+    height: 8rpx;
+    border-radius: 4rpx;
+    background: #D43C33;
+    background: var(--c-08);
+    position: absolute;
+    left: 50%;
+    bottom: 4rpx;
+    margin-left: -4rpx;
+}
+
+/* 本月目标列表 */
+.cal-goals {
+    margin-top: 44rpx;
+    padding: 0 48rpx;
+}
+
+.cal-goals-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    padding-bottom: 8rpx;
+}
+
+.cal-goals-sum {
+    font-size: 24rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: auto;
+}
+
+.cal-goal-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 24rpx 0 22rpx 0;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.cal-goal-row-last {
+    border-bottom-width: 0;
+}
+
+.cal-goal-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.cal-goal-title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.cal-goal-name {
+    font-size: 28rpx;
+    font-weight: 500;
+    color: #323232;
+    color: var(--c-04);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.cal-goal-state {
+    font-size: 22rpx;
+    color: #D43C33;
+    color: var(--c-08);
+    margin-left: 14rpx;
+    flex-shrink: 0;
+}
+
+.cal-goal-state.is-done {
+    color: #2E9E77;
+    color: var(--c-18);
+}
+
+.cal-goal-state.is-fail {
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.cal-goal-sub {
+    display: block;
+    font-size: 24rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-top: 8rpx;
+    letter-spacing: 0.5rpx;
+}
+
+.cal-goal-track {
+    margin-top: 12rpx;
+    height: 6rpx;
+    background: rgba(50,50,50, 0.06);
+    background: var(--c-54);
+    overflow: hidden;
+}
+
+.cal-goal-fill {
+    height: 6rpx;
+}
+
+.cal-goal-del {
+    flex-shrink: 0;
+    margin-left: 20rpx;
+    padding: 8rpx 18rpx;
+}
+
+.cal-goal-del-press {
+    opacity: 0.55;
+}
+
+.cal-goal-del-text {
+    font-size: 24rpx;
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+/* 当日目标事件：设立 / 达成各一行，绿点代表达成 */
+.day-goal-events {
+    padding: 6rpx 0 10rpx 0;
+}
+
+.day-goal-event {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 10rpx 0;
+}
+
+.day-goal-dot {
+    width: 12rpx;
+    height: 12rpx;
+    border-radius: 6rpx;
+    background: #D43C33;
+    background: var(--c-08);
+    margin-right: 16rpx;
+    flex-shrink: 0;
+}
+
+.day-goal-dot.is-done {
+    background: #2E9E77;
+    background: var(--c-18);
+}
+
+.day-goal-text {
+    font-size: 24rpx;
+    line-height: 32rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+}
+
+/* 目标第二行：区间与进度分两行，跨年目标也不挤 */
+.cal-goal-sub2 {
+    margin-top: 4rpx;
+}

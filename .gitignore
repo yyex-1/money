@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+.gradle/
+**/build/
+dist/
+
+# Local editor and platform settings
+.idea/
+.vscode/
+**/project.private.config.json
+**/.cloudbase/
+local.properties
+.DS_Store
+Thumbs.db
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Keep large deliverables in the final submission directory, outside Git
+*.apk
+*.aab
+*.mp4
+*.mov
+*.zip

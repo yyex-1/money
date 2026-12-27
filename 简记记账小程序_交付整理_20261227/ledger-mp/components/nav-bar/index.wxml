@@ -1,0 +1,10 @@
+<view class="nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-row" style="height: {{navBarHeight}}px; padding-left: {{sideGap}}px; padding-right: {{sideGap}}px;">
+        <view wx:if="{{showBack}}" class="nav-back" hover-class="nav-back-press" bind:tap="handleBack">
+            <text class="nav-back-icon">‹</text>
+        </view>
+        <view class="nav-center">
+            <text class="nav-title">{{title}}</text>
+        </view>
+    </view>
+</view>

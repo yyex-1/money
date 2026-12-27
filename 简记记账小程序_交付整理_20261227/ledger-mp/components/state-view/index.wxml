@@ -1,0 +1,14 @@
+<view class="state">
+    <view class="state-badge">
+        <view wx:if="{{state === 'loading'}}" class="spinner"></view>
+        <text wx:elif="{{state === 'error'}}" class="state-emoji">!</text>
+        <text wx:else class="state-emoji">—</text>
+    </view>
+
+    <text class="state-title">{{title === '' ? (state === 'error' ? '加载失败' : (state === 'empty' ? '还没有数据' : '加载中…')) : title}}</text>
+    <text wx:if="{{desc !== ''}}" class="state-desc">{{desc}}</text>
+
+    <view wx:if="{{state === 'error' || showAction}}" class="state-btn" hover-class="state-btn-press" bind:tap="handleAction">
+        <text class="state-btn-text">{{actionText}}</text>
+    </view>
+</view>

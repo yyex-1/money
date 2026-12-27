@@ -1,0 +1,371 @@
+/* 分类管理：杂志式。
+ * 切换是文字 tab，列表是通栏表格，行尾操作是纯文字（不再是小胶囊），
+ * 底部只有一个通栏主按钮——整页只有两处红色：选中 tab 的下划线、主按钮。 */
+
+/* 页头：分类总数。列表页也要有一个先看得见的数字 */
+.page-head {
+    padding: 22rpx 48rpx 8rpx 48rpx;
+    flex-shrink: 0;
+}
+
+.head-line {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    margin-top: 2rpx;
+}
+
+.head-count {
+    font-size: 64rpx;
+    line-height: 70rpx;
+    font-weight: 300;
+    letter-spacing: -2rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.head-unit {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: 8rpx;
+    letter-spacing: 1rpx;
+}
+
+.seg {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 14rpx 48rpx 0 48rpx;
+    flex-shrink: 0;
+}
+
+.seg-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rpx 30rpx 12rpx 0;
+    margin-right: 14rpx;
+    border-bottom: 2rpx solid rgba(212,60,51, 0);
+    border-bottom: 2rpx solid var(--c-41);
+}
+
+.seg-text {
+    font-size: 23rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 3rpx;
+}
+
+.seg-text-on {
+    color: #323232;
+    color: var(--c-04);
+}
+
+.seg-item-on {
+    border-bottom: 2rpx solid #D43C33;
+    border-bottom: 2rpx solid var(--c-08);
+}
+
+.content {
+    padding: 0;
+}
+
+.list-card {
+    margin-top: 28rpx;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 48rpx;
+    height: 112rpx;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.row-last {
+    border-bottom: 0;
+}
+
+.row-icon {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.row-emoji {
+    font-size: 28rpx;
+    line-height: 32rpx;
+}
+
+.row-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding-left: 22rpx;
+}
+
+.row-name {
+    font-size: 28rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.row-name-off {
+    color: #C8C8C8;
+    color: var(--c-30);
+}
+
+.row-badge {
+    font-size: 19rpx;
+    color: #C8C8C8;
+    color: var(--c-30);
+    margin-top: 6rpx;
+}
+
+/* 行尾操作：纯文字，只有字色不同。胶囊按钮会把表格切碎 */
+.row-btn {
+    padding: 12rpx 0 12rpx 26rpx;
+    margin-left: 0;
+}
+
+.row-btn-press {
+    opacity: 0.45;
+}
+
+.row-btn-text {
+    font-size: 22rpx;
+    color: #6E6E6E;
+    color: var(--c-10);
+    letter-spacing: 1rpx;
+}
+
+.row-btn-text-danger {
+    font-size: 22rpx;
+    color: #D43C33;
+    color: var(--c-19);
+    letter-spacing: 1rpx;
+}
+
+.hint {
+    display: block;
+    font-size: 20rpx;
+    line-height: 32rpx;
+    color: #C8C8C8;
+    color: var(--c-30);
+    padding: 24rpx 48rpx 0 48rpx;
+}
+
+.bottom-space {
+    height: 40rpx;
+}
+
+/* 底部：通栏主按钮，不做圆角，贴住屏幕边。
+ * 底色保持透明，让页面的 #F8F8F8 一直延到屏底，不会出现一条白色横带。 */
+.bottom-bar {
+    padding: 0 0 env(safe-area-inset-bottom) 0;
+    flex-shrink: 0;
+    background: transparent;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.add-btn {
+    height: 104rpx;
+    background: #D43C33;
+    background: var(--c-08);
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-btn-press {
+    opacity: 0.86;
+}
+
+.add-btn-text {
+    font-size: 27rpx;
+    color: #FFFFFF;
+    letter-spacing: 4rpx;
+}
+
+/* 底部弹层 */
+.sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.sheet-mask {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: rgba(18,18,18, 0.34);
+    background: var(--c-51);
+    animation: sheet-fade 200ms ease-out;
+}
+
+.sheet-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.94);
+    background: var(--c-52);
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-25);
+    border-radius: 24rpx 24rpx 0 0;
+    padding: 26rpx 30rpx calc(28rpx + env(safe-area-inset-bottom)) 30rpx;
+    animation: sheet-up 260ms ease-out;
+}
+
+.sheet-head {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 22rpx;
+}
+
+.sheet-title {
+    font-size: 30rpx;
+    font-weight: bold;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.sheet-cancel {
+    font-size: 26rpx;
+    color: #D43C33;
+    color: var(--c-08);
+}
+
+.sheet-preview {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: rgba(50,50,50, 0.10);
+    background: var(--c-07);
+    border-radius: 24rpx;
+    padding: 14rpx 20rpx;
+}
+
+.sheet-icon {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 16rpx;
+    background: rgba(255, 255, 255, 0.9);
+    background: var(--c-36);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sheet-icon-emoji {
+    font-size: 34rpx;
+    line-height: 38rpx;
+}
+
+.sheet-input {
+    flex: 1;
+    font-size: 28rpx;
+    color: #323232;
+    color: var(--c-04);
+    padding-left: 18rpx;
+}
+
+.sheet-placeholder {
+    color: #9A9A9A;
+    color: var(--c-16);
+    font-size: 27rpx;
+}
+
+.sheet-icons {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 16rpx 0 4rpx 0;
+}
+
+.sheet-icon-cell {
+    width: 14.28%;
+    height: 84rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16rpx;
+    border: 2rpx solid transparent;
+}
+
+.sheet-icon-on {
+    border: 2rpx solid #D43C33;
+    background: rgba(212,60,51, 0.10);
+    background: var(--c-53);
+}
+
+.sheet-icon-cell-emoji {
+    font-size: 36rpx;
+    line-height: 40rpx;
+}
+
+.sheet-error {
+    display: block;
+    font-size: 22rpx;
+    color: #D43C33;
+    color: var(--c-19);
+    padding: 10rpx 4rpx 0 4rpx;
+}
+
+.sheet-save {
+    margin-top: 22rpx;
+    height: 92rpx;
+    border-radius: 46rpx;
+    background: #D43C33;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sheet-save-press {
+    opacity: 0.86;
+}
+
+.sheet-save-text {
+    font-size: 29rpx;
+    color: #FFFFFF;
+    font-weight: bold;
+    letter-spacing: 2rpx;
+}
+
+@keyframes sheet-up {
+    from {
+        transform: translateY(100%);
+    }
+    to {
+        transform: translateY(0%);
+    }
+}
+
+@keyframes sheet-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}

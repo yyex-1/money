@@ -1,0 +1,55 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg"></view>
+
+    <nav-bar title="账户余额设置" showBack="{{true}}"></nav-bar>
+
+    <scroll-view class="scroll" type="list" scroll-y="{{true}}">
+        <view class="content">
+            <view class="intro">
+                <text class="kicker">设置当前余额</text>
+                <text class="intro-lead">现在实际有多少钱？</text>
+                <text class="intro-text">填一次，之后记账自动增减；留空的账户保持原值，不会清零。</text>
+            </view>
+
+            <view class="rows">
+                <view class="row {{item.focus ? 'row-focus' : ''}}" wx:for="{{rows}}" wx:key="id">
+                    <view class="row-head">
+                        <view class="row-badge" style="color: {{item.tone}}; background: {{item.toneBg}};"><text>{{item.badge}}</text></view>
+                        <view class="row-title">
+                            <text class="row-name">{{item.name}}</text>
+                            <text class="row-sub">{{item.hasBaseline ? '当前余额' : '尚未设置'}}</text>
+                        </view>
+                        <text class="row-current num">¥{{item.balanceText}}</text>
+                    </view>
+
+                    <view class="field {{item.error !== '' ? 'field-error' : ''}}">
+                        <view class="sign {{item.negative ? 'sign-minus' : ''}}" data-id="{{item.id}}" bind:tap="handleSignTap"><text>{{item.negative ? '−' : '+'}}</text></view>
+                        <text class="field-prefix">¥</text>
+                        <input
+                            class="field-input num"
+                            type="digit"
+                            value="{{item.input}}"
+                            placeholder="输入现在实际有多少"
+                            placeholder-class="field-placeholder"
+                            data-id="{{item.id}}"
+                            focus="{{item.focus}}"
+                            cursor-spacing="24"
+                            confirm-type="done"
+                            bindinput="handleInput"
+                            bindblur="handleBlur"
+                            bindconfirm="handleBlur"
+                        />
+                        <text wx:if="{{item.input !== ''}}" class="field-clear" data-id="{{item.id}}" bind:tap="handleClearTap">清除</text>
+                    </view>
+                    <text wx:if="{{item.error !== ''}}" class="row-error">{{item.error}}</text>
+                    <text wx:if="{{item.error === '' && item.hasBaseline}}" class="row-meta">较上次校准 {{item.deltaUp ? '+' : (item.deltaDown ? '-' : '')}}¥{{item.deltaText}}</text>
+                </view>
+            </view>
+
+            <view class="footer">
+                <view class="save-btn" hover-class="save-btn-hover" bind:tap="handleSave"><text>保存</text></view>
+                <text class="footer-tip">只保存填了数字的账户，留空不会改动余额。</text>
+            </view>
+        </view>
+    </scroll-view>
+</view>

@@ -1,0 +1,539 @@
+/* 年度对比：杂志式。
+ * 主角是「年份」本身——一个 108rpx 的数字印在页顶，替代标题。
+ * 下面依次是三格收支、逐年表、月度柱状、分类对比；全部无容器，靠 72rpx 留白与细线分段。 */
+
+/* ———————— 刊头：年份 ———————— */
+.year-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 10rpx 32rpx 0 32rpx;
+    flex-shrink: 0;
+}
+
+.year-btn {
+    width: 64rpx;
+    height: 64rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.year-btn-press {
+    opacity: 0.4;
+}
+
+.year-btn-off {
+    opacity: 0.25;
+}
+
+.year-arrow {
+    font-size: 38rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    line-height: 38rpx;
+    margin-top: -4rpx;
+}
+
+.year-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.year-text {
+    font-size: 108rpx;
+    line-height: 110rpx;
+    font-weight: 300;
+    letter-spacing: 2rpx;
+    color: #323232;
+    color: var(--c-04);
+    margin-top: 2rpx;
+}
+
+.content {
+    padding: 0;
+}
+
+/* ———————— 三格收支 ———————— */
+.ov {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0 48rpx;
+    margin-top: 40rpx;
+}
+
+.ov-item {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ov-split {
+    width: 1rpx;
+    height: 84rpx;
+    background: #EFEFEF;
+    background: var(--c-63);
+    margin: 0 20rpx;
+    flex-shrink: 0;
+}
+
+.ov-value {
+    font-size: 40rpx;
+    line-height: 48rpx;
+    font-weight: 400;
+    letter-spacing: -1rpx;
+    color: #323232;
+    color: var(--c-04);
+    margin-top: 10rpx;
+}
+
+.ov-delta {
+    font-size: 19rpx;
+    margin-top: 8rpx;
+    letter-spacing: 0.5rpx;
+}
+
+.income {
+    color: #2E9E77;
+    color: var(--c-18);
+}
+
+.negative {
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+.delta-warn {
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+.delta-good {
+    color: #2E9E77;
+    color: var(--c-18);
+}
+
+.delta-flat {
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.tip {
+    margin: 32rpx 48rpx 0 48rpx;
+    padding-left: 18rpx;
+    border-left: 2rpx solid #D43C33;
+    border-left: 2rpx solid var(--c-08);
+}
+
+.tip-text {
+    font-size: 20rpx;
+    line-height: 30rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+/* ———————— 段落 ———————— */
+.section {
+    margin-top: 72rpx;
+    padding: 0 48rpx;
+}
+
+.section-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 8rpx;
+}
+
+.section-note {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 0.5rpx;
+}
+
+/* ———————— 逐年表 ———————— */
+.years-head {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 14rpx 0 12rpx 0;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.th {
+    flex: 1;
+    min-width: 0;
+    font-size: 19rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 2rpx;
+    text-align: right;
+}
+
+.th-year {
+    width: 180rpx;
+    flex: none;
+    text-align: left;
+}
+
+.tr {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 100rpx;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+    padding: 0 0 0 12rpx;
+    margin-left: -12rpx;
+    border-left: 2rpx solid rgba(212,60,51, 0);
+    border-left: 2rpx solid var(--c-41);
+}
+
+.tr-on {
+    border-left: 2rpx solid #D43C33;
+    border-left: 2rpx solid var(--c-08);
+}
+
+.tr-last {
+    border-bottom: 0;
+}
+
+.tr-press {
+    background: rgba(50,50,50, 0.03);
+    background: var(--c-40);
+}
+
+.td-year {
+    width: 168rpx;
+    flex: none;
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.td-year-text {
+    font-size: 26rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.tr-on .td-year-text {
+    color: #D43C33;
+    color: var(--c-08);
+}
+
+.td-count {
+    font-size: 18rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: 8rpx;
+}
+
+.td {
+    flex: 1;
+    min-width: 0;
+    font-size: 22rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    text-align: right;
+}
+
+/* ———————— 切换：文字 tab ———————— */
+.seg {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 18rpx;
+}
+
+.seg-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10rpx 24rpx 12rpx 24rpx;
+    border-bottom: 2rpx solid rgba(212,60,51, 0);
+    border-bottom: 2rpx solid var(--c-41);
+}
+
+.seg-text {
+    font-size: 22rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 3rpx;
+}
+
+.seg-text-on {
+    color: #323232;
+    color: var(--c-04);
+}
+
+.seg-item-on {
+    border-bottom: 2rpx solid #D43C33;
+    border-bottom: 2rpx solid var(--c-08);
+}
+
+/* ———————— 月度对比：两根细柱同轴 ———————— */
+.chart-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-top: 12rpx;
+}
+
+.legend {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.legend-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-left: 20rpx;
+}
+
+.legend-dot {
+    width: 12rpx;
+    height: 12rpx;
+    margin-right: 8rpx;
+}
+
+.legend-dot-cur {
+    background: #D43C33;
+    background: var(--c-08);
+}
+
+.legend-dot-prev {
+    background: #E0E0E0;
+    background: var(--c-46);
+}
+
+.legend-text {
+    font-size: 19rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.chart-body {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    margin-top: 20rpx;
+}
+
+.chart-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.chart-col-future {
+    opacity: 0.4;
+}
+
+.chart-col-press {
+    opacity: 0.6;
+}
+
+.chart-track {
+    height: 200rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+/* 两根柱：今年红、去年灰，各 12rpx，中间留 6rpx，
+ * 整体宽度只占一列的 30rpx，其余都是留白 */
+.chart-bar {
+    width: 12rpx;
+}
+
+.chart-bar-prev {
+    background: #E0E0E0;
+    background: var(--c-46);
+    margin-right: 6rpx;
+}
+
+.chart-bar-cur {
+    background: #D43C33;
+    background: var(--c-08);
+}
+
+.chart-label {
+    font-size: 18rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-top: 14rpx;
+}
+
+/* 基线通栏 */
+.chart-base {
+    height: 1rpx;
+    background: #EFEFEF;
+    background: var(--c-63);
+    margin: 0 -48rpx;
+    margin-top: -1rpx;
+}
+
+.chart-foot {
+    display: block;
+    font-size: 18rpx;
+    color: #C8C8C8;
+    color: var(--c-30);
+    margin-top: 14rpx;
+    letter-spacing: 0.5rpx;
+}
+
+.chart-tip {
+    position: absolute;
+    bottom: 232rpx;
+    left: 50%;
+    margin-left: -110rpx;
+    width: 220rpx;
+    padding: 10rpx 0;
+    background: #323232;
+    background: var(--c-04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tip-align-left {
+    left: 0;
+    margin-left: 0;
+}
+
+.tip-align-right {
+    left: auto;
+    right: 0;
+    margin-left: 0;
+}
+
+.chart-tip-cur {
+    font-size: 18rpx;
+    color: #FFFFFF;
+    color: var(--c-01);
+}
+
+.chart-tip-prev {
+    font-size: 18rpx;
+    color: #C8C8C8;
+    margin-top: 4rpx;
+}
+
+/* ———————— 分类对比 ———————— */
+.cy-empty {
+    padding: 36rpx 0;
+}
+
+.cy-empty-text {
+    font-size: 21rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.cy-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 22rpx 0;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.cy-icon {
+    width: 52rpx;
+    height: 52rpx;
+    border-radius: 14rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cy-emoji {
+    font-size: 26rpx;
+    line-height: 30rpx;
+}
+
+.cy-main {
+    flex: 1;
+    min-width: 0;
+    padding-left: 20rpx;
+}
+
+.cy-line {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.cy-name {
+    font-size: 26rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.cy-count {
+    font-size: 18rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: 10rpx;
+}
+
+.cy-amount {
+    font-size: 26rpx;
+    color: #323232;
+    color: var(--c-04);
+    margin-left: auto;
+}
+
+/* 对比条：4rpx 直线，不用圆角 */
+.cy-bar-bg {
+    height: 4rpx;
+    background: rgba(50,50,50, 0.06);
+    background: var(--c-54);
+    margin-top: 14rpx;
+    overflow: hidden;
+}
+
+.cy-bar {
+    height: 4rpx;
+}
+
+.cy-sub {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10rpx;
+}
+
+.cy-prev {
+    font-size: 18rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.cy-delta {
+    font-size: 18rpx;
+}
+
+.bottom-space {
+    height: 80rpx;
+}

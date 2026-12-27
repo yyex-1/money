@@ -1,0 +1,544 @@
+/* ===== 主题变量：浅色为默认，深色由 .theme-dark 覆盖 =====
+ * 设计方向（依《界面改版提示词手册》「网易云式」令牌）：
+ * 强调色 #D43C33（当前 tab、主按钮、已选态、金额强调，全页面积 < 5%）；
+ * 对比色 #2E9E77（只用于收入 / 正向语义）；
+ * 墨色五档 #323232 / #4A4A4A / #6E6E6E / #9A9A9A / #C8C8C8，不设第六档；
+ * 页面底 #F8F8F8，卡片 #FFFFFF，描边 #EFEFEF，圆角 24rpx（=12px）；
+ * 层次只靠「底色差 + 1rpx 细线」，卡片投影一律 none，禁用渐变与模糊光斑。
+ * 页面根节点绑定 theme-{{theme}} 类；每个颜色声明都保留原值一行 + var() 一行，
+ * 渲染器不支持 CSS 变量时回退浅色，不会白屏。 */
+.page {
+    --c-01: #FFFFFF;
+    --c-02: #FFFFFF;
+    --c-03: #EFEFEF;
+    --c-04: #323232;
+    --c-05: #4A4A4A;
+    --c-06: #6E6E6E;
+    --c-07: rgba(50,50,50,0.04);
+    --c-08: #D43C33;
+    --c-09: #4A4A4A;
+    --c-10: #6E6E6E;
+    --c-11: rgba(212,60,51,0.10);
+    --c-12: rgba(212,60,51,0.16);
+    --c-13: rgba(255,255,255,0.90);
+    --c-14: rgba(212,60,51,0.28);
+    --c-15: #FFFFFF;
+    --c-16: #9A9A9A;
+    --c-17: rgba(212,60,51,0.20);
+    --c-18: #2E9E77;
+    --c-19: #D43C33;
+    --c-20: rgba(255,255,255,0.72);
+    --c-21: rgba(255,255,255,0.98);
+    --c-22: rgba(212,60,51,0.08);
+    --c-23: rgba(212,60,51,0.16);
+    --c-24: rgba(50,50,50,0.04);
+    --c-25: #EFEFEF;
+    --c-26: #FFFFFF;
+    --c-27: #D4D4D4;
+    --c-28: rgba(212,60,51,0.08);
+    --c-29: #C8C8C8;
+    --c-30: #C8C8C8;
+    --c-31: rgba(50,50,50,0.05);
+    --c-32: rgba(212,60,51,0.06);
+    --c-33: #C97A2B;
+    --c-34: rgba(255,255,255,0.76);
+    --c-35: rgba(255,255,255,0.95);
+    --c-36: rgba(255,255,255,0.93);
+    --c-37: #6E6E6E;
+    --c-38: #6E6E6E;
+    --c-39: #9A9A9A;
+    --c-40: rgba(50,50,50,0.04);
+    --c-41: rgba(212,60,51,0);
+    --c-42: rgba(212,60,51,0.22);
+    --c-43: rgba(212,60,51,0.32);
+    --c-44: #323232;
+    --c-45: #D43C33;
+    --c-46: #E0E0E0;
+    --c-47: #EAEAEA;
+    --c-48: #C8C8C8;
+    --c-49: #2E9E77;
+    --c-50: #323232;
+    --c-51: rgba(0,0,0,0.40);
+    --c-52: #FFFFFF;
+    --c-53: rgba(212,60,51,0.06);
+    --c-54: rgba(50,50,50,0.06);
+    --c-55: rgba(212,60,51,0.18);
+    --c-56: #D4D4D4;
+    --c-57: #C8C8C8;
+    --c-58: #323232;
+    --c-59: rgba(212,60,51,0.30);
+    --c-60: rgba(255,255,255,0.92);
+    --c-61: rgba(212,60,51,0.06);
+    --c-62: #FFFFFF;
+    /* 63：卡片描边。卡片只靠「白底 + 1rpx 细线」分层，不用阴影 */
+    --c-63: #EFEFEF;
+    /* 66：页面底色（环形图镂空等处要用，且必须跟页面底一致） */
+    --c-66: #F8F8F8;
+}
+
+/* 深色底：不是另做一套样式，只是换一组 token 值（#121212 / #1E1E1E / #2A2A2A 三级面） */
+.page.theme-dark {
+    background: #121212;
+    --c-01: #1E1E1E;
+    --c-02: #1E1E1E;
+    --c-03: #2A2A2A;
+    --c-04: #FFFFFF;
+    --c-05: #C8C8C8;
+    --c-06: #9A9A9A;
+    --c-07: rgba(255,255,255,0.05);
+    --c-08: #E4554B;
+    --c-09: #EAEAEA;
+    --c-10: #9A9A9A;
+    --c-11: rgba(228,85,75,0.14);
+    --c-12: rgba(228,85,75,0.22);
+    --c-13: rgba(30,30,30,0.92);
+    --c-14: rgba(228,85,75,0.32);
+    --c-15: #262626;
+    --c-16: #9A9A9A;
+    --c-17: rgba(228,85,75,0.26);
+    --c-18: #3FB183;
+    --c-19: #E4554B;
+    --c-20: rgba(18,18,18,0.72);
+    --c-21: #1E1E1E;
+    --c-22: rgba(228,85,75,0.12);
+    --c-23: rgba(228,85,75,0.22);
+    --c-24: rgba(255,255,255,0.06);
+    --c-25: #2A2A2A;
+    --c-26: #1E1E1E;
+    --c-27: rgba(255,255,255,0.16);
+    --c-28: rgba(228,85,75,0.14);
+    --c-29: #4A4A4A;
+    --c-30: #4A4A4A;
+    --c-31: rgba(255,255,255,0.08);
+    --c-32: rgba(228,85,75,0.10);
+    --c-33: #D9944A;
+    --c-34: rgba(18,18,18,0.76);
+    --c-35: #1E1E1E;
+    --c-36: #1E1E1E;
+    --c-37: #9A9A9A;
+    --c-38: #9A9A9A;
+    --c-39: #6E6E6E;
+    --c-40: rgba(255,255,255,0.05);
+    --c-41: rgba(228,85,75,0);
+    --c-42: rgba(228,85,75,0.28);
+    --c-43: rgba(228,85,75,0.40);
+    --c-44: #FFFFFF;
+    --c-45: #E4554B;
+    --c-46: #333333;
+    --c-47: #3A3A3A;
+    --c-48: #6E6E6E;
+    --c-49: #3FB183;
+    --c-50: #F0F0F0;
+    --c-51: rgba(0,0,0,0.60);
+    --c-52: #1E1E1E;
+    --c-53: rgba(228,85,75,0.10);
+    --c-54: rgba(0,0,0,0.30);
+    --c-55: rgba(228,85,75,0.24);
+    --c-56: #3A3A3A;
+    --c-57: #3A3A3A;
+    --c-58: #161616;
+    --c-59: rgba(228,85,75,0.36);
+    --c-60: rgba(18,18,18,0.92);
+    --c-61: rgba(228,85,75,0.08);
+    --c-62: #1E1E1E;
+    --c-63: #2A2A2A;
+    --c-66: #121212;
+}
+
+/* 全局样式：Skyline 页面骨架
+ * Skyline 限制：无 :active（用 hover-class）、无属性选择器、z-index 仅对兄弟节点生效、
+ * overflow 只支持 hidden / visible、box-shadow 只能单层。
+ */
+
+.page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background: #F8F8F8;
+    background: var(--c-66);
+}
+
+/* 背景层保留空节点（wxml 不动），但整体关闭：
+ * 手册明确禁用模糊光斑与渐变装饰，页面只有 #F8F8F8 一层底。 */
+.page-bg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    pointer-events: none;
+    display: none;
+}
+
+/* 表面：卡片是唯一容器形态——白底 + 24rpx 圆角 + 1rpx 描边。
+ * 手册规定卡片投影一律 none，浮起感由「页面底 #F8F8F8 与卡片 #FFFFFF 的色差」提供。 */
+.glass {
+    background: #FFFFFF;
+    background: var(--c-01);
+    border: 1rpx solid #EFEFEF;
+    border: 1rpx solid var(--c-63);
+    border-radius: 24rpx;
+    box-shadow: none;
+}
+
+.glass-strong {
+    background: #FFFFFF;
+    background: var(--c-02);
+    border: 1rpx solid #EFEFEF;
+    border: 1rpx solid var(--c-63);
+    border-radius: 24rpx;
+    box-shadow: none;
+}
+
+/* 平面块：需要「无容器」的区域用它，退回纯透明 */
+.flat {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+/* ———————— 杂志式版式（Magazine scale） ————————
+ * 与「卡片堆叠」相对的一套版式：每页只有一个主角（一块超大数字，或一张满宽图），
+ * 其余内容全部去掉容器，直接落在页面底 #F8F8F8 上。
+ * 分层只用三种手段，不许加第四种：
+ *   ① 字号断层（主角 120rpx → 正文 28rpx → 眉标 20rpx）
+ *   ② 留白（组间 72rpx，组内 20rpx）
+ *   ③ 1rpx 细线（--c-63）横贯通栏，用来切分段落而不是包裹段落
+ * 内文栏宽 = 屏宽 - 96rpx；「出血区」左右 0，用来让图 / 表格 / 日历格顶到屏幕边。
+ * .glass 仍保留，但只给弹层、输入浮层这类真需要「浮起」的块用。
+ */
+.mg {
+    padding-left: 48rpx;
+    padding-right: 48rpx;
+    box-sizing: border-box;
+}
+
+/* 出血：通栏到底，内部元素自己决定左右缩进 */
+.mg-bleed {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* 组间距：一个段落结束、下一个段落开始 */
+.gap-l {
+    height: 72rpx;
+}
+
+.gap-m {
+    height: 40rpx;
+}
+
+/* 布局原子类 */
+.scroll {
+    flex: 1;
+    min-height: 0;
+}
+
+.fill {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+}
+
+.grow {
+    flex: 1;
+    min-width: 0;
+}
+
+.hairline {
+    height: 1rpx;
+    background: #EFEFEF;
+    background: var(--c-03);
+}
+
+/* ———————— 文字层级 ————————
+ * 一个页面只有一处大字（hero 72rpx，手册金额字号规定），
+ * 其余全部收成 20–24rpx 的微标签，中间层尽量少。
+ */
+.t1 {
+    color: #323232;
+    color: var(--c-04);
+}
+
+.t2 {
+    color: #4A4A4A;
+    color: var(--c-05);
+}
+
+.t3 {
+    color: #6E6E6E;
+    color: var(--c-06);
+}
+
+/* 微标签：全大写英文/数字、字距拉开，做「说明」而不是「内容」 */
+.eyebrow {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    letter-spacing: 3rpx;
+    line-height: 28rpx;
+}
+
+/* 金额等宽数字（手册第五章）：优先取系统等宽数字字体，位数变化不跳动 */
+.num {
+    font-family: "DIN Alternate", "Bahnschrift", "Roboto Mono", sans-serif;
+    font-weight: 500;
+    letter-spacing: -1rpx;
+}
+
+/* 主角数字：116rpx，整页最大的一处，除它之外没有第二处大字。
+ * hero-num 与 lead 是同一套规格的两个名字：hero-num 给首页，lead 给其余页。 */
+.hero-num,
+.lead {
+    font-family: "DIN Alternate", "Bahnschrift", "Roboto Mono", sans-serif;
+    font-size: 116rpx;
+    line-height: 112rpx;
+    font-weight: 300;
+    letter-spacing: -4rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+/* 主角降档：金额位数多、或该页主角需要给别的内容让位时用 */
+.hero-num-s,
+.lead-s {
+    font-size: 76rpx;
+    line-height: 82rpx;
+    font-weight: 300;
+    letter-spacing: -2rpx;
+}
+
+/* 眉标：小节的名字。字距拉到大，和内容明确区分开，读起来是「标签」不是「句子」 */
+.kicker {
+    font-size: 20rpx;
+    line-height: 28rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 6rpx;
+}
+
+/* 次级数字：比正文大一档、比主角小两档，用来做「一页里的第二重要数字」 */
+.sub-num {
+    font-family: "DIN Alternate", "Bahnschrift", "Roboto Mono", sans-serif;
+    font-size: 44rpx;
+    line-height: 52rpx;
+    font-weight: 400;
+    letter-spacing: -1rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+/* 金额等宽感：数字用中间点占位，避免跳动（tab 数字不抖） */
+.tabnum {
+    font-family: "DIN Alternate", "Bahnschrift", "Roboto Mono", sans-serif;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+/* 按压反馈（Skyline 无 :active） */
+.press {
+    transform: scale(0.97);
+    opacity: 0.86;
+    transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 280ms ease;
+}
+
+.press-soft {
+    background: rgba(50, 50, 50, 0.05);
+    background: var(--c-07);
+}
+
+/* 控件与内容的分界：
+ * 内容在白卡片里；控件要么是「描边的按钮」，要么是「实底强调色」。
+ * 主按钮一律 #D43C33（手册强调色，全页只有这一种红）。 */
+.ctl {
+    border: 1rpx solid #D4D4D4;
+    border: 1rpx solid var(--c-27);
+    border-radius: 12rpx;
+    background: transparent;
+}
+
+.ctl-solid {
+    background: #D43C33;
+    background: var(--c-08);
+    border-radius: 12rpx;
+}
+
+/* 底部 tabBar 占位：tabBar 高度 104rpx + 上溢 26rpx，再加安全区（用 padding 而非 calc，兼容性更稳） */
+.tab-space {
+    height: 190rpx;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ———————— 舒缓动效体系 ————————
+ * 原则：只用 transform / opacity（Skyline 原生加速）；
+ * 曲线统一 cubic-bezier(0.22, 0.61, 0.36, 1)，起缓收缓，没有急停；
+ * 时长 0.5s 上下，宁可慢一点也不要利落。
+ */
+
+/* 入场：淡入 + 轻轻浮起，卡片按 rd1~rd6 依次错峰 */
+.rise {
+    animation: rise-in 560ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* rise 的孪生类：keyframes 内容相同但名字不同。
+ * 切换类名（rise ↔ rise-alt）可以在不销毁节点的前提下强制动画重播，
+ * 用于切回 tab 时重现入场动效，且不会像重建节点那样闪帧。
+ */
+.rise-alt {
+    animation: rise-in-alt 560ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.rd1 { animation-delay: 60ms; }
+.rd2 { animation-delay: 120ms; }
+.rd3 { animation-delay: 190ms; }
+.rd4 { animation-delay: 260ms; }
+.rd5 { animation-delay: 330ms; }
+.rd6 { animation-delay: 400ms; }
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 26rpx, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes rise-in-alt {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 26rpx, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* 落定动效：切回 tab / 切月时用。只从 55% 透明度轻轻浮上来，
+ * 幅度小、时长短，是「稳一下」而不是「重新入场」，不刺眼。
+ * settle / settle-alt 两个名字交替，保证每次都能重播。
+ */
+.settle {
+    animation: settle-in 300ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.settle-alt {
+    animation: settle-in-alt 300ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes settle-in {
+    from {
+        opacity: 0.55;
+        transform: translate3d(0, 10rpx, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes settle-in-alt {
+    from {
+        opacity: 0.55;
+        transform: translate3d(0, 10rpx, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* 呼吸：给“活着的元素”用（光标、tab 凸起的光晕），周期 2s 级别 */
+@keyframes breathe {
+    0% { opacity: 0.85; }
+    50% { opacity: 0.3; }
+    100% { opacity: 0.85; }
+}
+
+/* 涟漪：从中心扩散开并淡出 */
+@keyframes halo-out {
+    0% { transform: scale(1); opacity: 0.45; }
+    70% { transform: scale(1.32); opacity: 0; }
+    100% { transform: scale(1.32); opacity: 0; }
+}
+
+/* 弹性出现：tab 选中圆点 */
+@keyframes dot-pop {
+    from { transform: scale(0.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* 常用按压元素的平滑过渡：按下松开都不跳变 */
+.month-btn,
+.seg-item,
+.pad-key,
+.pad-side-key,
+.search-entry,
+.tab {
+    transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+        background-color 260ms ease,
+        opacity 260ms ease;
+}
+
+/* ———————— 月份快速切换（首页 / 统计 / 日历共用）————————
+ * 点月份文字弹年月选择器；长按箭头一次跳 12 个月；非本月时出「本月」胶囊 */
+.month-pick {
+    flex-shrink: 0;
+}
+
+.month-pick-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.month-caret {
+    font-size: 20rpx;
+    line-height: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    margin-left: 8rpx;
+}
+
+.month-today {
+    height: 44rpx;
+    padding: 0 18rpx;
+    margin-left: 12rpx;
+    border-radius: 22rpx;
+    background: rgba(212,60,51, 0.10);
+    background: var(--c-22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.month-today-press {
+    opacity: 0.6;
+}
+
+.month-today-text {
+    font-size: 22rpx;
+    line-height: 22rpx;
+    color: #D43C33;
+    color: var(--c-08);
+    font-weight: bold;
+}

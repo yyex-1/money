@@ -1,0 +1,245 @@
+/* 周期记账：杂志式。
+ * 列表是通栏的：每行一条细线，图标 + 名称 + 金额 + 开关都在同一行对齐。
+ * 空态不用大图标居中，改成左对齐的一句话——和整站同一套「眉标 + 主张」的写法。 */
+
+.body {
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+}
+
+/* 页头：模板数量做主角 */
+.page-head {
+    padding: 22rpx 48rpx 20rpx 48rpx;
+}
+
+.head-line {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    margin-top: 2rpx;
+}
+
+.head-count {
+    font-size: 64rpx;
+    line-height: 70rpx;
+    font-weight: 300;
+    letter-spacing: -2rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.head-unit {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: 8rpx;
+    letter-spacing: 1rpx;
+}
+
+/* 提示 / 空态：左对齐，靠留白而不是居中构图 */
+.hint-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 96rpx 48rpx 0 48rpx;
+}
+
+.hint-text {
+    font-size: 22rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    line-height: 34rpx;
+}
+
+.empty-title {
+    font-size: 52rpx;
+    line-height: 60rpx;
+    font-weight: 300;
+    color: #323232;
+    color: var(--c-04);
+    margin-top: 20rpx;
+    letter-spacing: 2rpx;
+}
+
+.empty-desc {
+    font-size: 22rpx;
+    color: #6E6E6E;
+    color: var(--c-10);
+    line-height: 36rpx;
+    margin-top: 18rpx;
+}
+
+/* 空态按钮：文字 + 下划线 */
+.hint-btn {
+    margin-top: 36rpx;
+    padding: 12rpx 0;
+    border-bottom: 2rpx solid #D43C33;
+    border-bottom: 2rpx solid var(--c-08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hint-btn-press {
+    opacity: 0.6;
+}
+
+.hint-btn-text {
+    font-size: 23rpx;
+    color: #D43C33;
+    color: var(--c-08);
+    letter-spacing: 2rpx;
+}
+
+/* 模板行：通栏表格，没有卡片 */
+.row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 48rpx;
+    height: 132rpx;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.row-press {
+    background: rgba(50,50,50, 0.04);
+    background: var(--c-40);
+}
+
+.row-icon {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.row-emoji {
+    font-size: 28rpx;
+    line-height: 32rpx;
+}
+
+.row-main {
+    flex: 1;
+    min-width: 0;
+    margin-left: 22rpx;
+}
+
+.row-line {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.row-name {
+    font-size: 28rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.row-amount {
+    font-size: 30rpx;
+    font-weight: 500;
+    color: #323232;
+    color: var(--c-04);
+    margin-left: auto;
+}
+
+.row-amount-in {
+    color: #2E9E77;
+    color: var(--c-49);
+}
+
+.row-sub {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 8rpx;
+}
+
+.row-day {
+    font-size: 22rpx;
+    color: #6E6E6E;
+    color: var(--c-10);
+}
+
+.row-sep {
+    font-size: 22rpx;
+    color: #D4D4D4;
+    color: var(--c-56);
+    margin: 0 8rpx;
+}
+
+.row-next {
+    font-size: 22rpx;
+    color: #D43C33;
+    color: var(--c-08);
+}
+
+.row-next-off {
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.row-note {
+    font-size: 22rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    margin-top: 6rpx;
+}
+
+.row-toggle {
+    margin-left: 20rpx;
+    padding: 8rpx 0 8rpx 8rpx;
+    display: flex;
+    align-items: center;
+}
+
+/* 开关 */
+.toggle {
+    width: 84rpx;
+    height: 48rpx;
+    border-radius: 24rpx;
+    padding: 4rpx;
+    background: rgba(50,50,50, 0.22);
+    background: var(--c-25);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.toggle-on {
+    background: #D43C33;
+    background: var(--c-08);
+}
+
+.toggle-knob {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 20rpx;
+    background: #FFFFFF;
+    background: var(--c-15);
+    box-shadow: none;
+    transition: transform 180ms ease-out;
+}
+
+.toggle-knob-on {
+    transform: translateX(36rpx);
+}
+
+.footnote {
+    padding: 36rpx 48rpx 30rpx 48rpx;
+}
+
+.footnote-text {
+    font-size: 19rpx;
+    color: #C8C8C8;
+    color: var(--c-30);
+    line-height: 32rpx;
+}

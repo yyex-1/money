@@ -1,0 +1,728 @@
+/* 一句话记账：一条下划线输入行。
+ * 不做卡片——这块是「快捷方式」，不该和金额区争版面。 */
+.smart {
+    margin: 20rpx 40rpx 0 40rpx;
+    padding: 0 0 4rpx 0;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+    flex-shrink: 0;
+}
+
+.smart-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 78rpx;
+}
+
+.smart-spark {
+    font-size: 22rpx;
+    line-height: 26rpx;
+    margin-right: 10rpx;
+    opacity: 0.7;
+}
+
+.smart-input {
+    flex: 1;
+    height: 78rpx;
+    line-height: 78rpx;
+    font-size: 24rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.smart-placeholder {
+    color: #9A9A9A;
+    color: var(--c-16);
+    font-size: 24rpx;
+}
+
+/* 识别：纯文字，靠颜色而不是底色强调 */
+.smart-btn {
+    padding: 10rpx 0 10rpx 22rpx;
+    margin-left: 12rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.smart-btn-press {
+    opacity: 0.55;
+}
+
+.smart-btn-text {
+    font-size: 23rpx;
+    color: #D43C33;
+    color: var(--c-08);
+    letter-spacing: 2rpx;
+}
+
+.smart-tip-row {
+    padding: 0 0 12rpx 32rpx;
+}
+
+.smart-tip {
+    font-size: 21rpx;
+    line-height: 30rpx;
+}
+
+.smart-tip-ok {
+    color: #2E9E77;
+    color: var(--c-18);
+}
+
+.smart-tip-err {
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+/* 支出 / 收入切换：文字标签 + 选中项一条 2rpx 红线。
+ * 不用胶囊滑块——这一页的主角是金额，任何有底色的控件都会跟它抢注意力。 */
+.seg {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin: 10rpx 0 0 0;
+    flex-shrink: 0;
+}
+
+.seg-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10rpx 34rpx 12rpx 34rpx;
+    border-bottom: 2rpx solid rgba(212,60,51, 0);
+    border-bottom: 2rpx solid var(--c-41);
+}
+
+.seg-text {
+    font-size: 24rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 4rpx;
+}
+
+.seg-text-on {
+    color: #323232;
+    color: var(--c-04);
+}
+
+.seg-item-on {
+    border-bottom: 2rpx solid #D43C33;
+    border-bottom: 2rpx solid var(--c-08);
+}
+
+.amount-area {
+    position: relative;
+    padding: 14rpx 40rpx 4rpx 40rpx;
+    flex-shrink: 0;
+}
+
+.del-btn {
+    position: absolute;
+    right: 34rpx;
+    top: 18rpx;
+    padding: 6rpx 20rpx;
+    border-radius: 12rpx;
+    background: rgba(212,60,51, 0.10);
+    background: var(--c-22);
+}
+
+.del-btn-press {
+    background: rgba(212,60,51, 0.22);
+    background: var(--c-23);
+}
+
+.del-text {
+    font-size: 23rpx;
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+.amount-cat {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.amount-cat-icon {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.amount-cat-emoji {
+    font-size: 30rpx;
+    line-height: 34rpx;
+}
+
+.amount-cat-name {
+    font-size: 22rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    margin-left: 12rpx;
+    letter-spacing: 2rpx;
+}
+
+.amount-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: center;
+    margin-top: 8rpx;
+}
+
+.amount-symbol {
+    font-size: 26rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    margin-right: 10rpx;
+    margin-bottom: 18rpx;
+}
+
+/* 主角：金额。112rpx，是整页唯一的大字，
+ * 键盘、分类、备注全部比它小一档以上。 */
+.amount-value {
+    font-size: 112rpx;
+    line-height: 116rpx;
+    font-weight: 300;
+    letter-spacing: -4rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.amount-clear {
+    position: absolute;
+    right: 24rpx;
+    bottom: 24rpx;
+    padding: 10rpx 22rpx;
+    border: 1rpx solid rgba(50,50,50, 0.12);
+    border: 1rpx solid var(--c-27);
+    border-radius: 12rpx;
+}
+
+.amount-clear-press {
+    opacity: 0.55;
+}
+
+.amount-clear-text {
+    font-size: 22rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    letter-spacing: 2rpx;
+}
+
+.amount-caret {
+    width: 4rpx;
+    height: 60rpx;
+    background: #D43C33;
+    background: var(--c-08);
+    border-radius: 2rpx;
+    margin-left: 8rpx;
+    margin-bottom: 14rpx;
+    opacity: 0.85;
+    /* 光标呼吸：柔和明灭，替代生硬的闪断 */
+    animation: breathe 1.8s ease-in-out infinite;
+}
+
+.amount-error {
+    display: block;
+    text-align: center;
+    font-size: 23rpx;
+    color: #D43C33;
+    color: var(--c-19);
+    margin-top: 8rpx;
+}
+
+.cat-scroll {
+    flex: 1;
+    min-height: 0;
+    padding: 0 24rpx;
+}
+
+.cat-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 12rpx 0 4rpx 0;
+}
+
+.cat-cell {
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8rpx 0 10rpx 0;
+}
+
+.cat-cell-press {
+    opacity: 0.6;
+}
+
+.cat-icon {
+    width: 78rpx;
+    height: 78rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2rpx solid transparent;
+}
+
+.cat-icon-on {
+    border: 2rpx solid #D43C33;
+    border: 2rpx solid var(--c-08);
+}
+
+.cat-icon-manage {
+    background: rgba(50,50,50, 0.12);
+    background: var(--c-24);
+    border: 2rpx dashed rgba(50,50,50, 0.35);
+}
+
+.cat-emoji {
+    font-size: 40rpx;
+    line-height: 44rpx;
+}
+
+.cat-name {
+    font-size: 21rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    margin-top: 8rpx;
+}
+
+.cat-name-on {
+    color: #D43C33;
+    color: var(--c-08);
+    font-weight: bold;
+}
+
+.cat-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20rpx 40rpx 30rpx 40rpx;
+}
+
+.cat-empty-text {
+    font-size: 23rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+}
+
+.meta {
+    margin: 16rpx 40rpx 10rpx 40rpx;
+    padding: 0;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+    flex-shrink: 0;
+}
+
+.meta-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 92rpx;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.meta-label {
+    width: 92rpx;
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    letter-spacing: 3rpx;
+}
+
+.meta-input {
+    flex: 1;
+    font-size: 27rpx;
+    color: #323232;
+    color: var(--c-04);
+    text-align: right;
+}
+
+.meta-placeholder {
+    color: #9A9A9A;
+    color: var(--c-16);
+    font-size: 27rpx;
+}
+
+.meta-value {
+    flex: 1;
+    font-size: 27rpx;
+    color: #323232;
+    color: var(--c-04);
+    text-align: right;
+}
+
+.meta-arrow {
+    font-size: 32rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: 10rpx;
+}
+
+/* 每月重复开关 */
+.meta-repeat {
+    flex: 1;
+    font-size: 25rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    text-align: right;
+}
+
+.toggle {
+    width: 84rpx;
+    height: 48rpx;
+    border-radius: 24rpx;
+    margin-left: 14rpx;
+    padding: 4rpx;
+    background: rgba(50,50,50, 0.22);
+    background: var(--c-25);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.toggle-on {
+    background: #D43C33;
+    background: var(--c-08);
+}
+
+.toggle-press {
+    opacity: 0.82;
+}
+
+.toggle-knob {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 20rpx;
+    background: #FFFFFF;
+    background: var(--c-15);
+    box-shadow: none;
+    transition: transform 180ms ease-out;
+}
+
+.toggle-knob-on {
+    transform: translateX(36rpx);
+}
+
+/* 键盘浮层：挂在页面底部，可整体收起（下滑 + 淡出，420ms 缓出） */
+.pad-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255, 0.97);
+    background: var(--c-26);
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-03);
+    padding: 0 10rpx calc(10rpx + env(safe-area-inset-bottom)) 10rpx;
+    transition: transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 420ms ease;
+}
+
+.pad-collapsed {
+    transform: translate3d(0, 110%, 0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 顶部抓手：点一下收起键盘 */
+.pad-handle {
+    height: 44rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pad-handle-press {
+    opacity: 0.6;
+}
+
+.pad-handle-bar {
+    width: 64rpx;
+    height: 8rpx;
+    border-radius: 4rpx;
+    background: rgba(50,50,50, 0.30);
+    background: var(--c-27);
+}
+
+/* 收起后的迷你条：展开键盘 + 保存 */
+.pad-mini {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: row;
+    padding: 14rpx 32rpx calc(14rpx + env(safe-area-inset-bottom)) 32rpx;
+    background: rgba(255,255,255, 0.96);
+    background: var(--c-26);
+    border-top: 1rpx solid rgba(255, 255, 255, 0.92);
+    box-shadow: none;
+}
+
+.pad-mini-open {
+    flex: 1;
+    height: 88rpx;
+    border-radius: 12rpx;
+    background: rgba(255, 255, 255, 0.74);
+    background: var(--c-13);
+    border: 1rpx solid rgba(255, 255, 255, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16rpx;
+    transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.pad-mini-press {
+    opacity: 0.8;
+}
+
+.pad-mini-open-text {
+    font-size: 27rpx;
+    color: #4A4A4A;
+    color: var(--c-09);
+}
+
+.pad-mini-save {
+    flex: 1;
+    height: 88rpx;
+    border-radius: 12rpx;
+    background: #D43C33;
+    background: var(--c-45);
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 260ms ease;
+}
+
+.pad {
+    display: flex;
+    flex-direction: column;
+}
+
+.pad-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+.pad-row {
+    display: flex;
+    flex-direction: row;
+}
+
+.pad-key {
+    flex: 1;
+    height: 92rpx;
+    margin: 4rpx;
+    border-radius: 12rpx;
+    background: rgba(50,50,50, 0.035);
+    background: var(--c-40);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pad-key-press {
+    background: rgba(50,50,50, 0.09);
+    background: var(--c-25);
+}
+
+.pad-key-text {
+    font-size: 40rpx;
+    font-weight: 300;
+    color: #323232;
+    color: var(--c-04);
+}
+
+
+.pad-save {
+    height: 92rpx;
+    margin: 10rpx 4rpx 4rpx 4rpx;
+    border-radius: 12rpx;
+    background: #D43C33;
+    background: var(--c-45);
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 280ms ease;
+}
+
+.pad-save-press {
+    opacity: 0.86;
+}
+
+.pad-save-text {
+    font-size: 28rpx;
+    color: #FFFFFF;
+    font-weight: bold;
+    letter-spacing: 2rpx;
+}
+
+/* ———————— 草稿与目标 ———————— */
+
+/* 草稿恢复条：一条细线下的轻提示，不抢金额的主角位 */
+.draft-banner {
+    margin: 18rpx 48rpx 0 48rpx;
+    padding: 16rpx 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.draft-banner-text {
+    font-size: 24rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 0.5rpx;
+}
+
+.draft-banner-clear {
+    margin-left: auto;
+    padding: 6rpx 18rpx;
+}
+
+.draft-banner-clear-press {
+    opacity: 0.55;
+}
+
+.draft-banner-clear-text {
+    font-size: 24rpx;
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+/* 目标提示行：一句话，不带进度条 */
+.meta-goal {
+    flex: 1;
+    min-width: 0;
+    font-size: 25rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    text-align: right;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* 草稿操作行 */
+.meta-draft-hint {
+    flex: 1;
+    min-width: 0;
+    font-size: 25rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    text-align: right;
+    margin-right: 16rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.draft-btn {
+    flex-shrink: 0;
+    padding: 8rpx 22rpx;
+    border: 1rpx solid #D4D4D4;
+    border: 1rpx solid var(--c-56);
+}
+
+.draft-btn-press {
+    opacity: 0.55;
+}
+
+.draft-btn-text {
+    font-size: 24rpx;
+    color: #323232;
+    color: var(--c-04);
+    letter-spacing: 1rpx;
+}
+
+.draft-btn-clear-text {
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+/* ---------- 账户芯片：支出/收入选账户、转账选转出转入 ---------- */
+
+.meta-row-account {
+    align-items: center;
+    height: auto;
+    padding: 22rpx 0;
+}
+
+/* 账户分段选择：四等宽、无图标。未选中只有文字（去底色，消掉
+ * 「一排彩色小药丸」的拥挤感），选中项一枚浅红胶囊 + 主色文字 */
+.account-chips {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 8rpx;
+}
+
+.account-chip {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rpx;
+    padding: 14rpx 0;
+    border-radius: 999rpx;
+    transition: background-color 0.16s ease-out;
+}
+
+/* 账户徽章：色块 + 汉字首字。emoji 图标在 Skyline 渲染模式下会变方框
+ * （取证 2026-11-23），CSS 徽章任何渲染器都能画，颜色按账户区分。 */
+.account-chip-badge {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 10rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.account-chip-badge text {
+    font-size: 20rpx;
+    line-height: 36rpx;
+    font-weight: 600;
+}
+
+.account-chip-press {
+    opacity: 0.72;
+}
+
+.account-chip-on {
+    background: rgba(212, 60, 51, 0.12);
+    background: var(--c-11);
+}
+
+.account-chip-text {
+    font-size: 26rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.account-chip-on .account-chip-text {
+    color: #D43C33;
+    color: var(--c-19);
+    font-weight: 600;
+}

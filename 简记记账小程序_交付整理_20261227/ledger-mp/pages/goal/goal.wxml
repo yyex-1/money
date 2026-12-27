@@ -1,0 +1,149 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg">
+    </view>
+
+    <nav-bar title="记账目标" showBack="{{true}}"></nav-bar>
+
+    <scroll-view wx:if="{{viewState === 'ready'}}" class="scroll" type="list" scroll-y="{{true}}">
+        <view class="content">
+            <!-- 刊头：一句话说清目标是什么 -->
+            <view class="page-head">
+                <text class="kicker">目标 · 存钱 / 省钱</text>
+                <text class="head-sub">时间长度自己定：选个起始日，终止日可设可不设</text>
+            </view>
+
+            <!-- 设立目标：名称 + 类型 + 金额 + 起始日 / 终止日 -->
+            <view class="form">
+                <view class="form-row">
+                    <text class="form-label">名称</text>
+                    <input
+                        class="form-input"
+                        value="{{form.title}}"
+                        placeholder="例如：旅行基金 / 餐饮不超 800"
+                        placeholder-class="form-placeholder"
+                        maxlength="20"
+                        confirm-type="done"
+                        bindinput="handleTitleInput"
+                    />
+                </view>
+                <view class="hairline"></view>
+
+                <view class="form-row form-row-col">
+                    <text class="form-label">类型</text>
+                    <view class="kind-grid">
+                        <view
+                            class="kind-cell {{form.kind === item.key ? 'kind-cell-on' : ''}}"
+                            wx:for="{{kindList}}"
+                            wx:key="key"
+                            data-key="{{item.key}}"
+                            bind:tap="handleKindTap"
+                            hover-class="kind-cell-press"
+                        >
+                            <text class="kind-text {{form.kind === item.key ? 'kind-text-on' : ''}}">{{item.text}}</text>
+                            <text class="kind-desc">{{item.desc}}</text>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="hairline"></view>
+                <view class="form-row">
+                    <text class="form-label">金额</text>
+                    <view class="form-amount">
+                        <text class="form-prefix">¥</text>
+                        <input
+                            class="form-input num"
+                            type="digit"
+                            value="{{form.amountInput}}"
+                            placeholder="{{form.kind === 'spend' ? '支出上限' : '不填则只记录攒了多少'}}"
+                            placeholder-class="form-placeholder"
+                            cursor-spacing="24"
+                            confirm-type="done"
+                            bindinput="handleAmountInput"
+                        />
+                    </view>
+                </view>
+                <view class="hairline"></view>
+
+                <!-- 起始日：和月份选择同一套「点一行、弹滚轮」的交互 -->
+                <view class="form-row">
+                    <text class="form-label">起始日</text>
+                    <picker
+                        class="form-picker"
+                        mode="date"
+                        value="{{form.startDate}}"
+                        bindchange="handleStartChange"
+                    >
+                        <view class="form-picker-inner">
+                            <text class="form-value">{{form.startDate}}</text>
+                            <text class="form-arrow">›</text>
+                        </view>
+                    </picker>
+                </view>
+                <view class="hairline"></view>
+
+                <!-- 终止日：不设就一直跑下去，攒够为止 -->
+                <view class="form-row">
+                    <text class="form-label">终止日</text>
+                    <picker
+                        class="form-picker"
+                        mode="date"
+                        value="{{pickEndValue}}"
+                        start="{{form.startDate}}"
+                        bindchange="handleEndChange"
+                    >
+                        <view class="form-picker-inner">
+                            <text class="form-value {{form.endDate === '' ? 'form-value-off' : ''}}">{{form.endDate === '' ? '不设，攒够为止' : form.endDate}}</text>
+                            <text class="form-arrow">›</text>
+                        </view>
+                    </picker>
+                    <text wx:if="{{form.endDate !== ''}}" class="form-clear" bind:tap="handleClearEnd">清除</text>
+                </view>
+            </view>
+
+            <text wx:if="{{formError !== ''}}" class="form-error">{{formError}}</text>
+
+            <view class="create-btn" hover-class="create-btn-press" bind:tap="handleCreate">
+                <text class="create-btn-text">设立目标</text>
+            </view>
+
+            <!-- 目标列表：进行中的排前面，每行一条细线 + 进度条 + 删除 -->
+            <view class="section-head">
+                <text class="kicker">已设立的目标</text>
+                <text class="section-sum num">{{rows.length}} 个</text>
+            </view>
+
+            <view wx:if="{{rows.length === 0}}" class="goal-empty">
+                <text class="goal-empty-text">还没有目标。选个起始日、填个金额，攒够就结束；只记录攒了多少也行。</text>
+            </view>
+
+            <view class="list">
+                <view class="goal-row {{index === rows.length - 1 ? 'goal-row-last' : ''}}" wx:for="{{rows}}" wx:key="id">
+                    <view class="goal-head">
+                        <text class="goal-name">{{item.title}}</text>
+                        <text class="goal-chip {{item.over ? '' : (item.done ? 'goal-chip-done' : (item.failed || item.ended ? 'goal-chip-fail' : ''))}}">{{item.stateText}}</text>
+                    </view>
+                    <text class="goal-sub num">{{item.kindText}} · {{item.rangeText}}</text>
+                    <view wx:if="{{item.hasTarget}}" class="goal-track">
+                        <view class="goal-fill" style="width: {{item.barWidth}}; background: {{item.barColor}};"></view>
+                    </view>
+                    <view class="goal-foot">
+                        <text class="goal-foot-text num">{{item.progressText}}</text>
+                        <view class="goal-del" hover-class="goal-del-press" data-id="{{item.id}}" bind:tap="handleRemoveGoal">
+                            <text class="goal-del-text">删除</text>
+                        </view>
+                    </view>
+                    <view class="goal-due">
+                        <text class="goal-due-text num">{{item.footText}}</text>
+                        <text wx:if="{{item.hasTarget}}" class="goal-due-text num">{{item.gapText}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <view class="bottom-space"></view>
+        </view>
+    </scroll-view>
+
+    <view wx:else class="fill">
+        <state-view state="{{viewState}}" desc="{{errorText}}" bind:action="handleRetry"></state-view>
+    </view>
+</view>

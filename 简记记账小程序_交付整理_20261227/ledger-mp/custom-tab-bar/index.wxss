@@ -1,0 +1,332 @@
+/* tabBar 主题变量（根节点绑定 theme-{{theme}}）——
+ * 与 app.wxss 的 .page 变量表同源，改色只改那一份，这里同步即可。 */
+.tabbar {
+    --c-01: #FFFFFF;
+    --c-02: #FFFFFF;
+    --c-03: #EFEFEF;
+    --c-04: #323232;
+    --c-05: #4A4A4A;
+    --c-06: #6E6E6E;
+    --c-07: rgba(50,50,50,0.04);
+    --c-08: #D43C33;
+    --c-09: #4A4A4A;
+    --c-10: #6E6E6E;
+    --c-11: rgba(212,60,51,0.10);
+    --c-12: rgba(212,60,51,0.16);
+    --c-13: rgba(255,255,255,0.90);
+    --c-14: rgba(212,60,51,0.28);
+    --c-15: #FFFFFF;
+    --c-16: #9A9A9A;
+    --c-17: rgba(212,60,51,0.20);
+    --c-18: #2E9E77;
+    --c-19: #D43C33;
+    --c-20: rgba(255,255,255,0.72);
+    --c-21: rgba(255,255,255,0.98);
+    --c-22: rgba(212,60,51,0.08);
+    --c-23: rgba(212,60,51,0.16);
+    --c-24: rgba(50,50,50,0.04);
+    --c-25: #EFEFEF;
+    --c-26: #FFFFFF;
+    --c-27: #D4D4D4;
+    --c-28: rgba(212,60,51,0.08);
+    --c-29: #C8C8C8;
+    --c-30: #C8C8C8;
+    --c-31: rgba(50,50,50,0.05);
+    --c-32: rgba(212,60,51,0.06);
+    --c-33: #C97A2B;
+    --c-34: rgba(255,255,255,0.76);
+    --c-35: rgba(255,255,255,0.95);
+    --c-36: rgba(255,255,255,0.93);
+    --c-37: #6E6E6E;
+    --c-38: #6E6E6E;
+    --c-39: #9A9A9A;
+    --c-40: rgba(50,50,50,0.04);
+    --c-41: rgba(212,60,51,0);
+    --c-42: rgba(212,60,51,0.22);
+    --c-43: rgba(212,60,51,0.32);
+    --c-44: #323232;
+    --c-45: #D43C33;
+    --c-46: #E0E0E0;
+    --c-47: #EAEAEA;
+    --c-48: #C8C8C8;
+    --c-49: #2E9E77;
+    --c-50: #323232;
+    --c-51: rgba(0,0,0,0.40);
+    --c-52: #FFFFFF;
+    --c-53: rgba(212,60,51,0.06);
+    --c-54: rgba(50,50,50,0.06);
+    --c-55: rgba(212,60,51,0.18);
+    --c-56: #D4D4D4;
+    --c-57: #C8C8C8;
+    --c-58: #323232;
+    --c-59: rgba(212,60,51,0.30);
+    --c-60: rgba(255,255,255,0.92);
+    --c-61: rgba(212,60,51,0.06);
+    --c-62: #FFFFFF;
+    /* 63：卡片描边。卡片只靠「白底 + 1rpx 细线」分层，不用阴影 */
+    --c-63: #EFEFEF;
+}
+
+.tabbar.theme-dark {
+    --c-01: #1E1E1E;
+    --c-02: #1E1E1E;
+    --c-03: #2A2A2A;
+    --c-04: #FFFFFF;
+    --c-05: #C8C8C8;
+    --c-06: #9A9A9A;
+    --c-07: rgba(255,255,255,0.05);
+    --c-08: #E4554B;
+    --c-09: #EAEAEA;
+    --c-10: #9A9A9A;
+    --c-11: rgba(228,85,75,0.14);
+    --c-12: rgba(228,85,75,0.22);
+    --c-13: rgba(30,30,30,0.92);
+    --c-14: rgba(228,85,75,0.32);
+    --c-15: #262626;
+    --c-16: #9A9A9A;
+    --c-17: rgba(228,85,75,0.26);
+    --c-18: #3FB183;
+    --c-19: #E4554B;
+    --c-20: rgba(18,18,18,0.72);
+    --c-21: #1E1E1E;
+    --c-22: rgba(228,85,75,0.12);
+    --c-23: rgba(228,85,75,0.22);
+    --c-24: rgba(255,255,255,0.06);
+    --c-25: #2A2A2A;
+    --c-26: #1E1E1E;
+    --c-27: rgba(255,255,255,0.16);
+    --c-28: rgba(228,85,75,0.14);
+    --c-29: #4A4A4A;
+    --c-30: #4A4A4A;
+    --c-31: rgba(255,255,255,0.08);
+    --c-32: rgba(228,85,75,0.10);
+    --c-33: #D9944A;
+    --c-34: rgba(18,18,18,0.76);
+    --c-35: #1E1E1E;
+    --c-36: #1E1E1E;
+    --c-37: #9A9A9A;
+    --c-38: #9A9A9A;
+    --c-39: #6E6E6E;
+    --c-40: rgba(255,255,255,0.05);
+    --c-41: rgba(228,85,75,0);
+    --c-42: rgba(228,85,75,0.28);
+    --c-43: rgba(228,85,75,0.40);
+    --c-44: #FFFFFF;
+    --c-45: #E4554B;
+    --c-46: #333333;
+    --c-47: #3A3A3A;
+    --c-48: #6E6E6E;
+    --c-49: #3FB183;
+    --c-50: #F0F0F0;
+    --c-51: rgba(0,0,0,0.60);
+    --c-52: #1E1E1E;
+    --c-53: rgba(228,85,75,0.10);
+    --c-54: rgba(0,0,0,0.30);
+    --c-55: rgba(228,85,75,0.24);
+    --c-56: #3A3A3A;
+    --c-57: #3A3A3A;
+    --c-58: #161616;
+    --c-59: rgba(228,85,75,0.36);
+    --c-60: rgba(18,18,18,0.92);
+    --c-61: rgba(228,85,75,0.08);
+    --c-62: #1E1E1E;
+    --c-63: #2A2A2A;
+}
+
+/* Skyline 自定义 tabBar：必须 position:absolute + pointer-events:auto */
+.tabbar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: auto;
+}
+
+/* 不用毛玻璃：实底卡片色 + 一条上边线（手册：禁用模糊，层次靠细线） */
+.tabbar-glass {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: #FFFFFF;
+    background: var(--c-52);
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-25);
+}
+
+.tabbar-row {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab {
+    flex: 1;
+    height: 104rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* 图标线条统一走 --ico，复用主题令牌：未选中灰、选中主色红 */
+    --ico: #6E6E6E;
+    --ico: var(--c-10);
+}
+
+.tab-on {
+    --ico: #D43C33;
+    --ico: var(--c-08);
+}
+
+.tab-press {
+    opacity: 0.55;
+}
+
+.tab-text {
+    font-size: 22rpx;
+    color: #6E6E6E;
+    color: var(--c-10);
+    letter-spacing: 2rpx;
+    margin-top: 8rpx;
+}
+
+.tab-on .tab-text {
+    color: #D43C33;
+    color: var(--c-08);
+}
+
+/* ============ 明细：三条细线，末线渐短（杂志式细线风） ============
+ * 三个图标线条粗细统一为 3rpx */
+.ico-list {
+    width: 36rpx;
+    height: 32rpx;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.ico-list-line {
+    height: 3rpx;
+    border-radius: 1.5rpx;
+    background: #6E6E6E;
+    background: var(--ico);
+}
+
+.ico-list-line:nth-child(1) {
+    width: 36rpx;
+}
+
+.ico-list-line:nth-child(2) {
+    width: 36rpx;
+}
+
+.ico-list-line:nth-child(3) {
+    width: 22rpx;
+}
+
+/* ============ 统计：三根细柱递增，无坐标轴 ============ */
+.ico-chart {
+    position: relative;
+    width: 36rpx;
+    height: 34rpx;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.ico-bar {
+    width: 3rpx;
+    border-radius: 1.5rpx 1.5rpx 0 0;
+    background: #6E6E6E;
+    background: var(--ico);
+}
+
+.ico-bar-1 {
+    height: 14rpx;
+}
+
+.ico-bar-2 {
+    height: 24rpx;
+}
+
+.ico-bar-3 {
+    height: 34rpx;
+}
+
+/* ============ 我的：圆头 + 肩弧，2rpx 细描边 ============ */
+.ico-user {
+    width: 36rpx;
+    height: 34rpx;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.ico-user-head {
+    width: 14rpx;
+    height: 14rpx;
+    border-radius: 7rpx;
+    border: 3rpx solid #6E6E6E;
+    border: 3rpx solid var(--ico);
+    box-sizing: border-box;
+}
+
+.ico-user-body {
+    width: 26rpx;
+    height: 12rpx;
+    margin-top: 4rpx;
+    border: 3rpx solid #6E6E6E;
+    border: 3rpx solid var(--ico);
+    border-bottom-width: 0;
+    border-radius: 13rpx 13rpx 0 0;
+    box-sizing: border-box;
+}
+
+.tab-plus-wrap {
+    width: 128rpx;
+    height: 104rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 记一笔：强调色实底圆 + 白色加号（原本的符号）。
+ * 它是「控件」，所以有形状；内容区没有形状。 */
+.tab-plus {
+    position: relative;
+    width: 92rpx;
+    height: 92rpx;
+    border-radius: 46rpx;
+    top: -20rpx;
+    background: #D43C33;
+    background: var(--c-45);
+    transition: transform 300ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.tab-plus-press {
+    transform: scale(0.94);
+}
+
+.plus-bar {
+    position: absolute;
+    background: #FFFFFF;
+    border-radius: 1rpx;
+}
+
+.plus-bar-h {
+    width: 30rpx;
+    height: 2rpx;
+    left: 31rpx;
+    top: 45rpx;
+}
+
+.plus-bar-v {
+    width: 2rpx;
+    height: 30rpx;
+    left: 45rpx;
+    top: 31rpx;
+}

@@ -1,0 +1,252 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg">
+    </view>
+
+    <nav-bar title="明细"></nav-bar>
+
+    <!-- 刊头：一行问候 + 两个隐藏式入口，一行月份。
+     * 没有任何容器——杂志式排版里，刊头属于页面本身，不属于某一张卡。 -->
+    <view class="masthead {{animClass}} rd1">
+        <view class="mast-row">
+            <text class="greet">{{greeting}}</text>
+            <view class="top-tools">
+                <view class="tool-ico" hover-class="tool-ico-press" bind:tap="handleOpenSearch">
+                    <view class="ico-search-ring"></view>
+                    <view class="ico-search-bar"></view>
+                </view>
+                <view class="tool-ico" hover-class="tool-ico-press" bind:tap="handleOpenCalendar">
+                    <view class="ico-cal">
+                        <view class="ico-cal-top"></view>
+                        <view class="ico-cal-dot"></view>
+                        <view class="ico-cal-dot ico-cal-dot2"></view>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <view class="month-line">
+            <view class="month-nav" hover-class="month-nav-press" bind:tap="handlePrevMonth" bind:longpress="handleJumpPrevYear">
+                <text class="chev">‹</text>
+            </view>
+            <picker class="month-pick" mode="date" fields="month" value="{{month}}" end="{{maxMonth}}" bindchange="handlePickMonth">
+                <view class="month-pick-inner">
+                    <text class="month-label">{{monthLabel}}</text>
+                    <text class="month-caret">▾</text>
+                </view>
+            </picker>
+            <view class="month-nav {{nextDisabled ? 'month-nav-off' : ''}}" hover-class="month-nav-press" bind:tap="handleNextMonth" bind:longpress="handleJumpNextYear">
+                <text class="chev">›</text>
+            </view>
+            <view wx:if="{{!nextDisabled}}" class="month-today" hover-class="month-today-press" bind:tap="handleBackToday">
+                <text class="month-today-text">本月</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 主角：本月支出。116rpx，整页只有这一处大字，
+     * 其余全部压到 22rpx 以下，靠字号断层而不是容器来分层。 -->
+    <view class="hero {{animClass}} rd2">
+        <text class="kicker">本月支出</text>
+        <view class="hero-line">
+            <text class="hero-cur">¥</text>
+            <text class="hero-num {{summary.expenseLong ? 'hero-num-s' : ''}}">{{summary.expenseText}}</text>
+        </view>
+        <view class="hero-meta">
+            <text class="meta-item">收入 {{summary.incomeText}}</text>
+            <view class="meta-sep"></view>
+            <text class="meta-item {{summary.balanceNegative ? 'meta-neg' : ''}}">结余 {{summary.balanceText}}</text>
+        </view>
+
+        <!-- 预算：一条实线取代卡片，读完数字顺手就看到还剩多少 -->
+        <view wx:if="{{budget.show}}" class="budget" hover-class="budget-press" bind:tap="handleOpenBudget">
+            <block wx:if="{{budget.hasBudget}}">
+                <view class="budget-line">
+                    <text class="kicker">预算</text>
+                    <text class="budget-percent num {{budget.levelClass}}">{{budget.percentText}}</text>
+                    <text class="budget-tip {{budget.levelClass}}">{{budget.tipText}}</text>
+                </view>
+                <view class="budget-track">
+                    <view class="budget-fill" style="width: {{budget.barWidth}}; background: {{budget.barColor}};"></view>
+                </view>
+            </block>
+            <view wx:else class="budget-line">
+                <text class="kicker">预算</text>
+                <text class="budget-hint">还没设置，点这里定个额度</text>
+                <text class="budget-arrow">›</text>
+            </view>
+        </view>
+
+        <!-- 目标：与周折叠同一套语言——头部一行可点，默认收起，
+         * 点开看每条进度；进度跟着流水自动走 -->
+        <view wx:if="{{goalRows.length > 0}}" class="goals">
+            <view class="goal-head" hover-class="goal-head-press" bind:tap="handleToggleGoals">
+                <text class="kicker">目标</text>
+                <text class="goal-count num">{{goalRows.length}} 个</text>
+                <text class="goal-fold num">{{goalsFolded ? '▸' : '▾'}}</text>
+            </view>
+            <block wx:if="{{!goalsFolded}}">
+                <view class="goal" wx:for="{{goalRows}}" wx:key="id">
+                    <view class="goal-line">
+                        <text class="goal-name">{{item.title}}</text>
+                        <text class="goal-percent num {{item.done ? 'goal-percent-done' : (item.failed ? 'goal-percent-fail' : '')}}">{{item.percentText}}</text>
+                        <text class="goal-tip num">{{item.progressText}}</text>
+                    </view>
+                    <view wx:if="{{item.hasTarget}}" class="budget-track">
+                        <view class="budget-fill" style="width: {{item.barWidth}}; background: {{item.barColor}};"></view>
+                    </view>
+                </view>
+            </block>
+        </view>
+    </view>
+
+    <!-- 账本：日期是分节眉标，记录直接排在页面上，一条细线一行。
+     * 不再「一天一张卡」，整列读下来是一本连续的账。 -->
+    <scroll-view
+        wx:if="{{viewState === 'ready'}}"
+        class="scroll"
+        type="list"
+        scroll-y="{{true}}"
+        refresher-enabled="{{true}}"
+        refresher-triggered="{{refreshing}}"
+        bind:refresherrefresh="handleRefresh"
+    >
+        <view class="list">
+            <view class="week {{animClass}}" style="animation-delay: {{index < 3 ? 260 + index * 80 : 0}}ms;" wx:for="{{weeks}}" wx:for-item="week" wx:key="key">
+                <view class="week-head" hover-class="day-head-press" bind:tap="handleToggleWeek" data-week="{{week.key}}">
+                    <text class="week-label">{{week.label}}</text>
+                    <text class="week-count">{{week.count}} 笔</text>
+                    <text class="day-sum num">{{week.summaryText}}</text>
+                    <text class="day-fold num">{{collapsedWeeks[week.key] ? '▸' : '▾'}}</text>
+                </view>
+
+                <block wx:if="{{!collapsedWeeks[week.key]}}">
+                    <view class="day" wx:for="{{week.days}}" wx:for-item="group" wx:key="date">
+                        <view class="day-head" hover-class="day-head-press" bind:tap="handleToggleDay" data-date="{{group.date}}">
+                            <text class="day-date">{{group.dateLabel}}</text>
+                            <text class="day-week">{{group.weekday}}</text>
+                            <text class="day-sum num">{{group.summaryText}}</text>
+                            <text class="day-fold num">{{collapsed[group.date] ? '▸ ' + group.items.length + ' 笔' : '▾'}}</text>
+                        </view>
+
+                        <view class="day-body" wx:if="{{!collapsed[group.date]}}">
+                            <view
+                                class="swipe {{index === group.items.length - 1 ? 'swipe-last' : ''}}"
+                                wx:for="{{group.items}}"
+                                wx:for-item="rec"
+                                wx:key="id"
+                            >
+                                <view class="swipe-inner {{swipeId === rec.id ? 'swipe-open' : ''}}">
+                                    <view
+                                        class="rec"
+                                        data-id="{{rec.id}}"
+                                        bind:tap="handleOpenRecord"
+                                        bind:longpress="handleLongPress"
+                                        bind:touchstart="handleTouchStart"
+                                        bind:touchend="handleTouchEnd"
+                                        hover-class="{{swipeId === rec.id ? 'none' : 'rec-press'}}"
+                                    >
+                                        <view class="rec-icon" style="background: {{rec.bgColor}};">
+                                            <text class="rec-emoji">{{rec.icon}}</text>
+                                        </view>
+                                        <view class="rec-main">
+                                            <text class="rec-name">{{rec.name}}</text>
+                                            <text wx:if="{{rec.note !== ''}}" class="rec-note">{{rec.note}}</text>
+                                        </view>
+                                        <text class="rec-amount num {{rec.amountClass}}">{{rec.amountText}}</text>
+                                    </view>
+                                    <view class="swipe-del" data-id="{{rec.id}}" bind:tap="handleSwipeDelete" hover-class="swipe-del-press">
+                                        <text class="swipe-del-text">删除</text>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+            </view>
+            <view class="tab-space"></view>
+        </view>
+    </scroll-view>
+
+    <!-- 骨架屏：与新版式同构——一条日期眉标 + 若干行，不再画卡片 -->
+    <view wx:elif="{{viewState === 'loading'}}" class="skeleton">
+        <view class="sk-card">
+            <view class="sk-day">
+                <view class="sk-bar sk-w1"></view>
+                <view class="sk-bar sk-w2"></view>
+            </view>
+            <view class="sk-body">
+                <view class="sk-row" wx:for="{{[1,2,3]}}" wx:key="*this">
+                    <view class="sk-icon"></view>
+                    <view class="sk-lines">
+                        <view class="sk-bar sk-w3"></view>
+                        <view class="sk-bar sk-w4"></view>
+                    </view>
+                    <view class="sk-bar sk-w5"></view>
+                </view>
+            </view>
+        </view>
+        <view class="sk-card">
+            <view class="sk-day">
+                <view class="sk-bar sk-w1"></view>
+                <view class="sk-bar sk-w2"></view>
+            </view>
+            <view class="sk-body">
+                <view class="sk-row" wx:for="{{[1,2]}}" wx:key="*this">
+                    <view class="sk-icon"></view>
+                    <view class="sk-lines">
+                        <view class="sk-bar sk-w3"></view>
+                    </view>
+                    <view class="sk-bar sk-w5"></view>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 首次进入的引导：不弹遮罩（Skyline 层级麻烦），直接占住内容区，看完划走 -->
+    <view wx:elif="{{viewState === 'onboard'}}" class="onboard">
+        <text class="kicker onboard-kicker">简记 · 第一笔</text>
+        <text class="onboard-title">只记一件事</text>
+        <text class="onboard-sub">把每天的花销记下来，剩下的交给它算</text>
+
+        <view class="onboard-steps">
+            <view class="onboard-step">
+                <text class="onboard-num">01</text>
+                <view class="onboard-step-body">
+                    <text class="onboard-step-title">点 ＋ 记一笔</text>
+                    <text class="onboard-step-desc">金额用自带键盘，分类点一下就选好</text>
+                </view>
+            </view>
+            <view class="onboard-step">
+                <text class="onboard-num">02</text>
+                <view class="onboard-step-body">
+                    <text class="onboard-step-title">左滑或长按改一笔</text>
+                    <text class="onboard-step-desc">删除、再来一笔，都在这一下里</text>
+                </view>
+            </view>
+            <view class="onboard-step">
+                <text class="onboard-num">03</text>
+                <view class="onboard-step-body">
+                    <text class="onboard-step-title">统计页看月度报告</text>
+                    <text class="onboard-step-desc">日均、结构、最大一笔，还有一句结论</text>
+                </view>
+            </view>
+        </view>
+
+        <view class="onboard-btn" hover-class="onboard-btn-press" bind:tap="handleStartOnboard">
+            <text class="onboard-btn-text">记第一笔</text>
+        </view>
+        <text class="onboard-skip" bind:tap="handleSkipOnboard">先随便看看</text>
+        <text class="onboard-privacy">数据只存在这台手机上，不上传、不联网</text>
+    </view>
+
+    <view wx:else class="fill">
+        <state-view
+            state="{{viewState}}"
+            title="{{viewState === 'empty' ? '本月还没有记账' : ''}}"
+            desc="{{viewState === 'empty' ? '点 ＋ 或下面的按钮，记下今天的第一笔' : errorText}}"
+            showAction="{{viewState === 'empty'}}"
+            actionText="记第一笔"
+            bind:action="handleGoAdd"
+        ></state-view>
+    </view>
+</view>

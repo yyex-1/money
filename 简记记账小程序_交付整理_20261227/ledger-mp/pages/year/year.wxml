@@ -1,0 +1,177 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg">
+    </view>
+
+    <nav-bar title="年度对比" showBack="{{true}}"></nav-bar>
+
+    <!-- 刊头：年份本身是这一页的主角。一个 116rpx 的年份数字，
+     * 比任何标题都更直接地说明「现在看的是哪一年」。 -->
+    <view class="year-bar">
+        <view class="year-btn {{prevDisabled ? 'year-btn-off' : ''}}" hover-class="year-btn-press" bind:tap="handlePrevYear">
+            <text class="year-arrow">‹</text>
+        </view>
+        <view class="year-main">
+            <text class="kicker">对比年份</text>
+            <text class="year-text num">{{year}}</text>
+        </view>
+        <view class="year-btn {{nextDisabled ? 'year-btn-off' : ''}}" hover-class="year-btn-press" bind:tap="handleNextYear">
+            <text class="year-arrow">›</text>
+        </view>
+    </view>
+
+    <scroll-view wx:if="{{viewState === 'ready'}}" class="scroll" type="list" scroll-y="{{true}}">
+        <view class="content">
+            <!-- 收支三格：竖线分界，delta 压在数字下面，不占额外一行 -->
+            <view class="ov">
+                <view class="ov-item">
+                    <text class="kicker">支出</text>
+                    <text class="ov-value num">{{summary.expenseText}}</text>
+                    <text class="ov-delta delta-{{expenseDelta.trend}}">{{expenseDelta.text}}</text>
+                </view>
+                <view class="ov-split"></view>
+                <view class="ov-item">
+                    <text class="kicker">收入</text>
+                    <text class="ov-value num income">{{summary.incomeText}}</text>
+                    <text class="ov-delta delta-{{incomeDelta.trend}}">{{incomeDelta.text}}</text>
+                </view>
+                <view class="ov-split"></view>
+                <view class="ov-item">
+                    <text class="kicker">结余</text>
+                    <text class="ov-value num {{summary.balanceNegative ? 'negative' : ''}}">{{summary.balanceText}}</text>
+                    <text class="ov-delta delta-flat">较 {{prevYear}}</text>
+                </view>
+            </view>
+
+            <view wx:if="{{prevEmpty}}" class="tip">
+                <text class="tip-text">{{prevYear}} 年没有记录，同比只能看本年</text>
+            </view>
+
+            <!-- 年份表：通栏表格，表头眉标，当前年份的行用左侧一条红线标记 -->
+            <view class="section">
+                <view class="section-head">
+                    <text class="kicker">逐年收支</text>
+                    <text class="section-note">点一行切换年份</text>
+                </view>
+
+                <view class="years">
+                    <view class="years-head">
+                        <text class="th th-year">年份</text>
+                        <text class="th">支出</text>
+                        <text class="th">收入</text>
+                        <text class="th">结余</text>
+                    </view>
+                    <view
+                        class="tr {{item.year === year ? 'tr-on' : ''}} {{index === yearRows.length - 1 ? 'tr-last' : ''}}"
+                        wx:for="{{yearRows}}"
+                        wx:key="year"
+                        data-year="{{item.year}}"
+                        bind:tap="handlePickYear"
+                        hover-class="tr-press"
+                    >
+                        <view class="td-year">
+                            <text class="td-year-text num">{{item.yearText}}</text>
+                            <text class="td-count">{{item.countText}}</text>
+                        </view>
+                        <text class="td num">{{item.expenseText}}</text>
+                        <text class="td num income">{{item.incomeText}}</text>
+                        <text class="td num {{item.balanceNegative ? 'negative' : ''}}">{{item.balanceText}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 月度对比：文字 tab + 细柱，两份数据同轴对比 -->
+            <view class="section">
+                <view class="seg">
+                    <view class="seg-item {{segIndex === 0 ? 'seg-item-on' : ''}}" data-index="0" bind:tap="handleSegTap">
+                        <text class="seg-text {{segIndex === 0 ? 'seg-text-on' : ''}}">支出对比</text>
+                    </view>
+                    <view class="seg-item {{segIndex === 1 ? 'seg-item-on' : ''}}" data-index="1" bind:tap="handleSegTap">
+                        <text class="seg-text {{segIndex === 1 ? 'seg-text-on' : ''}}">收入对比</text>
+                    </view>
+                </view>
+
+                <view class="chart-head">
+                    <text class="kicker">月度{{typeText}}</text>
+                    <view class="legend">
+                        <view class="legend-item">
+                            <view class="legend-dot legend-dot-cur"></view>
+                            <text class="legend-text">{{year}}</text>
+                        </view>
+                        <view class="legend-item">
+                            <view class="legend-dot legend-dot-prev"></view>
+                            <text class="legend-text">{{prevYear}}</text>
+                        </view>
+                    </view>
+                </view>
+
+                <view class="chart-body">
+                    <view
+                        class="chart-col {{item.future ? 'chart-col-future' : ''}}"
+                        wx:for="{{months}}"
+                        wx:key="label"
+                        data-index="{{index}}"
+                        bind:tap="handleChartTap"
+                        hover-class="chart-col-press"
+                    >
+                        <view class="chart-track">
+                            <view class="chart-bar chart-bar-prev" style="height: {{item.prevHeight}}%;"></view>
+                            <view class="chart-bar chart-bar-cur" style="height: {{item.currentHeight}}%;"></view>
+                        </view>
+                        <text class="chart-label">{{item.label}}</text>
+                        <view wx:if="{{chartActive === index && !item.future && (item.hasCurrent || item.hasPrev)}}" class="chart-tip {{index === 0 ? 'tip-align-left' : (index === months.length - 1 ? 'tip-align-right' : '')}}">
+                            <text class="chart-tip-cur">{{year}} ¥{{item.currentText}}</text>
+                            <text class="chart-tip-prev">{{prevYear}} ¥{{item.prevText}}</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="chart-base"></view>
+                <text class="chart-foot">单位：元 · 深色为 {{year}} 年</text>
+            </view>
+
+            <!-- 分类对比：每类两行——本年金額 + 一条对比条 -->
+            <view class="section">
+                <view class="section-head">
+                    <text class="kicker">{{typeText}}分类对比</text>
+                    <text class="section-note num">本年合计 {{categoryTotalText}}</text>
+                </view>
+
+                <view wx:if="{{categoryEmpty}}" class="cy-empty">
+                    <text class="cy-empty-text">这两年还没有{{typeText}}记录</text>
+                </view>
+
+                <view wx:else class="cy-list">
+                    <view class="cy-row" wx:for="{{categoryRows}}" wx:key="id">
+                        <view class="cy-icon" style="background: {{item.bgColor}};">
+                            <text class="cy-emoji">{{item.icon}}</text>
+                        </view>
+                        <view class="cy-main">
+                            <view class="cy-line">
+                                <text class="cy-name">{{item.name}}</text>
+                                <text class="cy-count">{{item.countText}}</text>
+                                <text class="cy-amount num">{{item.currentText}}</text>
+                            </view>
+                            <view class="cy-bar-bg">
+                                <view class="cy-bar" style="width: {{item.barWidth}}; background: {{item.barColor}};"></view>
+                            </view>
+                            <view class="cy-sub">
+                                <text class="cy-prev">{{prevYear}} 年 {{item.prevText}}</text>
+                                <text class="cy-delta delta-{{item.deltaTrend}}">{{item.deltaText}}</text>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+
+            <view class="bottom-space"></view>
+        </view>
+    </scroll-view>
+
+    <view wx:else class="fill">
+        <state-view
+            state="{{viewState}}"
+            title="{{viewState === 'empty' ? '还没有可对比的数据' : ''}}"
+            desc="{{viewState === 'empty' ? '记满一年就能看到年度变化' : errorText}}"
+            bind:action="handleRetry"
+        ></state-view>
+    </view>
+</view>

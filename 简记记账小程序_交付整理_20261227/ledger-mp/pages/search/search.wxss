@@ -1,0 +1,325 @@
+/* 搜索页：杂志式。
+ * 顺序：一条底线输入 → 范围文字 tab → 命中笔数（主角）→ 结果列表。
+ * 没有卡片：输入栏靠一条底线定位，结果靠字号断层区分主次，列表靠细线分天。 */
+
+/* ———————— 输入栏：只有底线 ———————— */
+.search-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin: 10rpx 48rpx 0 48rpx;
+    padding: 0 0 10rpx 0;
+    border-bottom: 2rpx solid #323232;
+    border-bottom: 2rpx solid var(--c-04);
+    flex-shrink: 0;
+}
+
+.search-icon {
+    font-size: 24rpx;
+    line-height: 28rpx;
+    margin-right: 14rpx;
+    opacity: 0.55;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    height: 72rpx;
+    font-size: 28rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.search-placeholder {
+    color: #9A9A9A;
+    color: var(--c-16);
+    font-size: 26rpx;
+}
+
+.search-clear {
+    width: 56rpx;
+    height: 56rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-clear-press {
+    opacity: 0.45;
+}
+
+.search-clear-text {
+    font-size: 32rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    line-height: 32rpx;
+}
+
+/* ———————— 范围：文字 tab ———————— */
+.scope-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20rpx 48rpx 0 48rpx;
+    flex-shrink: 0;
+}
+
+.scope-chip {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8rpx 26rpx 10rpx 0;
+    margin-right: 12rpx;
+    border-bottom: 2rpx solid rgba(212,60,51, 0);
+    border-bottom: 2rpx solid var(--c-41);
+}
+
+.scope-chip-on {
+    border-bottom: 2rpx solid #D43C33;
+    border-bottom: 2rpx solid var(--c-08);
+}
+
+.scope-chip-press {
+    opacity: 0.55;
+}
+
+.scope-text {
+    font-size: 22rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 2rpx;
+}
+
+.scope-text-on {
+    color: #323232;
+    color: var(--c-04);
+}
+
+/* ———————— 结果：命中笔数是主角 ———————— */
+.result {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 32rpx 48rpx 24rpx 48rpx;
+    flex-shrink: 0;
+}
+
+.result-main {
+    display: flex;
+    flex-direction: column;
+}
+
+.result-line {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    margin-top: 4rpx;
+}
+
+.result-count {
+    font-size: 76rpx;
+    line-height: 80rpx;
+    font-weight: 300;
+    letter-spacing: -2rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.result-unit {
+    font-size: 22rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: 8rpx;
+}
+
+.result-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding-bottom: 6rpx;
+}
+
+.result-row {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    margin-top: 6rpx;
+}
+
+.result-label {
+    font-size: 19rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-right: 12rpx;
+    letter-spacing: 1rpx;
+}
+
+.result-value {
+    font-size: 22rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+}
+
+.result-in {
+    color: #2E9E77;
+    color: var(--c-18);
+}
+
+.result-split {
+    width: 1rpx;
+    height: 52rpx;
+    background: #EFEFEF;
+    background: var(--c-63);
+}
+
+/* ———————— 列表：日期眉标 + 行 ———————— */
+.list {
+    padding: 0;
+}
+
+.day {
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.day-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    padding: 26rpx 48rpx 6rpx 48rpx;
+}
+
+.day-date {
+    font-size: 21rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    letter-spacing: 3rpx;
+}
+
+.day-week {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: 12rpx;
+    letter-spacing: 1rpx;
+}
+
+.day-sum {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: auto;
+    letter-spacing: 0.5rpx;
+}
+
+.day-body {
+    padding: 0 48rpx;
+}
+
+.rec {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 108rpx;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.rec-last {
+    border-bottom: 0;
+}
+
+.rec-press {
+    background: rgba(50,50,50, 0.05);
+    background: var(--c-24);
+}
+
+.rec-icon {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rec-emoji {
+    font-size: 28rpx;
+    line-height: 32rpx;
+}
+
+.rec-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding-left: 22rpx;
+}
+
+.rec-name {
+    font-size: 28rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.rec-note {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    margin-top: 4rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.rec-amount {
+    font-size: 34rpx;
+    margin-left: 16rpx;
+    font-weight: 500;
+}
+
+.amount-transfer {
+    color: #6E6E6E;
+    color: var(--c-02);
+}
+.amount-out {
+    color: #323232;
+    color: var(--c-04);
+}
+
+.amount-in {
+    color: #2E9E77;
+    color: var(--c-18);
+}
+
+.bottom-space {
+    height: 190rpx;
+}
+
+/* 空态：一句眉标式的话，不用 emoji 大图标 */
+.hint {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 48rpx;
+}
+
+.hint-title {
+    font-size: 44rpx;
+    line-height: 52rpx;
+    font-weight: 300;
+    color: #323232;
+    color: var(--c-04);
+    letter-spacing: 2rpx;
+}
+
+.hint-desc {
+    font-size: 21rpx;
+    line-height: 34rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-top: 12rpx;
+}

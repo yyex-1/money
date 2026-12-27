@@ -1,0 +1,750 @@
+/* 首页：杂志式账本。
+ * 排序：刊头 → 主角数字 → 预算 → 账本列表。
+ * 全页没有一张卡片：段落之间是留白，行与行之间是 1rpx 细线，
+ * 日期不再是容器，而是「分节眉标」，整列读下来是一本连续的账。
+ * 唯一的颜色重音是预算条与超支数字上的 #D43C33。 */
+
+/* ———————— 刊头 ———————— */
+.masthead {
+    padding: 14rpx 48rpx 0 48rpx;
+    flex-shrink: 0;
+}
+
+.mast-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    height: 56rpx;
+}
+
+.greet {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 4rpx;
+}
+
+/* 两个入口不是按钮：无底色、无边框，只有一枚细线图标。
+ * 需要时它在，不需要时它是背景的一部分。 */
+.top-tools {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-right: -12rpx;
+}
+
+.tool-ico {
+    position: relative;
+    width: 64rpx;
+    height: 64rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tool-ico-press {
+    opacity: 0.45;
+}
+
+/* 放大镜：圆环 + 斜柄，纯 CSS 画，避免 emoji 的彩色破坏冷静感 */
+.ico-search-ring {
+    position: absolute;
+    left: 17rpx;
+    top: 15rpx;
+    width: 20rpx;
+    height: 20rpx;
+    border: 2rpx solid rgba(50,50,50, 0.5);
+    border: 2rpx solid var(--c-09);
+    border-radius: 12rpx;
+}
+
+.ico-search-bar {
+    position: absolute;
+    left: 34rpx;
+    top: 33rpx;
+    width: 11rpx;
+    height: 2rpx;
+    background: rgba(50,50,50, 0.5);
+    background: var(--c-09);
+    transform: rotate(45deg);
+}
+
+/* 日历：方框 + 顶栏 + 两个点 */
+.ico-cal {
+    position: absolute;
+    left: 19rpx;
+    top: 20rpx;
+    width: 26rpx;
+    height: 24rpx;
+    border: 2rpx solid rgba(50,50,50, 0.5);
+    border: 2rpx solid var(--c-09);
+    border-radius: 4rpx;
+}
+
+.ico-cal-top {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 7rpx;
+    height: 1rpx;
+    background: rgba(50,50,50, 0.3);
+    background: var(--c-10);
+}
+
+.ico-cal-dot {
+    position: absolute;
+    left: 5rpx;
+    top: 12rpx;
+    width: 4rpx;
+    height: 4rpx;
+    border-radius: 2rpx;
+    background: rgba(50,50,50, 0.5);
+    background: var(--c-09);
+}
+
+.ico-cal-dot2 {
+    left: 14rpx;
+}
+
+/* ———————— 月份：刊头标题，加粗字距，左右各一个箭头 ———————— */
+.month-line {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 4rpx;
+    margin-left: -44rpx;
+}
+
+.month-nav {
+    width: 44rpx;
+    height: 60rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.month-nav-press {
+    opacity: 0.4;
+}
+
+.month-nav-off {
+    opacity: 0.2;
+}
+
+.chev {
+    font-size: 36rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    line-height: 36rpx;
+    margin-top: -4rpx;
+}
+
+.month-label {
+    font-size: 36rpx;
+    color: #323232;
+    color: var(--c-04);
+    letter-spacing: 3rpx;
+}
+
+/* ———————— 主角：本月支出 ————————
+ * 直接落在页面底上，没有背景、没有边、没有圆角。
+ * 它之所以是主角，只因为它是整页唯一一个 116rpx 的东西。 */
+.hero {
+    padding: 22rpx 48rpx 0 48rpx;
+    flex-shrink: 0;
+}
+
+.hero-line {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    margin-top: 2rpx;
+}
+
+.hero-cur {
+    font-size: 32rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    margin-right: 12rpx;
+    margin-bottom: 26rpx;
+}
+
+.hero-meta {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 4rpx;
+}
+
+.meta-item {
+    font-size: 21rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    letter-spacing: 0.5rpx;
+}
+
+.meta-sep {
+    width: 1rpx;
+    height: 18rpx;
+    background: rgba(50,50,50, 0.10);
+    background: var(--c-27);
+    margin: 0 18rpx;
+}
+
+.meta-neg {
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+/* ———————— 预算：一上一线、下面一条 4rpx 的实条 ————————
+ * 不用卡片也不用百分比环：一条线读「进度」，一行字读「还剩多少」。 */
+.budget {
+    margin-top: 34rpx;
+    padding-top: 20rpx;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.budget-press {
+    opacity: 0.7;
+}
+
+.budget-line {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.budget-percent {
+    font-size: 21rpx;
+    margin-left: 16rpx;
+    letter-spacing: 0.5rpx;
+}
+
+.budget-tip {
+    font-size: 21rpx;
+    margin-left: auto;
+    opacity: 0.8;
+}
+
+.budget-hint {
+    font-size: 21rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: 18rpx;
+}
+
+.budget-arrow {
+    font-size: 26rpx;
+    color: #D4D4D4;
+    color: var(--c-29);
+    margin-left: auto;
+}
+
+.budget-track {
+    margin-top: 16rpx;
+    height: 4rpx;
+    background: rgba(50,50,50, 0.06);
+    background: var(--c-54);
+    overflow: hidden;
+}
+
+.budget-fill {
+    height: 4rpx;
+}
+
+/* 预算状态色：安全 / 接近上限 / 超支 */
+.lv-safe {
+    color: #4A4A4A;
+    color: var(--c-05);
+}
+
+.lv-warn {
+    color: #C97A2B;
+    color: var(--c-33);
+}
+
+.lv-over {
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+/* ———————— 账本：日期是眉标，不是容器 ————————
+ * .day 只保留一条通栏上空线；行与行之间在内文宽度内画线，
+ * 于是「一天的记录」与「另一天的记录」靠线的通断就能分清，不需要圆角。 */
+.list {
+    padding: 36rpx 0 0 0;
+}
+
+.day {
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+/* 周标题：折叠的第一层，比日头重一档（26rpx 加粗 vs 21rpx） */
+.week-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    padding: 34rpx 48rpx 4rpx 48rpx;
+}
+
+.week-label {
+    font-size: 26rpx;
+    line-height: 30rpx;
+    font-weight: bold;
+    color: #323232;
+    color: var(--c-04);
+    letter-spacing: 1rpx;
+}
+
+.week-count {
+    font-size: 20rpx;
+    line-height: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: 14rpx;
+}
+
+.day-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    padding: 20rpx 48rpx 6rpx 48rpx;
+}
+
+.day-date {
+    font-size: 21rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    letter-spacing: 3rpx;
+}
+
+.day-week {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: 12rpx;
+    letter-spacing: 1rpx;
+}
+
+.day-sum {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: auto;
+    letter-spacing: 0.5rpx;
+}
+
+/* 折叠指示：收起时显示「▸ N 笔」，展开时显示「▾」 */
+.day-fold {
+    font-size: 20rpx;
+    line-height: 20rpx;
+    color: #C8C8C8;
+    color: var(--c-30);
+    margin-left: 16rpx;
+}
+
+.day-head-press {
+    opacity: 0.6;
+}
+
+.day-body {
+    padding: 0 48rpx;
+}
+
+/* 左滑容器：内容层 + 删除层横向排布，整体左移露出按钮。
+ * 不用绝对定位，避免半透明表面下按钮透出来的问题。
+ * 宽度全部用 flex 分配，不写 100% 百分比——Skyline 的
+ * defaultContentBox 模式下「100% + padding」会撑破容器，
+ * 把按钮顶出可视区。 */
+.swipe {
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+    overflow: hidden;
+}
+
+.swipe-last {
+    border-bottom: 0;
+}
+
+.swipe-inner {
+    display: flex;
+    flex-direction: row;
+    transition: transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.swipe-open {
+    transform: translateX(-136rpx);
+}
+
+.rec {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 112rpx;
+    flex: 1;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.swipe-del {
+    width: 136rpx;
+    height: 112rpx;
+    flex-shrink: 0;
+    /* 负外边距把按钮拉到内容层右侧之外：内容层占满整行，
+     * 按钮平时被 overflow:hidden 裁掉，左移 136rpx 后恰好完整露出，
+     * 位移量和按钮宽度严格相等，不会多滑也不会少滑 */
+    margin-right: -136rpx;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #D43C33;
+    background: var(--c-19);
+}
+
+.swipe-del-press {
+    opacity: 0.82;
+}
+
+.swipe-del-text {
+    font-size: 26rpx;
+    /* 红底按钮文字两个主题下都保持纯白，不随 c-15 翻转 */
+    color: #FFFFFF;
+    white-space: nowrap;
+}
+
+.rec-press {
+    opacity: 0.5;
+}
+
+/* 分类图标：56rpx 的柔色方块。颜色只用来做识别，不做装饰 */
+.rec-icon {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rec-emoji {
+    font-size: 28rpx;
+    line-height: 32rpx;
+}
+
+.rec-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding-left: 24rpx;
+}
+
+.rec-name {
+    font-size: 28rpx;
+    color: #323232;
+    color: var(--c-04);
+    letter-spacing: 0.5rpx;
+}
+
+.rec-note {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-top: 4rpx;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.rec-amount {
+    font-size: 34rpx;
+    margin-left: 18rpx;
+    color: #323232;
+    color: var(--c-04);
+    letter-spacing: 0;
+}
+
+.amount-in {
+    color: #2E9E77;
+    color: var(--c-18);
+}
+
+.amount-transfer {
+    color: #6E6E6E;
+    color: var(--c-02);
+}
+.amount-out {
+    color: #323232;
+    color: var(--c-04);
+}
+
+/* ———————— 骨架屏：与新版式同构（眉标 + 行 + 细线），不画卡片 ———————— */
+.skeleton {
+    flex: 1;
+    min-height: 0;
+    padding: 36rpx 0 0 0;
+    overflow: hidden;
+}
+
+.sk-card {
+    margin-bottom: 8rpx;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.sk-day {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 28rpx 48rpx 10rpx 48rpx;
+}
+
+.sk-body {
+    padding: 0 48rpx;
+}
+
+.sk-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 112rpx;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.sk-icon {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 16rpx;
+    background: rgba(50,50,50, 0.05);
+    background: var(--c-24);
+    margin-right: 24rpx;
+    animation: sk-pulse 1.5s ease-in-out infinite;
+}
+
+.sk-lines {
+    flex: 1;
+    min-width: 0;
+}
+
+.sk-bar {
+    height: 16rpx;
+    border-radius: 8rpx;
+    background: rgba(50,50,50, 0.05);
+    background: var(--c-24);
+    animation: sk-pulse 1.5s ease-in-out infinite;
+}
+
+.sk-w1 { width: 132rpx; }
+.sk-w2 { width: 72rpx; margin-left: 18rpx; }
+.sk-w3 { width: 46%; margin-bottom: 12rpx; }
+.sk-w4 { width: 30%; }
+.sk-w5 { width: 96rpx; }
+
+@keyframes sk-pulse {
+    0% { opacity: 0.45; }
+    50% { opacity: 1; }
+    100% { opacity: 0.45; }
+}
+
+/* ———————— 首次引导 ————————
+ * 占住内容区而不是弹遮罩：Skyline 里浮层层级容易踩坑，直接排布最稳。
+ * 版式沿用杂志式：一个眉标、一句主张、三条编号步骤，全部靠留白分节。
+ */
+.onboard {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 56rpx 48rpx 0 48rpx;
+    animation: rise-in 620ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.onboard-kicker {
+    letter-spacing: 6rpx;
+}
+
+.onboard-title {
+    font-size: 64rpx;
+    line-height: 72rpx;
+    font-weight: 300;
+    color: #323232;
+    color: var(--c-04);
+    margin-top: 22rpx;
+    letter-spacing: 2rpx;
+}
+
+.onboard-sub {
+    font-size: 23rpx;
+    line-height: 38rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    margin-top: 14rpx;
+}
+
+.onboard-steps {
+    margin-top: 56rpx;
+}
+
+.onboard-step {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 26rpx 0;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.onboard-num {
+    width: 56rpx;
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 2rpx;
+    line-height: 40rpx;
+    flex-shrink: 0;
+}
+
+.onboard-step-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.onboard-step-title {
+    font-size: 28rpx;
+    color: #323232;
+    color: var(--c-04);
+    letter-spacing: 0.5rpx;
+}
+
+.onboard-step-desc {
+    font-size: 22rpx;
+    line-height: 34rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    margin-top: 8rpx;
+}
+
+/* 引导按钮是整页唯一的实底控件，和内容形成明确区分 */
+.onboard-btn {
+    height: 92rpx;
+    border-radius: 12rpx;
+    background: #D43C33;
+    background: var(--c-45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 44rpx;
+}
+
+.onboard-btn-press {
+    opacity: 0.82;
+}
+
+.onboard-btn-text {
+    font-size: 27rpx;
+    color: #FFFFFF;
+    letter-spacing: 4rpx;
+}
+
+.onboard-skip {
+    font-size: 22rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    margin-top: 28rpx;
+    padding: 12rpx 0;
+    text-align: center;
+    letter-spacing: 1rpx;
+}
+
+.onboard-privacy {
+    font-size: 20rpx;
+    color: #C8C8C8;
+    color: var(--c-57);
+    margin-top: auto;
+    margin-bottom: 190rpx;
+    letter-spacing: 1rpx;
+}
+
+/* ———————— 本月目标：与预算块同一套细线语言 ———————— */
+.goals {
+    margin-top: 26rpx;
+    padding-top: 4rpx;
+}
+
+/* 目标折叠头：与周标题同一套行布局 */
+.goal-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.goal-head-press {
+    opacity: 0.6;
+}
+
+.goal-count {
+    font-size: 24rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: 16rpx;
+}
+
+.goal-fold {
+    font-size: 24rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.goal {
+    margin-top: 18rpx;
+}
+
+.goal-line {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.goal-name {
+    font-size: 24rpx;
+    color: #323232;
+    color: var(--c-04);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.goal-percent {
+    font-size: 24rpx;
+    margin-left: 16rpx;
+    color: #D43C33;
+    color: var(--c-08);
+}
+
+.goal-percent-done {
+    color: #2E9E77;
+    color: var(--c-18);
+}
+
+.goal-percent-fail {
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.goal-tip {
+    font-size: 24rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: auto;
+    flex-shrink: 0;
+}

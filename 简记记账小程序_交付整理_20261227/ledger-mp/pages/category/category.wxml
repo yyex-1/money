@@ -1,0 +1,118 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg">
+    </view>
+
+    <nav-bar title="分类管理" showBack="{{true}}"></nav-bar>
+
+    <!-- 页头：分类总数做主角。列表页也需要一个「先看一眼就知道规模」的数字 -->
+    <view class="page-head">
+        <text class="kicker">{{segIndex === 0 ? '支出分类' : '收入分类'}}</text>
+        <view class="head-line">
+            <text class="head-count num">{{list.length}}</text>
+            <text class="head-unit">个</text>
+        </view>
+    </view>
+
+    <view class="seg">
+        <view class="seg-item {{segIndex === 0 ? 'seg-item-on' : ''}}" data-index="0" bind:tap="handleSegTap">
+            <text class="seg-text {{segIndex === 0 ? 'seg-text-on' : ''}}">支出分类</text>
+        </view>
+        <view class="seg-item {{segIndex === 1 ? 'seg-item-on' : ''}}" data-index="1" bind:tap="handleSegTap">
+            <text class="seg-text {{segIndex === 1 ? 'seg-text-on' : ''}}">收入分类</text>
+        </view>
+    </view>
+
+    <scroll-view wx:if="{{viewState === 'ready'}}" class="scroll" type="list" scroll-y="{{true}}">
+        <view class="content">
+            <view class="list-card">
+                <view
+                    class="row {{index === list.length - 1 ? 'row-last' : ''}}"
+                    wx:for="{{list}}"
+                    wx:key="id"
+                >
+                    <view class="row-icon" style="background: {{item.bgColor}};">
+                        <text class="row-emoji">{{item.icon}}</text>
+                    </view>
+                    <view class="row-main">
+                        <text class="row-name {{item.hidden ? 'row-name-off' : ''}}">{{item.name}}</text>
+                        <text class="row-badge">{{item.badge}}{{item.hidden ? ' · 已隐藏' : ''}}</text>
+                    </view>
+                    <view
+                        class="row-btn"
+                        data-id="{{item.id}}"
+                        data-hidden="{{item.hidden}}"
+                        bind:tap="handleToggleHidden"
+                        hover-class="row-btn-press"
+                    >
+                        <text class="row-btn-text">{{item.hidden ? '显示' : '隐藏'}}</text>
+                    </view>
+                    <view
+                        wx:if="{{!item.builtin}}"
+                        class="row-btn row-btn-danger"
+                        data-id="{{item.id}}"
+                        data-name="{{item.name}}"
+                        bind:tap="handleRemove"
+                        hover-class="row-btn-press"
+                    >
+                        <text class="row-btn-text-danger">删除</text>
+                    </view>
+                </view>
+            </view>
+            <text class="hint">隐藏的分类不会出现在记账页，历史记录不受影响。</text>
+            <view class="bottom-space"></view>
+        </view>
+    </scroll-view>
+
+    <view wx:else class="fill">
+        <state-view state="{{viewState}}" title="还没有分类" desc="{{errorText}}" bind:action="handleRetry"></state-view>
+    </view>
+
+    <view class="bottom-bar">
+        <view class="add-btn" hover-class="add-btn-press" bind:tap="handleOpenSheet">
+            <text class="add-btn-text">＋ 新增分类</text>
+        </view>
+    </view>
+
+    <view wx:if="{{showSheet}}" class="sheet">
+        <view class="sheet-mask" bind:tap="handleMaskTap"></view>
+        <view class="sheet-panel">
+            <view class="sheet-head">
+                <text class="sheet-title">新增{{segIndex === 0 ? '支出' : '收入'}}分类</text>
+                <text class="sheet-cancel" bind:tap="handleCloseSheet">取消</text>
+            </view>
+
+            <view class="sheet-preview">
+                <view class="sheet-icon">
+                    <text class="sheet-icon-emoji">{{formIcon}}</text>
+                </view>
+                <input
+                    class="sheet-input"
+                    value="{{formName}}"
+                    placeholder="分类名称，最多 6 个字"
+                    placeholder-class="sheet-placeholder"
+                    maxlength="6"
+                    confirm-type="done"
+                    bindinput="handleNameInput"
+                />
+            </view>
+
+            <view class="sheet-icons">
+                <view
+                    class="sheet-icon-cell {{formIcon === item ? 'sheet-icon-on' : ''}}"
+                    wx:for="{{iconChoices}}"
+                    wx:key="*this"
+                    data-icon="{{item}}"
+                    bind:tap="handlePickIcon"
+                >
+                    <text class="sheet-icon-cell-emoji">{{item}}</text>
+                </view>
+            </view>
+
+            <text wx:if="{{sheetError !== ''}}" class="sheet-error">{{sheetError}}</text>
+
+            <view class="sheet-save" hover-class="sheet-save-press" bind:tap="handleSaveCategory">
+                <text class="sheet-save-text">{{submitting ? '保存中' : '保存分类'}}</text>
+            </view>
+        </view>
+    </view>
+</view>

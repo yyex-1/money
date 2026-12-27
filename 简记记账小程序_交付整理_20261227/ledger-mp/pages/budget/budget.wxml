@@ -1,0 +1,104 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg">
+    </view>
+
+    <nav-bar title="月度预算" showBack="{{true}}"></nav-bar>
+
+    <scroll-view wx:if="{{viewState === 'ready'}}" class="scroll" type="list" scroll-y="{{true}}">
+        <view class="content">
+            <!-- 刊头：只有月份，一页从这里开始 -->
+            <view class="page-head">
+                <text class="kicker">总预算 · {{monthLabel}}</text>
+            </view>
+
+            <!-- 主角：总预算。数字大到可以当标题读，
+             * 下面紧接一条 8rpx 的进度条——「设了多少」和「用了多少」在同一眼里。 -->
+            <view class="total">
+                <view class="total-row">
+                    <text class="total-currency">¥</text>
+                    <input
+                        class="total-input num"
+                        type="digit"
+                        value="{{totalInput}}"
+                        placeholder="0"
+                        placeholder-class="total-placeholder"
+                        cursor-spacing="24"
+                        confirm-type="done"
+                        bindinput="handleTotalInput"
+                        bindblur="handleTotalBlur"
+                        bindconfirm="handleTotalBlur"
+                    />
+                </view>
+
+                <text wx:if="{{totalError !== ''}}" class="field-error">{{totalError}}</text>
+                <text wx:else class="field-hint">留空或填 0 表示不设预算</text>
+
+                <view class="usage">
+                    <view class="usage-line">
+                        <text class="usage-used">本月已支出 <text class="usage-used-num num">¥{{usedText}}</text></text>
+                        <text wx:if="{{progress.hasBudget}}" class="usage-tip {{progress.levelClass}}">{{progress.tipText}}</text>
+                    </view>
+                    <view wx:if="{{progress.hasBudget}}" class="usage-track">
+                        <view class="usage-fill" style="width: {{progress.barWidth}}; background: {{progress.barColor}};"></view>
+                    </view>
+                    <text wx:if="{{progress.hasBudget}}" class="usage-percent num {{progress.levelClass}}">已用 {{progress.percentText}}</text>
+                </view>
+            </view>
+
+            <!-- 分类额度：表格式列表。右侧的输入框只有一条下划线，
+             * 读起来是「填空题」而不是「一堆控件」。 -->
+            <view class="section-head">
+                <text class="kicker">分类额度</text>
+                <text class="section-sum num">合计 ¥{{limitSumText}}</text>
+            </view>
+
+            <view class="list">
+                <block wx:for="{{rows}}" wx:key="id">
+                    <view class="row {{index === rows.length - 1 ? 'row-last' : ''}}">
+                        <view class="row-icon" style="background: {{item.bgColor}};">
+                            <text class="row-emoji">{{item.icon}}</text>
+                        </view>
+                        <view class="row-main">
+                            <view class="row-title">
+                                <text class="row-name">{{item.name}}</text>
+                                <text wx:if="{{item.hasLimit}}" class="row-chip num {{item.levelClass}}">{{item.percentText}}</text>
+                            </view>
+                            <text class="row-sub num">{{item.subText}}</text>
+                        </view>
+                        <view class="row-field {{item.error !== '' ? 'row-field-error' : ''}}">
+                            <text class="row-prefix">¥</text>
+                            <input
+                                class="row-input num"
+                                type="digit"
+                                value="{{item.inputValue}}"
+                                placeholder="不限"
+                                placeholder-class="row-placeholder"
+                                data-index="{{index}}"
+                                data-id="{{item.id}}"
+                                cursor-spacing="24"
+                                confirm-type="done"
+                                bindinput="handleLimitInput"
+                                bindblur="handleLimitBlur"
+                                bindconfirm="handleLimitBlur"
+                            />
+                        </view>
+                    </view>
+                    <text wx:if="{{item.error !== ''}}" class="row-error">{{item.error}}</text>
+                </block>
+            </view>
+
+            <text wx:if="{{sumWarning !== ''}}" class="warn-text">{{sumWarning}}</text>
+            <text class="hint">分类额度用来单独盯住某几类花销，不设也能只用总预算。</text>
+
+            <view class="clear-btn" hover-class="clear-btn-press" bind:tap="handleOpenClear">
+                <text class="clear-btn-text">清除预算设置</text>
+            </view>
+
+            <view class="bottom-space"></view>
+        </view>
+    </scroll-view>
+
+    <view wx:else class="fill">
+        <state-view state="{{viewState}}" desc="{{errorText}}" bind:action="handleRetry"></state-view>
+    </view>
+</view>

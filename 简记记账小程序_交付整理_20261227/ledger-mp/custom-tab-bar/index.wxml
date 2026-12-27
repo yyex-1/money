@@ -1,0 +1,38 @@
+<view class="tabbar {{theme === 'dark' ? 'theme-dark' : ''}}">
+    <view class="tabbar-glass"></view>
+
+    <view class="tabbar-row">
+        <view class="tab {{selected === 0 ? 'tab-on' : ''}}" data-index="0" bind:tap="handleTab" hover-class="tab-press">
+            <view class="ico-list">
+                <view class="ico-list-line"></view>
+                <view class="ico-list-line"></view>
+                <view class="ico-list-line"></view>
+            </view>
+            <text class="tab-text">明细</text>
+        </view>
+
+        <view class="tab-plus-wrap">
+            <view class="tab-plus" bind:tap="handleAdd" hover-class="tab-plus-press">
+                <view class="plus-bar plus-bar-h"></view>
+                <view class="plus-bar plus-bar-v"></view>
+            </view>
+        </view>
+
+        <view class="tab {{selected === 1 ? 'tab-on' : ''}}" data-index="1" bind:tap="handleTab" hover-class="tab-press">
+            <view class="ico-chart">
+                <view class="ico-bar ico-bar-1"></view>
+                <view class="ico-bar ico-bar-2"></view>
+                <view class="ico-bar ico-bar-3"></view>
+            </view>
+            <text class="tab-text">统计</text>
+        </view>
+
+        <view class="tab {{selected === 2 ? 'tab-on' : ''}}" data-index="2" bind:tap="handleTab" hover-class="tab-press">
+            <view class="ico-user">
+                <view class="ico-user-head"></view>
+                <view class="ico-user-body"></view>
+            </view>
+            <text class="tab-text">我的</text>
+        </view>
+    </view>
+</view>

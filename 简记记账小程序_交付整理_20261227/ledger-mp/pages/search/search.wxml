@@ -1,0 +1,115 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg">
+    </view>
+
+    <nav-bar title="搜索" showBack="{{true}}"></nav-bar>
+
+    <!-- 搜索栏：没有输入框外壳，只有一条底线。
+     * 这样输入的内容本身是页面上最清楚的一行。 -->
+    <view class="search-bar">
+        <text class="search-icon">🔍</text>
+        <input
+            class="search-input"
+            value="{{keyword}}"
+            placeholder="备注、分类、金额都能搜"
+            placeholder-class="search-placeholder"
+            maxlength="30"
+            confirm-type="search"
+            focus="{{autoFocus}}"
+            adjust-position="{{false}}"
+            cursor-spacing="24"
+            bindinput="handleInput"
+        />
+        <view wx:if="{{keyword !== ''}}" class="search-clear" hover-class="search-clear-press" bind:tap="handleClear">
+            <text class="search-clear-text">×</text>
+        </view>
+    </view>
+
+    <!-- 范围：文字 tab + 选中项短线，与统计页一致 -->
+    <view class="scope-bar">
+        <view
+            class="scope-chip {{scopeIndex === index ? 'scope-chip-on' : ''}}"
+            wx:for="{{scopes}}"
+            wx:key="key"
+            data-index="{{index}}"
+            bind:tap="handleScopeTap"
+            hover-class="scope-chip-press"
+        >
+            <text class="scope-text {{scopeIndex === index ? 'scope-text-on' : ''}}">{{item.label}}</text>
+        </view>
+    </view>
+
+    <block wx:if="{{viewState === 'ready'}}">
+        <!-- 主角：命中笔数。搜完之后你最想知道的第一个数字是「几条」 -->
+        <view class="result">
+            <view class="result-main">
+                <text class="kicker">命中</text>
+                <view class="result-line">
+                    <text class="result-count num">{{countText}}</text>
+                    <text class="result-unit">笔</text>
+                </view>
+            </view>
+            <view class="result-side">
+                <view class="result-row">
+                    <text class="result-label">支出</text>
+                    <text class="result-value num">{{expenseText}}</text>
+                </view>
+                <view class="result-row">
+                    <text class="result-label">收入</text>
+                    <text class="result-value num result-in">{{incomeText}}</text>
+                </view>
+            </view>
+        </view>
+
+        <scroll-view class="scroll" type="list" scroll-y="{{true}}">
+            <view class="list">
+                <view class="day" wx:for="{{groups}}" wx:for-item="group" wx:key="date">
+                    <view class="day-head">
+                        <text class="day-date">{{group.dateLabel}}</text>
+                        <text class="day-week">{{group.weekday}}</text>
+                        <text class="day-sum num">{{group.summaryText}}</text>
+                    </view>
+
+                    <view class="day-body">
+                        <view
+                            class="rec {{index === group.items.length - 1 ? 'rec-last' : ''}}"
+                            wx:for="{{group.items}}"
+                            wx:for-item="rec"
+                            wx:key="id"
+                            data-id="{{rec.id}}"
+                            bind:tap="handleOpenRecord"
+                            hover-class="rec-press"
+                        >
+                            <view class="rec-icon" style="background: {{rec.bgColor}};">
+                                <text class="rec-emoji">{{rec.icon}}</text>
+                            </view>
+                            <view class="rec-main">
+                                <text class="rec-name">{{rec.name}}</text>
+                                <text wx:if="{{rec.note !== ''}}" class="rec-note">{{rec.note}}</text>
+                            </view>
+                            <text class="rec-amount num {{rec.amountClass}}">{{rec.amountText}}</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="bottom-space"></view>
+            </view>
+        </scroll-view>
+    </block>
+
+    <view wx:elif="{{viewState === 'idle'}}" class="fill">
+        <view class="hint">
+            <text class="hint-title">搜点什么呢</text>
+            <text class="hint-desc">分类名、备注、金额、日期都能搜</text>
+            <text class="hint-desc">多个词用空格隔开，比如「餐饮 25」</text>
+        </view>
+    </view>
+
+    <view wx:else class="fill">
+        <state-view
+            state="{{viewState}}"
+            title="{{viewState === 'empty' ? '没找到相关记录' : ''}}"
+            desc="{{viewState === 'empty' ? '换个分类名或金额试试' : errorText}}"
+            bind:action="handleRetry"
+        ></state-view>
+    </view>
+</view>

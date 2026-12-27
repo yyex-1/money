@@ -1,0 +1,71 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg">
+    </view>
+
+    <nav-bar title="周期记账" showBack="{{true}}"></nav-bar>
+
+    <view wx:if="{{viewState === 'loading'}}" class="hint-box">
+        <text class="hint-text">加载中…</text>
+    </view>
+
+    <view wx:elif="{{viewState === 'error'}}" class="hint-box">
+        <text class="hint-text">{{errorText}}</text>
+        <view class="hint-btn" hover-class="hint-btn-press" bind:tap="handleRetry">
+            <text class="hint-btn-text">重新加载</text>
+        </view>
+    </view>
+
+    <view wx:elif="{{viewState === 'empty'}}" class="hint-box">
+        <text class="empty-kicker">周期记账</text>
+        <text class="empty-title">还没有周期记账</text>
+        <text class="empty-desc">在「记一笔」里打开「每月重复」，房租、订阅、工资就会按月自动生成，不用每次手动记。</text>
+        <view class="hint-btn" hover-class="hint-btn-press" bind:tap="handleCreate">
+            <text class="hint-btn-text">去记一笔</text>
+        </view>
+    </view>
+
+    <scroll-view wx:else class="body" type="list" scroll-y="{{true}}">
+        <!-- 页头：模板数量做主角，下面是「每月自动记几笔」的事实 -->
+        <view class="page-head">
+            <text class="kicker">每月自动记</text>
+            <view class="head-line">
+                <text class="head-count num">{{rows.length}}</text>
+                <text class="head-unit">个模板</text>
+            </view>
+        </view>
+        <view
+            class="row"
+            wx:for="{{rows}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bind:tap="handleRowTap"
+            hover-class="row-press"
+        >
+            <view class="row-icon" style="background: {{item.bgColor}};">
+                <text class="row-emoji">{{item.icon}}</text>
+            </view>
+            <view class="row-main">
+                <view class="row-line">
+                    <text class="row-name">{{item.name}}</text>
+                    <text class="row-amount num {{item.isIncome ? 'row-amount-in' : ''}}">{{item.amountText}}</text>
+                </view>
+                <view class="row-sub">
+                    <text class="row-day">{{item.dayText}}</text>
+                    <text class="row-sep">·</text>
+                    <text class="row-next {{item.enabled ? '' : 'row-next-off'}}">{{item.enabled ? item.nextText : '已暂停'}}</text>
+                </view>
+                <text wx:if="{{item.note !== ''}}" class="row-note">{{item.note}}</text>
+            </view>
+            <view class="row-toggle" data-id="{{item.id}}" catch:tap="handleToggle">
+                <view class="toggle {{item.enabled ? 'toggle-on' : ''}}">
+                    <view class="toggle-knob {{item.enabled ? 'toggle-knob-on' : ''}}"></view>
+                </view>
+            </view>
+        </view>
+
+        <view class="footnote">
+            <text class="footnote-text">每月首次打开小程序补一笔，不补记历史月份；删除流水不会停掉模板。点某一行可以删除。</text>
+        </view>
+        <view class="tab-space"></view>
+    </scroll-view>
+</view>

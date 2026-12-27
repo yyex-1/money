@@ -1,0 +1,347 @@
+/* 记账目标页：杂志式。
+ * 上半是「设立目标」的填空题，下半是目标列表——
+ * 每行一条细线 + 一条 6rpx 进度条，删除按钮落在行尾，没有卡片。 */
+
+.content {
+    padding: 0 0 8rpx 0;
+}
+
+.page-head {
+    padding: 18rpx 48rpx 0 48rpx;
+}
+
+.head-sub {
+    display: block;
+    font-size: 24rpx;
+    line-height: 32rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-top: 8rpx;
+    letter-spacing: 0.5rpx;
+}
+
+/* ———————— 设立目标：填空题 ———————— */
+.form {
+    margin: 26rpx 48rpx 0 48rpx;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 24rpx 0;
+}
+
+.form-row-col {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.form-label {
+    width: 96rpx;
+    flex-shrink: 0;
+    font-size: 26rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 1rpx;
+}
+
+.form-row-col .form-label {
+    margin-bottom: 16rpx;
+}
+
+.form-input {
+    flex: 1;
+    min-width: 0;
+    height: 56rpx;
+    font-size: 30rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.form-placeholder {
+    color: #C8C8C8;
+    color: var(--c-30);
+}
+
+.form-amount {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.form-prefix {
+    font-size: 28rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    margin-right: 10rpx;
+}
+
+.form-value {
+    flex: 1;
+    min-width: 0;
+    font-size: 30rpx;
+    color: #323232;
+    color: var(--c-04);
+    text-align: right;
+}
+
+.form-arrow {
+    font-size: 28rpx;
+    color: #C8C8C8;
+    color: var(--c-30);
+    margin-left: 12rpx;
+}
+
+/* 类型二选一：选中项一道 2rpx 主色线，与全站切换同一套语言 */
+.kind-grid {
+    display: flex;
+    flex-direction: row;
+}
+
+.kind-cell {
+    flex: 1;
+    min-width: 0;
+    padding: 18rpx 0 14rpx 0;
+    border-top: 2rpx solid transparent;
+}
+
+.kind-cell-on {
+    border-top: 2rpx solid #D43C33;
+    border-top: 2rpx solid var(--c-08);
+}
+
+.kind-cell-press {
+    opacity: 0.55;
+}
+
+.kind-text {
+    display: block;
+    font-size: 28rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 1rpx;
+}
+
+.kind-text-on {
+    color: #D43C33;
+    color: var(--c-08);
+    font-weight: bold;
+}
+
+.kind-desc {
+    display: block;
+    font-size: 22rpx;
+    line-height: 30rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-top: 6rpx;
+}
+
+.hairline {
+    height: 1rpx;
+    background: #EFEFEF;
+    background: var(--c-63);
+}
+
+.form-error {
+    display: block;
+    margin: 4rpx 48rpx 0 48rpx;
+    font-size: 24rpx;
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+/* 设立按钮：通栏主色实底，与记一笔的保存键同一套语言 */
+.create-btn {
+    margin: 28rpx 48rpx 0 48rpx;
+    height: 88rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #D43C33;
+    background: var(--c-45);
+}
+
+.create-btn-press {
+    opacity: 0.85;
+}
+
+.create-btn-text {
+    font-size: 30rpx;
+    font-weight: 500;
+    color: #FFFFFF;
+    color: var(--c-01);
+    letter-spacing: 2rpx;
+}
+
+/* ———————— 目标列表 ———————— */
+.section-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    padding: 56rpx 48rpx 0 48rpx;
+}
+
+.section-sum {
+    font-size: 24rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-left: auto;
+}
+
+.goal-empty {
+    padding: 30rpx 48rpx 0 48rpx;
+}
+
+.goal-empty-text {
+    font-size: 24rpx;
+    line-height: 34rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.list {
+    margin-top: 8rpx;
+}
+
+.goal-row {
+    padding: 28rpx 48rpx 26rpx 48rpx;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.goal-row-last {
+    border-bottom-width: 0;
+}
+
+.goal-head {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.goal-name {
+    font-size: 30rpx;
+    font-weight: 500;
+    color: #323232;
+    color: var(--c-04);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.goal-chip {
+    font-size: 22rpx;
+    color: #D43C33;
+    color: var(--c-08);
+    margin-left: 14rpx;
+    flex-shrink: 0;
+}
+
+.goal-chip-done {
+    color: #2E9E77;
+    color: var(--c-18);
+}
+
+.goal-chip-fail {
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.goal-sub {
+    display: block;
+    font-size: 24rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-top: 8rpx;
+    letter-spacing: 0.5rpx;
+}
+
+.goal-track {
+    margin-top: 14rpx;
+    height: 6rpx;
+    background: rgba(50,50,50, 0.06);
+    background: var(--c-54);
+    overflow: hidden;
+}
+
+.goal-fill {
+    height: 6rpx;
+}
+
+.goal-foot {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12rpx;
+}
+
+.goal-foot-text {
+    font-size: 22rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.goal-del {
+    margin-left: auto;
+    padding: 6rpx 18rpx;
+}
+
+.goal-del-press {
+    opacity: 0.55;
+}
+
+.goal-del-text {
+    font-size: 24rpx;
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+.bottom-space {
+    height: 48rpx;
+}
+
+/* ———————— 日期行：和月份选择器同一套「点一行弹滚轮」 ———————— */
+.form-picker {
+    flex: 1;
+    min-width: 0;
+}
+
+.form-picker-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.form-value-off {
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.form-clear {
+    flex-shrink: 0;
+    margin-left: 16rpx;
+    padding: 6rpx 4rpx;
+    font-size: 24rpx;
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+/* 行尾两栏：阶段说明 + 还差多少 */
+.goal-due {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 6rpx;
+}
+
+.goal-due-text {
+    font-size: 22rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 0.5rpx;
+}

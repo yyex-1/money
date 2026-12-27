@@ -1,0 +1,295 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg">
+    </view>
+
+    <nav-bar title="统计"></nav-bar>
+
+    <!-- 刊头：只有月份，和首页同一套字号 -->
+    <view class="masthead {{animClass}} rd1">
+        <view class="month-nav" hover-class="month-nav-press" bind:tap="handlePrevMonth" bind:longpress="handleJumpPrevYear">
+            <text class="chev">‹</text>
+        </view>
+        <picker class="month-pick" mode="date" fields="month" value="{{month}}" end="{{maxMonth}}" bindchange="handlePickMonth">
+            <view class="month-pick-inner">
+                <text class="month-label">{{monthLabel}}</text>
+                <text class="month-caret">▾</text>
+            </view>
+        </picker>
+        <view class="month-nav {{nextDisabled ? 'month-nav-off' : ''}}" hover-class="month-nav-press" bind:tap="handleNextMonth" bind:longpress="handleJumpNextYear">
+            <text class="chev">›</text>
+        </view>
+        <view wx:if="{{!nextDisabled}}" class="month-today" hover-class="month-today-press" bind:tap="handleBackToday">
+            <text class="month-today-text">本月</text>
+        </view>
+    </view>
+
+    <!-- 翻页缩放（2026-11-25，15:41 修正）：bindscroll 只回传滚动进度，
+     * JS 换算成 scale / ballFrame / ink 三组纯 CSS 数值交给渲染层：
+     *   视图层 image / 热区 / 标签 → .ball-scale 的 transform 缩放；
+     *   canvas 原生层不吃 transform（截图取证：标签缩了球还是整颗大球），
+     *   所以画面板改 left/top/width/height 几何缩放 + 上移，球心从
+     *   (375,302)rpx 一路平移到「统计」下方 (375,20)rpx 的颜色点；
+     *   占位球 / image / 标签由 ballLift + ballScale 同步上移缩放，
+     *   后段 ink 淡出，翻到底只剩颜色点，绝不留大球。
+     * 一旦开始缩，ballLocked 摘掉热区并锁死手势，球不可以再旋转；回顶解锁。
+     * 滚动期间零重画、零回读、零 PNG 编码、零写盘、零换 src、零显示层
+     * 状态位切换，所以不会回到之前那种一滑就卡的管线。
+     * 触点落在球上时热区吞手势并把 scroll-y 锁成 false，页面不滑动、
+     * 只有球能被拨动；球区以外照常上下翻页。
+     * 版面：整颗球（画板 / 占位球 / 视图层 / 提示）同步下移 40rpx，
+     * 放到页头下一层（16:13 先下移 140、17:32 再上移 100），
+     * 既不与标题 / 月份栏挤在同一层，也不离 tab 太远。 -->
+    <scroll-view wx:if="{{viewState === 'ready'}}" class="scroll" type="list" scroll-y="{{!ballScrollLock}}" bindscroll="handleScroll">
+        <view class="content">
+            <!-- ① 主角：3D 斑块球（2026-11-25 改回原本的球）。
+             * 满宽出血，球是这一页唯一的「大东西」，其余信息都是小字注解。
+             * 入场 / 落定动效恢复：挂 {{animClass}} rd1，和刊头同批错峰，
+             * 进页面 / 切 tab / 切月时球跟着整页一起浮起淡入。 -->
+            <view class="chart-hero {{animClass}} rd1">
+                <view class="seg">
+                    <view class="seg-item {{segIndex === 0 ? 'seg-item-on' : ''}}" data-index="0" bind:tap="handleSegTap">
+                        <text class="seg-text {{segIndex === 0 ? 'seg-text-on' : ''}}">支出构成</text>
+                    </view>
+                    <view class="seg-item {{segIndex === 1 ? 'seg-item-on' : ''}}" data-index="1" bind:tap="handleSegTap">
+                        <text class="seg-text {{segIndex === 1 ? 'seg-text-on' : ''}}">收入构成</text>
+                    </view>
+                </view>
+
+                <view wx:if="{{rankEmpty}}" class="rank-empty">
+                    <state-view state="empty" title="这个月还没有记录" desc="记一笔之后就能看到构成"></state-view>
+                </view>
+
+                <view wx:else class="donut-wrap">
+                    <!-- 3D 球：canvas 2d 同层渲染。球面切成等面积小格，按噪声连成不规则斑块，
+                     * 每类面积严格正比占比；手指拨动 / 惯性时逐帧真重画，位置始终
+                     * 钉在内容流里随页面滚。标签排在球两侧，细线从球缘指向色点。 -->
+                    <!-- 引擎探测探针：Skyline 不支持 display:inline-block，
+                     * WebView computedStyle 会如实回显——据此判定真实引擎
+                     * （renderer 字段在模拟器里不可靠，取证 2026-11-23）。
+                     * 放在 display:block 的 0 高容器里，避免 flex/absolute
+                     * 的 blockify 干扰探测结果。 -->
+                    <view style="display: block; height: 0; overflow: hidden;">
+                        <view id="sky-probe" style="display: inline-block; width: 4rpx; height: 4rpx;"></view>
+                    </view>
+                    <!-- 历史兜底节点（conic-gradient 硬分段 + 玻璃高光）。
+                     * 现已不再自动切换：用户要的是 3D 斑块球，热重载
+                     * 若有残留的 cssBall 态，paintInner 会强制退出并重画。 -->
+                    <view wx:if="{{cssBall}}" class="css-ball {{animClass}}" style="{{cssBallStyle}}">
+                        <view class="css-ball-sheen"></view>
+                    </view>
+                    <!-- 翻页缩放（2026-11-25 15:41 修正）：球必须缩到颜色那个点上。
+                     * 截图取证：canvas 原生层不吃 CSS transform —— 上一版把球塞进
+                     * .ball-scale，结果标签药丸缩了、球还是整颗大球留在旁边。
+                     * 现在画面板改用「几何缩放 + 上移收拢」：按 s 真改
+                     * left/top/width/height，球心从正常态 (375,302)rpx 一路
+                     * 平移到「统计」二字下方的终点 (375,20)rpx —— 正是下面
+                     * .ball-dot 的位置；视图层的占位球 / image / 热区 / 标签 /
+                     * 提示统一由 ballLift + ballScale 的 transform 上移缩放
+                     * （GPU 合成），与画板几何全程同心。
+                     * 后段球面 ink 淡出，翻到底只剩颜色点，绝不留大球。
+                     * 一旦开始缩，ballLocked 摘掉热区并锁死手势，球不许再转。 -->
+                    <!-- 占位球只占球体本身 321rpx，不套整块画板 ballFrame：
+                     * 否则内联主色会露成球后面一大片色块（16:32 截图）。
+                     * 视图层用 ballLift + ballScale 同步「上移 + 缩放」。 -->
+                    <view class="donut-ball-shadow" style="transform: translateY(-{{ballLift}}rpx) scale({{ballScale}}); background-color: {{ballBaseColor}}; opacity: {{ballInk}};"></view>
+                    <canvas type="2d" id="donut-canvas" class="donut-canvas {{ballDirect ? '' : 'donut-canvas-ghost'}}" style="{{ballFrame}}; opacity: {{ballDirect ? ballInk : 0}};"></canvas>
+                    <view class="ball-scale" style="transform: translateY(-{{ballLift}}rpx) scale({{ballScale}}); opacity: {{ballInk}};">
+                    <block wx:if="{{!cssBall}}">
+                    <!-- 球 = 改回原本的实时 3D 球（2026-11-25）。
+                     * ballDirect 在 onLoad 一次设定、永不切换：
+                     *   WebView / 开发者工具 → 上面那块 canvas 同层直显，
+                     *     斑块 / 缝 / 引线 / 锚点齐全，拨动逐帧真重画；
+                     *   真机 Skyline → canvas 透明，下面两个 <image> 显示球，
+                     *     避免原生层不跟 <scroll-view> 滚动而留屏。
+                     * 球面斑块的绘制算法一个字没改。 -->
+                    <image wx:if="{{!ballDirect && ballImgA}}" class="donut-ball-img" src="{{ballImgA}}" data-slot="A" bindload="handleBallImgLoad" style="z-index: {{ballImgTop === 'A' ? 2 : 1}};"></image>
+                    <image wx:if="{{!ballDirect && ballImgB}}" class="donut-ball-img" src="{{ballImgB}}" data-slot="B" bindload="handleBallImgLoad" style="z-index: {{ballImgTop === 'B' ? 2 : 1}};"></image>
+                    <!-- 手势热区只盖住球（321×321rpx）。触点落在球上时：
+                     * catchtouch* 吞掉冒泡 + scroll-y 锁死，页面不可滑动，
+                     * 横 / 纵手势全部用来拨球（不再做方向判定）。
+                     * 一旦开始翻页缩放（ballLocked），热区直接不存在，
+                     * 手势全部交还滚动，回滑才能把球放大回来。 -->
+                    <view wx:if="{{!ballLocked}}" class="ball-touch"
+                        catchtouchstart="handleBallStart"
+                        catchtouchmove="handleBallMove"
+                        catchtouchend="handleBallEnd"
+                        catchtouchcancel="handleBallEnd"></view>
+                    </block>
+                    <view
+                        class="donut-label"
+                        wx:for="{{donutLabels}}"
+                        wx:key="key"
+                        style="left: {{item.left}}rpx; top: {{item.top}}rpx; opacity: {{item.opacity}}; flex-direction: {{item.reverse ? 'row-reverse' : 'row'}};"
+                    >
+                        <view class="donut-label-dot {{item.reverse ? 'donut-dot-l' : 'donut-dot-r'}}" style="background: {{item.color}};"></view>
+                        <text class="donut-label-text">{{item.name}} {{item.percent}}</text>
+                    </view>
+                    <text wx:if="{{!ballLocked}}" class="donut-hint">{{cssBall ? '占比环随记账自动更新' : '拖动球体可旋转'}}</text>
+                    </view><!-- /ball-scale：image / 热区 / 标签 / 提示一起缩放 -->
+                    <!-- 完全翻过时的落点：一颗当前主色的纯色点，位置 (375,20)rpx，
+                     * 就在「统计」二字下方那一条（球区顶边内侧）—— 球一路往上
+                     * 收进来，最后正好落在它上面。球平时仍在页头下一层不动。 -->
+                    <view class="ball-dot" style="background-color: {{ballBaseColor}}; opacity: {{ballDot}};"></view>
+                </view>
+            </view>
+
+            <!-- ② 本月收支：一行三格，靠竖细线分开，没有外框 -->
+            <view class="stats-row {{animClass}} rd2">
+                <view class="stat-cell">
+                    <text class="kicker">支出</text>
+                    <text class="stat-value num {{summary.long ? 'stat-value-s' : ''}}">{{summary.expenseText}}</text>
+                </view>
+                <view class="stat-cell stat-cell-line">
+                    <text class="kicker">收入</text>
+                    <text class="stat-value num income {{summary.long ? 'stat-value-s' : ''}}">{{summary.incomeText}}</text>
+                </view>
+                <view class="stat-cell stat-cell-line">
+                    <text class="kicker">结余</text>
+                    <text class="stat-value num {{summary.balanceNegative ? 'negative' : ''}} {{summary.long ? 'stat-value-s' : ''}}">{{summary.balanceText}}</text>
+                </view>
+            </view>
+
+            <!-- ③ 月度概览：日均是第二主角，右侧两格只是密度注释 -->
+            <view class="section {{animClass}} rd3">
+                <view class="section-head">
+                    <text class="kicker">月度概览</text>
+                    <text wx:if="{{deltaVisible}}" class="section-note {{deltaClass}}">{{deltaText}}</text>
+                </view>
+
+                <view class="avg-row">
+                    <view class="avg-main">
+                        <view class="avg-line">
+                            <text class="avg-cur">¥</text>
+                            <text class="avg-value num {{report.avgLong ? 'avg-value-s' : ''}}">{{report.avgText}}</text>
+                        </view>
+                        <text class="avg-hint">{{report.avgHint}}</text>
+                    </view>
+                    <view class="avg-side">
+                        <view class="avg-side-item">
+                            <text class="avg-side-value num">{{report.activeDays}}</text>
+                            <text class="avg-side-label">记账天数</text>
+                        </view>
+                        <view class="avg-side-item">
+                            <text class="avg-side-value num">{{report.recordCount}}</text>
+                            <text class="avg-side-label">总笔数</text>
+                        </view>
+                    </view>
+                </view>
+
+                <view wx:if="{{report.insights.length > 0}}" class="insights">
+                    <view class="insight" wx:for="{{report.insights}}" wx:key="*this">
+                        <view class="insight-bar"></view>
+                        <text class="insight-text">{{item}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <!-- ④ 分类明细：通栏表格。表头是眉标，行与行是细线，
+             * 彩色圆点与环形图同色，视线可以从环直接落到某一行。 -->
+            <view wx:if="{{!rankEmpty}}" class="section {{animClass}} rd4">
+                <view class="section-head">
+                    <text class="kicker">分类明细</text>
+                    <text class="section-note">共 {{rankRows.length}} 类</text>
+                </view>
+
+                <view class="tbl">
+                    <view class="tbl-head">
+                        <text class="tbl-c1 tbl-head-text">分类</text>
+                        <text class="tbl-c2 tbl-head-text">占比</text>
+                        <text class="tbl-c3 tbl-head-text">金额</text>
+                    </view>
+
+                    <view
+                        class="tbl-row {{(rankExpanded ? index === rankRows.length - 1 : index === 2) ? 'tbl-row-last' : ''}}"
+                        wx:for="{{rankRows}}"
+                        wx:key="id"
+                        wx:if="{{rankExpanded || index < 3}}"
+                        hover-class="tbl-row-press"
+                    >
+                        <view class="tbl-c1 tbl-cat">
+                            <view class="rank-dot" style="background: {{item.dotColor}};"></view>
+                            <text class="rank-name">{{item.name}}</text>
+                            <text class="rank-count">{{item.countText}}</text>
+                        </view>
+                        <text class="tbl-c2 tbl-percent num">{{item.percentText}}</text>
+                        <text class="tbl-c3 tbl-amount num">{{item.amountText}}</text>
+                    </view>
+
+                    <view
+                        wx:if="{{rankRows.length > 3}}"
+                        class="tbl-toggle"
+                        hover-class="tbl-toggle-press"
+                        bind:tap="handleToggleRank"
+                    >
+                        <text class="tbl-toggle-text">{{rankExpanded ? '收起明细' : '展开全部 ' + rankRows.length + ' 类'}}</text>
+                        <text class="tbl-toggle-chev">{{rankExpanded ? '▴' : '▾'}}</text>
+                    </view>
+                </view>
+            </view>
+
+            <!-- ⑤ 最大一笔：一行读完，不做卡片 -->
+            <view wx:if="{{report.biggest}}" class="section {{animClass}} rd5">
+                <view class="section-head">
+                    <text class="kicker">最大一笔</text>
+                    <text class="section-note">{{report.biggest.dateLabel}}</text>
+                </view>
+
+                <view class="biggest-row">
+                    <view class="biggest-icon" style="background: {{report.biggest.bgColor}};">
+                        <text class="biggest-emoji">{{report.biggest.icon}}</text>
+                    </view>
+                    <view class="biggest-main">
+                        <text class="biggest-name">{{report.biggest.name}}</text>
+                        <text wx:if="{{report.biggest.note !== ''}}" class="biggest-note">{{report.biggest.note}}</text>
+                    </view>
+                    <text class="biggest-amount num">-{{report.biggest.amountText}}</text>
+                </view>
+            </view>
+
+            <!-- ⑥ 趋势：通栏柱状，只有一条基线，柱高自己说话 -->
+            <view class="section {{animClass}} rd6">
+                <view class="section-head">
+                    <text class="kicker">近 6 个月支出</text>
+                </view>
+
+                <view class="trend-body">
+                    <view
+                        class="trend-col"
+                        wx:for="{{trend}}"
+                        wx:key="month"
+                        data-index="{{index}}"
+                        bind:tap="handleTrendTap"
+                        hover-class="trend-col-press"
+                    >
+                        <view class="trend-track">
+                            <view class="trend-bar {{item.current ? 'trend-bar-on' : ''}}" style="height: {{item.barHeight}}%;"></view>
+                        </view>
+                        <text class="trend-label {{item.current ? 'trend-label-on' : ''}}">{{item.label}}</text>
+                        <view wx:if="{{trendActive === index}}" class="trend-tip {{index === 0 ? 'tip-align-left' : (index === trend.length - 1 ? 'tip-align-right' : '')}}">
+                            <text class="trend-tip-text">¥{{item.amountText}}</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="trend-base"></view>
+            </view>
+
+            <!-- ⑦ 年度对比：一行入口 -->
+            <view class="year-entry {{animClass}}" hover-class="year-entry-press" bind:tap="handleOpenYear">
+                <view class="year-entry-main">
+                    <text class="year-entry-title">年度对比</text>
+                    <text class="year-entry-desc">跨年看收支总量、月度走势与分类涨跌</text>
+                </view>
+                <text class="year-entry-arrow">›</text>
+            </view>
+
+            <view class="tab-space"></view>
+        </view>
+    </scroll-view>
+
+    <view wx:else class="fill">
+        <state-view state="{{viewState}}" desc="{{errorText}}" bind:action="handleRetry"></state-view>
+    </view>
+
+    <!-- 画板只有上面球区里那一块：直显模式下它同层可见，导出模式下
+     * opacity:0 只作回读用。不再有第二块视口外的 canvas 节点。 -->
+</view>

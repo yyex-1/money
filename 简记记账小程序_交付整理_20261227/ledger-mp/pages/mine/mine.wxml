@@ -1,0 +1,82 @@
+<view class="page theme-{{theme}}">
+    <view class="page-bg">
+    </view>
+
+    <nav-bar title="我的"></nav-bar>
+
+    <scroll-view wx:if="{{viewState === 'ready'}}" class="scroll" type="list" scroll-y="{{true}}">
+        <view class="content">
+            <!-- 页头：一行字距拉开的标识，没有头像块——
+             * 头像是装饰，这里的版面要留给下面的累计数字。 -->
+            <view class="head {{animClass}} rd1">
+                <text class="kicker">简记 · 本地账本</text>
+                <text class="head-sub">数据只存在这台手机上</text>
+            </view>
+
+            <!-- 主角：累计支出。84rpx（累计金额位数多，比首页降一档），
+             * 仍然是整页唯一的大字。 -->
+            <view class="hero {{animClass}} rd2">
+                <text class="kicker">累计支出</text>
+                <view class="hero-line">
+                    <text class="hero-cur">¥</text>
+                    <text class="hero-value num">{{stats.expenseText}}</text>
+                </view>
+                <view class="hero-meta">
+                    <text class="meta-item">累计 {{stats.countText}} 笔</text>
+                    <view class="meta-sep"></view>
+                    <text class="meta-item">记账 {{stats.dayCountText}} 天</text>
+                </view>
+            </view>
+
+            <!-- 账户余额：期初设定一次，之后收入加、支出减、转账搬家；
+             * 点账户或「设置金额」进专门的设置页，基准之前的历史流水自动不再计入。 -->
+            <view wx:if="{{accountRows.length > 0}}" class="accounts {{animClass}} rd3">
+                <view class="account-head">
+                    <text class="kicker">账户余额</text>
+                    <view class="account-edit" hover-class="account-edit-hover" bind:tap="handleAccountSettingsTap">
+                        <text>设置金额</text><text class="account-edit-arrow">›</text>
+                    </view>
+                </view>
+                <view class="account-grid">
+                    <view class="account-cell" wx:for="{{accountRows}}" wx:key="id"
+                        data-id="{{item.id}}" bind:tap="handleAccountCellTap" hover-class="account-cell-hover">
+                        <view class="account-cell-icon" style="color: {{item.tone}}; background: {{item.toneBg}};"><text>{{item.badge}}</text></view>
+                        <view class="account-cell-main">
+                            <text class="account-cell-name">{{item.name}}</text>
+                            <text class="account-cell-value num {{item.negative ? 'account-cell-negative' : ''}}">¥{{item.balanceText}}</text>
+                            <text wx:if="{{item.hasBaseline}}" class="account-cell-delta">较上次校准 {{item.deltaUp ? '+' : (item.deltaDown ? '-' : '')}}¥{{item.deltaText}}</text>
+                            <text wx:else class="account-cell-delta account-cell-delta-tip">点按设置余额</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+
+            <!-- 菜单：分组眉标 + 行，行与行一条细线，没有卡片 -->
+            <view class="menu {{animClass}} {{'rd' + (index + 3)}}" wx:for="{{menuGroups}}" wx:for-item="group" wx:key="key">
+                <text class="kicker menu-kicker">{{group.title}}</text>
+                <view
+                    class="menu-row {{index === group.items.length - 1 ? 'menu-row-last' : ''}}"
+                    wx:for="{{group.items}}"
+                    wx:for-item="item"
+                    wx:key="key"
+                    data-key="{{item.key}}"
+                    bind:tap="handleMenuTap"
+                    hover-class="menu-row-press"
+                >
+                    <view class="menu-main">
+                        <text class="menu-text">{{item.text}}</text>
+                        <text class="menu-desc">{{item.desc}}</text>
+                    </view>
+                    <text class="menu-arrow">›</text>
+                </view>
+            </view>
+
+            <text class="footer-text {{animClass}} rd6">简记 v1.0 · Skyline 渲染 · 本地存储</text>
+            <view class="tab-space"></view>
+        </view>
+    </scroll-view>
+
+    <view wx:else class="fill">
+        <state-view state="{{viewState}}" desc="{{errorText}}" bind:action="handleRetry"></state-view>
+    </view>
+</view>

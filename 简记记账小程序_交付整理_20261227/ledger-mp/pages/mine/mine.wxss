@@ -1,0 +1,258 @@
+/* 我的：杂志式。
+ * 只有一处大字（累计支出 84rpx），其余是眉标与行。
+ * 没有头像块、没有菜单卡：页头一行字，菜单靠眉标和细线分段。 */
+
+.content {
+    padding: 0;
+}
+
+.head {
+    padding: 26rpx 48rpx 0 48rpx;
+    display: flex;
+    flex-direction: column;
+}
+
+.head-sub {
+    font-size: 21rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    margin-top: 12rpx;
+    letter-spacing: 1rpx;
+}
+
+/* ———————— 主角：累计支出 ———————— */
+.hero {
+    padding: 56rpx 48rpx 0 48rpx;
+}
+
+.hero-line {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    margin-top: 6rpx;
+}
+
+.hero-cur {
+    font-size: 30rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    margin-right: 10rpx;
+    margin-bottom: 16rpx;
+}
+
+.hero-value {
+    font-size: 84rpx;
+    line-height: 88rpx;
+    font-weight: 300;
+    letter-spacing: -2rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.hero-meta {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 10rpx;
+}
+
+.meta-item {
+    font-size: 21rpx;
+    color: #9A9A9A;
+    color: var(--c-06);
+    letter-spacing: 0.5rpx;
+}
+
+.meta-sep {
+    width: 1rpx;
+    height: 18rpx;
+    background: rgba(50,50,50, 0.10);
+    background: var(--c-27);
+    margin: 0 18rpx;
+}
+
+/* ———————— 菜单：眉标 + 行 ———————— */
+.menu {
+    margin: 76rpx 48rpx 0 48rpx;
+}
+
+.menu-kicker {
+    display: block;
+    padding-bottom: 14rpx;
+}
+
+.menu-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 108rpx;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.menu-row-last {
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.menu-row-press {
+    opacity: 0.5;
+}
+
+.menu-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-text {
+    font-size: 28rpx;
+    color: #323232;
+    color: var(--c-04);
+    letter-spacing: 0.5rpx;
+}
+
+.menu-desc {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-top: 6rpx;
+    letter-spacing: 0.5rpx;
+}
+
+.menu-arrow {
+    font-size: 30rpx;
+    color: #D4D4D4;
+    color: var(--c-29);
+    margin-left: 16rpx;
+}
+
+.footer-text {
+    display: block;
+    font-size: 20rpx;
+    color: #C8C8C8;
+    color: var(--c-30);
+    padding: 96rpx 48rpx 20rpx 48rpx;
+    letter-spacing: 1rpx;
+}
+
+/* ---------- 账户余额：2×2 网格，与页头/菜单共用 48rpx 边距 ---------- */
+
+.accounts {
+    margin: 56rpx 48rpx 0 48rpx;
+}
+
+.account-grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 8rpx;
+}
+
+.account-cell {
+    width: 50%;
+    box-sizing: border-box;
+    padding: 20rpx 24rpx 20rpx 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+/* 2026-11-26：账户改为可点校准，给一点按压反馈但不加卡片 / 底色 */
+.account-cell-hover {
+    opacity: 0.6;
+}
+
+/* 图标徽章：定宽定高，保证四格的金额左缘严格对齐。
+ * 颜色/底色由内联 style 按账户传入（tone/toneBg），emoji 在 Skyline 下
+ * 会变方框，改用汉字首字徽章（取证 2026-11-23）。 */
+.account-cell-icon {
+    width: 64rpx;
+    height: 64rpx;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30rpx;
+    font-weight: 600;
+    border-radius: 20rpx;
+    background: rgba(50, 50, 50, 0.04);
+    background: var(--c-07);
+    margin-right: 18rpx;
+}
+
+.account-cell-icon text {
+    font-size: 30rpx;
+    font-weight: 600;
+}
+
+.account-cell-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.account-cell-name {
+    font-size: 22rpx;
+    line-height: 30rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+}
+
+.account-cell-value {
+    margin-top: 4rpx;
+    font-size: 32rpx;
+    line-height: 40rpx;
+    font-weight: 600;
+    color: #323232;
+    color: var(--c-04);
+}
+
+/* negative 是加在 value 节点自身，不是父级（2026-11-26 修正选择器） */
+.account-cell-value.account-cell-negative {
+    color: #D43C33;
+    color: var(--c-19);
+}
+
+/* 较上次校准的变动：让余额跳动有上下文；用中性灰，不与红绿涨跌语义打架 */
+.account-cell-delta {
+    margin-top: 2rpx;
+    font-size: 18rpx;
+    line-height: 26rpx;
+    color: #A8A8A8;
+    color: var(--c-16);
+}
+
+.account-cell-delta-tip {
+    color: #A8722A;
+    color: var(--c-06);
+}
+
+/* 标题行右侧「设置金额」入口：替代原来卡片底部那行说明文字 */
+.account-head {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.account-edit {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 6rpx 0 6rpx 16rpx;
+    font-size: 22rpx;
+    color: #A8722A;
+    color: var(--c-06);
+}
+
+.account-edit-hover {
+    opacity: 0.6;
+}
+
+.account-edit-arrow {
+    margin-left: 4rpx;
+    font-size: 28rpx;
+    line-height: 28rpx;
+}

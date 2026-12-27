@@ -1,0 +1,315 @@
+/* 预算页：杂志式。
+ * 主角只有一个——总预算数字（104rpx），紧接一条 8rpx 进度条。
+ * 分类额度是「填空题」：行与行用细线分隔，输入框只有一条下划线，没有任何底色块。 */
+
+.content {
+    padding: 0 0 8rpx 0;
+}
+
+.page-head {
+    padding: 18rpx 48rpx 0 48rpx;
+}
+
+/* ———————— 主角：总预算 ———————— */
+.total {
+    padding: 6rpx 48rpx 0 48rpx;
+    margin-top: 10rpx;
+}
+
+.total-row {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.total-currency {
+    font-size: 34rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+    margin-right: 12rpx;
+    margin-bottom: 26rpx;
+}
+
+.total-input {
+    flex: 1;
+    min-width: 0;
+    height: 128rpx;
+    font-size: 104rpx;
+    font-weight: 300;
+    letter-spacing: -3rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.total-placeholder {
+    color: #D4D4D4;
+    color: var(--c-29);
+}
+
+.field-hint {
+    display: block;
+    font-size: 20rpx;
+    color: #C8C8C8;
+    color: var(--c-30);
+    margin-top: 2rpx;
+}
+
+.field-error {
+    display: block;
+    font-size: 20rpx;
+    color: #D43C33;
+    color: var(--c-19);
+    margin-top: 2rpx;
+}
+
+/* 本月进度：一条 8rpx 实条，直角，不用圆角胶囊 */
+.usage {
+    margin-top: 36rpx;
+    padding-top: 22rpx;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.usage-line {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.usage-used {
+    font-size: 21rpx;
+    color: #4A4A4A;
+    color: var(--c-05);
+}
+
+.usage-used-num {
+    font-size: 24rpx;
+    font-weight: 500;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.usage-tip {
+    font-size: 21rpx;
+    margin-left: auto;
+}
+
+.usage-track {
+    margin-top: 16rpx;
+    height: 8rpx;
+    background: rgba(50,50,50, 0.06);
+    background: var(--c-54);
+    overflow: hidden;
+}
+
+.usage-fill {
+    height: 8rpx;
+}
+
+.usage-percent {
+    display: block;
+    font-size: 21rpx;
+    margin-top: 12rpx;
+    letter-spacing: 0.5rpx;
+}
+
+/* ———————— 分类额度 ———————— */
+.section-head {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 48rpx;
+    margin-top: 72rpx;
+    padding-bottom: 10rpx;
+}
+
+.section-sum {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    letter-spacing: 0.5rpx;
+}
+
+.list {
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 48rpx;
+    height: 116rpx;
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+}
+
+.row-last {
+    border-bottom: 0;
+}
+
+.row-icon {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 16rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.row-emoji {
+    font-size: 28rpx;
+    line-height: 32rpx;
+}
+
+.row-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding-left: 22rpx;
+}
+
+.row-title {
+    display: flex;
+    flex-direction: row;
+    align-items: baseline;
+}
+
+.row-name {
+    font-size: 28rpx;
+    color: #323232;
+    color: var(--c-04);
+}
+
+/* 百分比不再是彩色胶囊，只是名字后面一个带色的小数字 */
+.row-chip {
+    font-size: 19rpx;
+    margin-left: 12rpx;
+    letter-spacing: 0.5rpx;
+}
+
+.row-sub {
+    font-size: 20rpx;
+    color: #9A9A9A;
+    color: var(--c-16);
+    margin-top: 6rpx;
+}
+
+/* 输入框：只有一条下划线，没有底色、没有圆角。
+ * 焦点内数字右对齐，和上面的「合计」一列同轴。 */
+.row-field {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    width: 210rpx;
+    height: 72rpx;
+    border-bottom: 1rpx solid #D4D4D4;
+    border-bottom: 1rpx solid var(--c-27);
+    flex-shrink: 0;
+}
+
+.row-field-error {
+    border-bottom: 1rpx solid #D43C33;
+    border-bottom: 1rpx solid var(--c-19);
+}
+
+.row-prefix {
+    font-size: 22rpx;
+    color: #9A9A9A;
+    color: var(--c-10);
+    margin-right: 4rpx;
+}
+
+.row-input {
+    width: 168rpx;
+    height: 68rpx;
+    font-size: 30rpx;
+    text-align: right;
+    color: #323232;
+    color: var(--c-04);
+}
+
+.row-placeholder {
+    color: #C8C8C8;
+    color: var(--c-16);
+    font-size: 24rpx;
+}
+
+.row-error {
+    display: block;
+    font-size: 20rpx;
+    color: #D43C33;
+    color: var(--c-19);
+    padding: 0 48rpx 14rpx 126rpx;
+}
+
+.warn-text {
+    display: block;
+    font-size: 20rpx;
+    color: #C97A2B;
+    color: var(--c-33);
+    padding: 18rpx 48rpx 0 48rpx;
+}
+
+.hint {
+    display: block;
+    font-size: 20rpx;
+    color: #C8C8C8;
+    color: var(--c-30);
+    line-height: 32rpx;
+    padding: 14rpx 48rpx 0 48rpx;
+}
+
+/* 清除：不是按钮，是一条红字 + 上方的细线 */
+.clear-btn {
+    margin: 76rpx 48rpx 0 48rpx;
+    padding: 28rpx 0;
+    border-top: 1rpx solid #EFEFEF;
+    border-top: 1rpx solid var(--c-63);
+    border-bottom: 1rpx solid #EFEFEF;
+    border-bottom: 1rpx solid var(--c-63);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.clear-btn-press {
+    opacity: 0.55;
+}
+
+.clear-btn-text {
+    font-size: 24rpx;
+    color: #D43C33;
+    color: var(--c-19);
+    letter-spacing: 2rpx;
+}
+
+.bottom-space {
+    height: 80rpx;
+}
+
+/* 预算状态色：未设 / 安全 / 接近上限 / 超支 */
+.lv-none {
+    color: #9A9A9A;
+    color: var(--c-06);
+}
+
+.lv-safe {
+    color: #D43C33;
+    color: var(--c-08);
+}
+
+.lv-warn {
+    color: #C97A2B;
+    color: var(--c-33);
+}
+
+.lv-over {
+    color: #D43C33;
+    color: var(--c-19);
+}
