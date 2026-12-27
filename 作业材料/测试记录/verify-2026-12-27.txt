@@ -1,0 +1,250 @@
+﻿
+【金额与日期】
+PASS toCents 12.34
+PASS toCents 0.5
+PASS toCents 整数
+PASS toCents 拒绝多位小数点
+PASS toCents 拒绝空串
+PASS formatAmount 千分位
+PASS formatAmount 0
+PASS formatAmountPlain 两位小数
+PASS 回填可逆
+PASS shiftMonth 跨年回退
+PASS shiftMonth 跨年前进
+PASS monthLabel
+PASS dateLabel
+PASS weekdayLabel
+PASS parseDateParts 非法
+
+【分类】
+PASS 种子分类数量
+PASS 种子幂等
+PASS 旧色板自动同步
+PASS 同步不覆盖改名
+PASS 支出分类可列出
+PASS 自定义分类创建
+PASS 隐藏后不在默认列表
+PASS 包含隐藏可查到
+
+【流水读写】
+PASS 创建成功
+PASS 金额原样存分
+PASS 非法类型被拒
+PASS 零金额被拒
+PASS 负数被拒
+PASS 坏日期被拒
+PASS 超上限被拒
+PASS 恰好上限可存
+PASS 备注截断到 40 字
+PASS 按 id 可读
+PASS 更新金额
+PASS 更新保留创建时间
+PASS 更新非法金额被拒
+PASS 更新不存在的记录报错
+PASS 列表按日期倒序
+PASS 按月筛选
+PASS 按类型筛选
+
+【统计聚合】
+PASS 月汇总支出
+PASS 月汇总收入
+PASS 月结余
+PASS 结余文案千分位
+PASS 按日分组数量
+PASS 分组内排序
+PASS 分类名解析
+PASS 构成排行只有支出
+PASS 排行第一名是餐饮
+PASS 排行百分比合计约 100
+PASS 趋势图 3 个月
+PASS 趋势最后一格是当月
+PASS 趋势标记当月
+PASS 预算有配置
+PASS 预算剩余
+PASS 预算等级 safe
+PASS 零预算不报错
+PASS 超支被识别
+PASS 搜索命中备注
+PASS 搜索命中分类名
+PASS 搜索空串返回空
+PASS 可用年份含 2026
+PASS 年度对比今年支出
+PASS 去年为空提示
+PASS 月度对比 12 格
+PASS 今年 11 月有值
+
+【预算存储】
+PASS 初始无预算
+PASS 保存总预算
+PASS 保存分类额度
+PASS 保存不清空总预算
+PASS 清除预算
+
+【周期记账】
+PASS 31 号遇 2 月
+PASS 31 号遇 4 月
+PASS 31 号遇 11 月
+PASS 非法月份返回空
+PASS 周期模板创建
+PASS 首次生成 1 笔
+PASS 重复调用不重复生成
+PASS 生成记录带 sourceId
+PASS 生成日期按模板日
+PASS 未到日子不生成
+PASS 未到日子无记录
+
+【一句话记账】
+PASS 解析金额
+PASS 解析分类
+PASS 解析相对日期
+PASS 识别收入
+PASS 小数金额
+PASS 默认今天
+PASS 解析绝对日期
+PASS 解析到娱乐
+PASS 无金额报错
+PASS 未来日期被拒
+PASS 空输入被拒
+
+【CSV 导出】
+PASS 导出条数
+PASS 导出含表头
+PASS 导出支出金额
+PASS 导出类型列
+PASS 导出收入金额
+PASS 逗号内容加引号转义
+PASS 文件名含范围与日期
+PASS 转义函数处理引号
+
+【CSV 导入】
+PASS 导出再导入条数一致
+PASS 导入保留逗号备注
+PASS 导入识别收入
+PASS 导入金额换算成分
+PASS 导入日期归一
+PASS 导入分类按名称命中
+PASS 重复记录全部跳过
+PASS 重复计数正确
+PASS 无表头也能解析
+PASS 无表头金额
+PASS 混合格式有效行数
+PASS 斜杠日期归一
+PASS 千分位与货币符号
+PASS 中文日期归一
+PASS 无效行数
+PASS 无效原因：日期
+PASS 无效原因：金额
+PASS 无效原因：类型
+PASS 未知分类落到其他
+PASS 未知分类被记录
+PASS 字段内换行解析
+PASS 摘要文案含可导入
+PASS 批量写入成功
+PASS 批量写入后总数 +1
+
+【存储容错】
+PASS 被改坏的数据读取不崩
+PASS 脏记录被全部过滤
+PASS 预算被改坏返回默认值
+
+【日历视图】
+PASS 2026-11 为 6 行 42 格
+PASS 1 号周日故首格为 10-26
+PASS 本月格子 30 个
+FAIL 今天标记存在且唯一 → 实际 0，期望 1
+PASS 最大支出日强度 4
+PASS 小额日强度 1
+PASS 无支出日强度 0
+PASS 迷你金额取整到元
+PASS 月汇总支出
+PASS 记账天数
+PASS 跨月数据不计入
+PASS 空月 5 行
+PASS 空月汇总为零
+PASS 强度边界 0
+PASS 强度边界 4
+PASS 迷你金额万位
+PASS 迷你金额十元
+
+【月度报告】
+PASS 日均按整月天数
+PASS 日均口径提示
+PASS 报告记账天数
+PASS 报告笔数
+PASS 最大单笔归到房租
+PASS 最大单笔日期
+PASS 最大单笔金额
+PASS 环比差额
+PASS 环比方向
+PASS 环比文案
+PASS 结构条首段是最大分类
+PASS 结构条首段标百分比
+PASS 结构条末段是其他
+PASS 结构条宽度合计 100
+PASS 洞察不超过三条
+PASS 洞察首条点名最大分类
+PASS 洞察不重复点名同一分类
+PASS 收入结构单独一份
+PASS 空月没有数据
+PASS 空月洞察为空
+PASS 空月最大单笔为空
+PASS 空月日均归零
+PASS 日均位数正常时不降档
+PASS 日均位数过长时降档
+
+【深色模式主题】
+PASS app.wxss 含深色覆盖块
+PASS 深色底为 #121212
+PASS 卡片投影已清零
+PASS 渐变装饰已清
+PASS 页面声明保留原值兜底
+PASS 强调色 #D43C33 已落到变量
+PASS 对比色 #2E9E77 已落到变量
+PASS 墨色五档齐备
+PASS 卡片描边 #EFEFEF
+PASS 主角字号 116rpx
+PASS 主角降档 76rpx 仍保留
+PASS 眉标字距 6rpx
+PASS 内文栏宽 48rpx
+PASS 10 个页面正文区已无卡片容器
+PASS 10 个页面各有主角元素
+PASS 金额走等宽数字字体
+PASS 旧主色残留为 0
+PASS theme.json 含深色背景
+PASS app.json 开启 darkmode
+PASS 日历页已注册
+PASS 10 个页面根节点绑定主题类
+PASS 10 个页面含主题数据与同步
+PASS tabBar 含深色覆盖
+PASS app.js 监听系统主题
+PASS 50 条数据集笔数锁定
+PASS 50 条数据集已导出
+PASS 50 条数据集不重复补周期账
+PASS 我的页不再有测试数据入口
+PASS 菜单分组标题仍由数据驱动
+PASS 页面不再引入 demo-data / 不再判断 envVersion
+PASS 小雪当晚带节气前缀
+PASS 节气后两天叫「时节」
+PASS 国庆节有前缀
+PASS 农历春节有前缀
+PASS 月初有鼓励
+PASS 月末有提醒
+PASS 同一时段问候稳定
+PASS 时段问候词齐全
+PASS 首页接入了问候模块
+
+【页面分享能力：转发给朋友 + 分享到朋友圈】
+PASS 分享模块导出 6 项
+PASS 朋友圈分享默认开启
+PASS 转发 path 以 / 开头
+PASS 转发 path 落在首页
+PASS 转发 path 是 app.json 注册页面
+PASS onShareAppMessage 返回对象而非 undefined
+PASS 转发内容含标题与路径
+PASS 朋友圈分享只给标题（单页模式不支持自定义路径）
+PASS enableShareMenu 调用 wx.showShareMenu
+PASS 菜单同时开启 shareAppMessage 与 shareTimeline
+PASS 全部 12 个页面接入分享（require + 两回调 + 开启菜单）
+PASS 没有页面调用 hideShareMenu 关掉入口
+
+通过 219 项，失败 1 项
