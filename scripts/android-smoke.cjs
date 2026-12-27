@@ -45,9 +45,10 @@ async function connect() {
       await until("document.querySelector('#month-label')?.textContent.length>0");
       return;
     } catch (error) {
+      const pageLoaded = socket?.readyState===WebSocket.OPEN;
       if (socket) socket.close();
       // A loaded but broken page should fail immediately with evidence.
-      if (socket?.readyState===WebSocket.OPEN || attempt===29) throw error;
+      if (pageLoaded || attempt===29) throw error;
       await pause(1000);
     }
   }
@@ -69,7 +70,7 @@ function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity
 (async()=>{
   console.log(adb('install','-r','artifacts/jianji-round1.apk'));
   launch();await connect();
-  await check('native Android platform', "window.Capacitor.isNativePlatform() && window.Capacitor.getPlatform()==='android'");
+  await check('native Android platform and durable storage', "window.Capacitor.isNativePlatform() && window.Capacitor.getPlatform()==='android' && window.LedgerStorageKind==='android-preferences'");
   await check('fresh install has no demonstration records', "document.querySelector('#record-count').textContent==='0'");
   screenshot('01-installed');
   await click('#quick-add');await click('#save-record');
@@ -77,7 +78,7 @@ function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity
   screenshot('02-validation');
   await fill('#amount','25.50');await fill('#note','Android smoke expense');await click('#save-record');
   await until("document.querySelector('#record-count').textContent==='1'");
-  await check('expense and integer cents', "JSON.parse(localStorage.getItem('ledger:records:v1'))[0].amount===2550 && document.querySelector('#balance-total').textContent==='-¥25.50'");
+  await check('expense and integer cents', "window.wx.getStorageSync('ledger:records:v1')[0].amount===2550 && document.querySelector('#balance-total').textContent==='-¥25.50'");
   screenshot('03-expense');
   await click('#quick-add');await click('[data-type="income"]');await fill('#amount','100');await fill('#note','Android smoke income');await click('#save-record');
   await until("document.querySelector('#record-count').textContent==='2'");
@@ -97,6 +98,7 @@ function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity
   await until("document.querySelector('#record-count').textContent==='1'");
   await check('delete updates total',"document.querySelector('#expense-total').textContent==='¥0.00'");
   socket.close();adb('shell','am','force-stop','com.yyex.jianji');launch();await connect();
+  await until("document.querySelector('#record-count').textContent==='1' && document.querySelector('#income-total').textContent==='¥100.00'");
   await check('force-stop and relaunch preserve data',"document.querySelector('#record-count').textContent==='1' && document.querySelector('#income-total').textContent==='¥100.00'");
   await check('no horizontal overflow',"document.documentElement.scrollWidth<=innerWidth");
   screenshot('05-relaunched');
@@ -104,6 +106,7 @@ function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity
   console.log('Android APK smoke test passed');
 })().catch(error=>{
   errors.push({message:error.message});console.error(error);
+  try{fs.writeFileSync(path.join(out,'failure-state.json'),JSON.stringify(await evaluate("({readyState:document.readyState,month:document.querySelector('#month-label')?.textContent,count:document.querySelector('#record-count')?.textContent,income:document.querySelector('#income-total')?.textContent,storageKind:window.LedgerStorageKind,records:window.wx?.getStorageSync('ledger:records:v1')})"),null,2));}catch{}
   try{screenshot('failure');}catch{}
   process.exitCode=1;
 }).finally(()=>{

@@ -5,13 +5,13 @@ const path = require('node:path');
 const vm = require('node:vm');
 const bundle = fs.readFileSync(path.resolve(__dirname, '../dist/core.bundle.js'), 'utf8');
 
-function load(data = new Map(), failWrites = false) {
+function load(data = new Map(), failWrites = false, nativeStorage = null) {
   const storage = {
     getItem: key => data.has(key) ? data.get(key) : null,
     setItem: (key, value) => { if (failWrites) throw new Error('QuotaExceededError'); data.set(key, value); },
     removeItem: key => data.delete(key),
   };
-  const context = vm.createContext({ window: { localStorage: storage } });
+  const context = vm.createContext({ window: { localStorage: storage, LedgerNativeStorage: nativeStorage } });
   context.wx = { getStorageSync: key => context.window.wx.getStorageSync(key),
     setStorageSync: (key, value) => context.window.wx.setStorageSync(key, value),
     removeStorageSync: key => context.window.wx.removeStorageSync(key) };
@@ -83,4 +83,28 @@ test('income and expense use separate original category lists; month shift cross
   assert.ok(income.every(item => item.type === 'income'));
   assert.equal(core.format.shiftMonth('2026-12', 1), '2027-01');
   assert.equal(core.format.shiftMonth('2027-01', -1), '2026-12');
+});
+
+test('native storage is used across fresh contexts without browser storage', async () => {
+  const durableData = new Map();
+  const native = {getItem:key=>durableData.get(key) ?? null,
+    setItem:(key,value)=>{durableData.set(key,value);return true;},
+    removeItem:key=>{durableData.delete(key);return true;}};
+  const first = load(new Map(), true, native);
+  assert.equal((await first.core.records.create(payload(first.core))).error, null);
+  assert.equal(first.data.size, 0);
+  const second = load(new Map(), true, native);
+  const result = await second.core.records.list();
+  assert.equal(result.error, null);
+  assert.equal(result.data.length, 1);
+  assert.equal(result.data[0].amount, 2550);
+});
+
+test('native disk commit failure is returned as a failed save', async () => {
+  const native = {getItem:()=>null,setItem:()=>false,removeItem:()=>false};
+  const {core,data} = load(new Map(), false, native);
+  const result = await core.records.create(payload(core));
+  assert.ok(result.error);
+  assert.equal(result.data, null);
+  assert.equal(data.size, 0);
 });
