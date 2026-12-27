@@ -24,4 +24,9 @@ fs.writeFileSync(path.join(out, 'core.bundle.js'), bundle);
 for (const file of ['index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg']) {
   fs.copyFileSync(path.join(root, 'mobile-web', file), path.join(out, file));
 }
+// Native bridge injection exposes transport APIs. Plugin registration also needs
+// Capacitor's JS runtime before app.js executes in an Android WebView.
+const capacitorRoot = path.join(root, 'node_modules/@capacitor/core');
+fs.copyFileSync(path.join(capacitorRoot, 'dist/capacitor.js'), path.join(out, 'capacitor.js'));
+fs.copyFileSync(path.join(capacitorRoot, 'LICENSE'), path.join(out, 'capacitor.LICENSE.txt'));
 console.log(`Built ${ids.size} original modules and mobile UI into dist/`);

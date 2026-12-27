@@ -25,7 +25,7 @@ async function evaluate(expression) {
   return result.result.value;
 }
 async function connect() {
-  for (let attempt=0;attempt<60;attempt++) {
+  for (let attempt=0;attempt<30;attempt++) {
     try {
       const pid = adb('shell','pidof','com.yyex.jianji').split(/\s/)[0];
       if (!pid) throw new Error('No app process');
@@ -46,7 +46,8 @@ async function connect() {
       return;
     } catch (error) {
       if (socket) socket.close();
-      if (attempt===59) throw error;
+      // A loaded but broken page should fail immediately with evidence.
+      if (socket?.readyState===WebSocket.OPEN || attempt===29) throw error;
       await pause(1000);
     }
   }
