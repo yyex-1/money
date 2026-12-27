@@ -87,12 +87,12 @@ function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity
   adb('shell','input','keyevent','4');
   await until("document.querySelector('[data-page=home]').classList.contains('page-active')");
   checks.push({name:'Android back key returns to home',passed:true});
-  await click('[data-record-id]');await click('#edit-record');await fill('#amount','30');await click('#save-record');
+  await click('.record-row:has(.expense)');await click('#edit-record');await fill('#amount','30');await click('#save-record');
   await until("document.querySelector('#expense-total').textContent==='¥30.00'");
   await check('edit preserves record count',"document.querySelector('#record-count').textContent==='2'");
-  await click('[data-record-id]');await click('#delete-record');await click('#cancel-delete');
+  await click('.record-row:has(.expense)');await click('#delete-record');await click('#cancel-delete');
   await check('delete cancellation',"document.querySelector('#record-count').textContent==='2'");
-  await click('[data-record-id]');await click('#delete-record');await click('#confirm-delete-button');
+  await click('.record-row:has(.expense)');await click('#delete-record');await click('#confirm-delete-button');
   await until("document.querySelector('#record-count').textContent==='1'");
   await check('delete updates total',"document.querySelector('#expense-total').textContent==='¥0.00'");
   socket.close();adb('shell','am','force-stop','com.yyex.jianji');launch();await connect();
