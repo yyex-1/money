@@ -104,7 +104,7 @@ function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity
   screenshot('05-relaunched');
   if(errors.length) throw new Error('Android WebView runtime exceptions: '+JSON.stringify(errors));
   console.log('Android APK smoke test passed');
-})().catch(error=>{
+})().catch(async error=>{
   errors.push({message:error.message});console.error(error);
   try{fs.writeFileSync(path.join(out,'failure-state.json'),JSON.stringify(await evaluate("({readyState:document.readyState,month:document.querySelector('#month-label')?.textContent,count:document.querySelector('#record-count')?.textContent,income:document.querySelector('#income-total')?.textContent,storageKind:window.LedgerStorageKind,records:window.wx?.getStorageSync('ledger:records:v1')})"),null,2));}catch{}
   try{screenshot('failure');}catch{}

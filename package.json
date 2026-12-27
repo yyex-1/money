@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build-web.cjs",
     "preview": "node scripts/preview.cjs",
-    "test": "node --test tests/mobile-core.test.cjs",
+    "test": "node --check mobile-web/app.js && node --check scripts/android-smoke.cjs && node --test tests/mobile-core.test.cjs",
     "android:sync": "npm run build && cap sync android"
   },
   "dependencies": {
