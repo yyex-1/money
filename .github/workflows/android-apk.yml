@@ -63,10 +63,11 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk ../artifacts/jianji-round3.apk
           ./gradlew assembleDebug -PledgerVersionCode=2 -PledgerVersionName=0.2.99-upgrade-probe --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../artifacts/jianji-upgrade-probe.apk
+          cp ../artifacts/jianji-upgrade-probe.apk ../artifacts/jianji-round2.apk
       - name: Prepare APK with checksum
         run: |
           mkdir -p artifacts
-          sha256sum artifacts/jianji-round3.apk artifacts/jianji-upgrade-probe.apk > artifacts/SHA256SUMS.txt
+          sha256sum artifacts/jianji-round3.apk artifacts/jianji-upgrade-probe.apk artifacts/jianji-round2.apk > artifacts/SHA256SUMS.txt
           "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs artifacts/jianji-round3.apk > artifacts/SIGNING.txt
           printf 'Commit: %s\nBuild: %s\nType: stable-key signed debug; coursework\nVersion: 0.3.0 / 3\nUpgrade probe: same source; versionCode 2; not the old round2 APK\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > artifacts/BUILD.txt
       - uses: actions/upload-artifact@v4
