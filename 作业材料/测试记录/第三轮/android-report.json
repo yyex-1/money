@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-28T08:24:58.071Z",
+  "round": 3,
+  "run_id": "52255655856",
+  "source_commit": "c9661e6e04529abcf1262d2210b054b53e6a874a",
+  "platform": "Android emulator API 35 x86_64",
+  "checks": [
+    {
+      "name": "round3 same-key upgrade from fixture code 2 to final code 3 accepted",
+      "passed": true
+    },
+    {
+      "name": "round3 upgrade preserves all eight ledger keys",
+      "passed": true
+    },
+    {
+      "name": "round3 upgraded APK shows saved transaction",
+      "passed": true
+    },
+    {
+      "name": "native Android platform and durable storage",
+      "passed": true
+    },
+    {
+      "name": "fresh install has no demonstration records",
+      "passed": true
+    },
+    {
+      "name": "empty amount rejected",
+      "passed": true
+    },
+    {
+      "name": "expense and integer cents",
+      "passed": true
+    },
+    {
+      "name": "income summary",
+      "passed": true
+    },
+    {
+      "name": "statistics from saved records",
+      "passed": true
+    },
+    {
+      "name": "Android back key returns to home",
+      "passed": true
+    },
+    {
+      "name": "edit preserves record count",
+      "passed": true
+    },
+    {
+      "name": "delete cancellation",
+      "passed": true
+    },
+    {
+      "name": "delete updates total",
+      "passed": true
+    },
+    {
+      "name": "force-stop and relaunch preserve data",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "round2 calibration excludes old income without changing records",
+      "passed": true
+    },
+    {
+      "name": "round2 calibrated balance changes with new expense",
+      "passed": true
+    },
+    {
+      "name": "round2 budget overspend and capped progress",
+      "passed": true
+    },
+    {
+      "name": "round2 native document plugin registered",
+      "passed": true
+    },
+    {
+      "name": "round2 Android document picker writes real backup file",
+      "passed": true
+    },
+    {
+      "name": "round2 Android document picker reads saved JSON",
+      "passed": true
+    },
+    {
+      "name": "round2 cancel restore preserves current budget",
+      "passed": true
+    },
+    {
+      "name": "round2 native batch restore keeps count and baseline",
+      "passed": true
+    },
+    {
+      "name": "round2 undo restores pre-import snapshot",
+      "passed": true
+    },
+    {
+      "name": "round2 invalid JSON leaves records unchanged",
+      "passed": true
+    },
+    {
+      "name": "round2 native file selection cancellation",
+      "passed": true
+    },
+    {
+      "name": "round2 native restore and calibration survive force-stop",
+      "passed": true
+    },
+    {
+      "name": "round3 Android input events enter decimal amount",
+      "passed": true
+    },
+    {
+      "name": "round3 navigation prompts for unsaved transaction",
+      "passed": true
+    },
+    {
+      "name": "round3 continuing edit retains input",
+      "passed": true
+    },
+    {
+      "name": "round3 Android back prompts before discarding input",
+      "passed": true
+    },
+    {
+      "name": "round3 Android back from confirmation retains editing",
+      "passed": true
+    },
+    {
+      "name": "round3 discard does not save and next form is empty",
+      "passed": true
+    },
+    {
+      "name": "round3 actual native oversize failure clears old candidate",
+      "passed": true
+    },
+    {
+      "name": "round3 failed file cannot restore stale content",
+      "passed": true
+    },
+    {
+      "name": "round3 native cancellation also clears candidate",
+      "passed": true
+    },
+    {
+      "name": "round3 ledger intact after failure and relaunch",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "environmentEvents": []
+}

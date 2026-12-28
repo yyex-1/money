@@ -1,0 +1,16 @@
+{
+  "completed_utc": "2026-12-28T08:36:14.408606+00:00",
+  "version": "0.3.0",
+  "version_code": 3,
+  "source_commit": "c9661e6e04529abcf1262d2210b054b53e6a874a",
+  "run_id": "52255655856",
+  "sha256": "9c2eba34ed3313a50416c3b930c9a5f4bf95013fca98c15b2e6c95fc4cbcca1a",
+  "size_bytes": 4111017,
+  "signer_sha256": "d243a7259c3beb3caf29c8604625ad872e627e01813e99eecbfb48e0d11a5e7f",
+  "core_checks": 17,
+  "round2_browser_regression_checks": 31,
+  "round3_browser_checks": 25,
+  "android_checks": 37,
+  "same_key_upgrade_2_to_3_preserved_all_8_keys": true,
+  "physical_final_apk_tested": false
+}

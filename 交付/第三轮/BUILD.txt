@@ -1,0 +1,5 @@
+Commit: c9661e6e04529abcf1262d2210b054b53e6a874a
+Build: 52255655856
+Type: stable-key signed debug; coursework
+Version: 0.3.0 / 3
+Upgrade probe: same source; versionCode 2; not the old round2 APK

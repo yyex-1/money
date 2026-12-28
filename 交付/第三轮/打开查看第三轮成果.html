@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>简记 · 闫雅欣的第三轮成果</title>
+<style>
+body{margin:0;background:#f4f3ef;color:#292a28;font:16px/1.8 "Microsoft YaHei",sans-serif}main{max-width:900px;margin:auto;padding:40px 22px}small{color:#777}h1{font-size:40px;line-height:1.2;margin:14px 0}h2{font-size:22px}a{color:#ac3930;text-decoration:none}a:hover{text-decoration:underline}.links{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.links a{background:white;border:1px solid #dedcd5;border-radius:12px;padding:12px 18px}.primary{background:#ae3c32!important;color:white}.card{padding:22px 26px;background:white;border:1px solid #e4e2da;border-radius:18px;margin:18px 0}.notice{border-left:5px solid #bd8433}.count{color:#ac3930;font-weight:bold}.shots{display:flex;gap:16px;overflow:auto}.shots img{width:235px;object-fit:contain;border-radius:12px}code{overflow-wrap:anywhere;font-size:13px}li{margin:7px 0}
+</style>
+<main>
+<small>课程作品 · 第三轮 0.3.0 · 2026.12.28</small>
+<h1>简记，让每一笔有迹可循。</h1>
+<p>闫雅欣 · 学号 1025007563 · 班级待补</p>
+<p>由已有微信小程序迁移的离线 Android 记账应用，支持收支、统计、账户校准、总预算和文件备份。</p>
+<div class="links">
+<a class="primary" href="简记-第三轮.apk" download>最终 APK</a>
+<a href="../闫雅欣（标志性成果）.zip" download>实名提交包 ZIP</a>
+<a href="简记作品说明.pdf">阅读作品说明 PDF</a>
+<a href="简记作品说明.docx">作品说明 Word</a>
+</div>
+<section class="card notice"><h2>提交前，完成本人部分</h2>
+<p>最终版手机验收和三分钟内的本人声音视频仍待完成；作品说明需补班级。视频须从安装开始，包含主要功能和异常场景。</p>
+<p>把视频放入展开目录 <code>交付/提交包/闫雅欣（标志性成果）/03-本人演示视频/</code>，再运行 <code>python scripts/package-submission.py</code> 更新 ZIP。已有第一轮短片不能代替最终视频。</p>
+<a href="提交前检查.txt">查看完整提交前检查</a> · <a href="../../作业材料/三分钟本人演示提纲.md">本人演示提纲</a></section>
+<section class="card"><h2>三轮迭代均有记录</h2><ol>
+<li>第一轮：Android 安装、收支记账、统计和本机保存。</li>
+<li>第二轮：账户余额校准、月预算、系统文件备份与恢复。</li>
+<li>第三轮：未保存离开确认、文件失败候选清理、固定签名与升级数据保留。</li>
+</ol><p><span class="count">17</span> 项核心测试 · <span class="count">31</span> 项浏览器回归 · <span class="count">25</span> 项新增浏览器检查 · <span class="count">37</span> 项 Android API 35 模拟器检查通过。</p>
+<p>模拟器已验证同签名版本 2→3 覆盖安装后八类数据一致。早期 APK 使用不同临时签名，安装前请先阅读说明并保留重要账单。</p>
+<a href="安装与验收说明.md">安装说明</a> · <a href="../../作业材料/迭代记录.md">迭代记录</a> · <a href="../../作业材料/AI使用说明-提交版.md">AI 使用说明</a>
+</section>
+<section class="card"><h2>源码与校验</h2><p><a href="https://github.com/yyex-1/money">GitHub 源码仓库</a> · <a href="https://github.com/yyex-1/money/actions/runs/52255655856">成功构建与 Android 验证</a></p>
+<p>APK SHA-256：<code>9c2eba34ed3313a50416c3b930c9a5f4bf95013fca98c15b2e6c95fc4cbcca1a</code></p>
+<p>代码实现、自动测试和材料初稿主要由 AI 完成；本人须理解作品、检查说明并完成实际讲解。未代提交作业。</p></section>
+</main></html>

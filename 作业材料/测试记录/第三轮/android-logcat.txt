@@ -1,0 +1,310 @@
+--------- beginning of main
+12-28 08:23:11.173   351   351 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+12-28 08:23:11.193   351   351 I AndroidRuntime: Using default boot image
+12-28 08:23:11.193   351   351 I AndroidRuntime: Leaving lock profiling enabled
+12-28 08:23:22.806   889   889 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 08:23:35.941  1698  1876 I chromium: [1228/082335.941390:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-28 08:23:35.957  1698  1876 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-28 08:23:36.305  1698  1906 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-28 08:23:36.774  1698  1698 D Capacitor: Starting BridgeActivity
+12-28 08:23:36.823  1698  1698 D Capacitor: Registering plugin instance: CapacitorCookies
+12-28 08:23:36.834  1698  1698 D Capacitor: Registering plugin instance: WebView
+12-28 08:23:36.846  1698  1698 D Capacitor: Registering plugin instance: CapacitorHttp
+12-28 08:23:36.851  1698  1698 D Capacitor: Registering plugin instance: SystemBars
+12-28 08:23:36.856  1698  1698 D Capacitor: Registering plugin instance: LedgerStorage
+12-28 08:23:36.859  1698  1698 D Capacitor: Registering plugin instance: LedgerFiles
+12-28 08:23:36.862  1698  1698 D Capacitor: Registering plugin instance: App
+12-28 08:23:36.878  1698  1698 W Capacitor: Unable to read file at path public/plugins
+12-28 08:23:36.889  1698  1698 D Capacitor: Loading app at https://localhost
+12-28 08:23:36.979  1698  1698 D Capacitor: App started
+12-28 08:23:36.991  1698  1698 D Capacitor: App resumed
+12-28 08:23:37.078  1698  1904 D Capacitor: Handling local request: https://localhost/
+12-28 08:23:37.093  1928  1946 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-28 08:23:37.317  1698  1940 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-28 08:23:37.648  1928  1946 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-28 08:23:37.668  1698  1698 D Capacitor: App paused
+12-28 08:23:37.670  1698  1898 D Capacitor: Handling local request: https://localhost/styles.css
+12-28 08:23:37.677  1698  1698 D Capacitor: App stopped
+12-28 08:23:37.677  1698  1698 D Capacitor: Saving instance state!
+12-28 08:23:37.685  1698  1698 D Capacitor: App destroyed
+12-28 08:23:37.790  1698  1698 D Capacitor: Starting BridgeActivity
+12-28 08:23:37.800  1698  1698 D Capacitor: Registering plugin instance: CapacitorCookies
+12-28 08:23:37.804  1698  1698 D Capacitor: Registering plugin instance: WebView
+12-28 08:23:37.805  1698  1698 D Capacitor: Registering plugin instance: CapacitorHttp
+12-28 08:23:37.806  1698  1698 D Capacitor: Registering plugin instance: SystemBars
+12-28 08:23:37.810  1698  1698 D Capacitor: Registering plugin instance: LedgerStorage
+12-28 08:23:37.814  1698  1698 D Capacitor: Registering plugin instance: LedgerFiles
+12-28 08:23:37.815  1698  1698 D Capacitor: Registering plugin instance: App
+12-28 08:23:37.835  1698  1698 W Capacitor: Unable to read file at path public/plugins
+12-28 08:23:37.841  1698  1698 D Capacitor: Loading app at https://localhost
+12-28 08:23:37.857  1698  1698 D Capacitor: App started
+12-28 08:23:37.861  1698  1698 D Capacitor: App resumed
+12-28 08:23:37.866  1698  1904 D Capacitor: Handling local request: https://localhost/
+12-28 08:23:38.044  1698  1940 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-28 08:23:38.230  1928  1946 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-28 08:23:38.240  1698  1909 D Capacitor: Handling local request: https://localhost/styles.css
+12-28 08:23:38.538  1928  1946 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:23:38.542  1928  1946 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:23:38.552  1698  1904 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-28 08:23:38.889  1698  1904 D Capacitor: Handling local request: https://localhost/core.bundle.js
+12-28 08:23:39.100  1698  1909 D Capacitor: Handling local request: https://localhost/app.js
+12-28 08:23:39.152  1698  1698 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:23:39.154  1698  1698 V Capacitor: callback: 41940547, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-28 08:23:39.208  1698  1905 D Capacitor: Handling local request: https://localhost/icon.svg
+12-28 08:23:41.951  1698  1698 D Capacitor: App paused
+12-28 08:23:41.957  1698  1698 D Capacitor: App stopped
+12-28 08:23:41.957  1698  1698 D Capacitor: Saving instance state!
+12-28 08:23:41.968  1698  1698 D Capacitor: App destroyed
+12-28 08:23:42.096  1698  1698 D Capacitor: Starting BridgeActivity
+12-28 08:23:42.101  1698  1698 D Capacitor: Registering plugin instance: CapacitorCookies
+12-28 08:23:42.105  1698  1698 D Capacitor: Registering plugin instance: WebView
+12-28 08:23:42.106  1698  1698 D Capacitor: Registering plugin instance: CapacitorHttp
+12-28 08:23:42.106  1698  1698 D Capacitor: Registering plugin instance: SystemBars
+12-28 08:23:42.107  1698  1698 D Capacitor: Registering plugin instance: LedgerStorage
+12-28 08:23:42.109  1698  1698 D Capacitor: Registering plugin instance: LedgerFiles
+12-28 08:23:42.110  1698  1698 D Capacitor: Registering plugin instance: App
+12-28 08:23:42.119  1698  1698 W Capacitor: Unable to read file at path public/plugins
+12-28 08:23:42.123  1698  1698 D Capacitor: Loading app at https://localhost
+12-28 08:23:42.135  1698  1909 D Capacitor: Handling local request: https://localhost/
+12-28 08:23:42.137  1698  1698 D Capacitor: App started
+12-28 08:23:42.140  1698  1698 D Capacitor: App resumed
+12-28 08:23:42.207  1928  1946 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-28 08:23:42.218  1698  1906 D Capacitor: Handling local request: https://localhost/styles.css
+12-28 08:23:42.282  1698  1940 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-28 08:23:42.661  1698  1909 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-28 08:23:42.673  1928  1946 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:23:42.675  1928  1946 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:23:42.716  1928  1946 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:23:42.716  1928  1946 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:23:42.728  1698  1909 D Capacitor: Handling local request: https://localhost/core.bundle.js
+12-28 08:23:42.768  1698  1905 D Capacitor: Handling local request: https://localhost/app.js
+12-28 08:23:42.791  1698  1698 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:23:42.797  1698  1698 V Capacitor: callback: 108675503, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-28 08:23:42.990  1698  1905 D Capacitor: Handling local request: https://localhost/icon.svg
+12-28 08:23:58.862  1928  1928 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 08:24:00.348  2476  2500 E chromium: [1228/082400.348784:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-28 08:24:00.354  2476  2500 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-28 08:24:00.414  2476  2507 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-28 08:24:00.445  2476  2522 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.yyex.jianji/cache/WebView/Default/HTTP Cache/Code Cache/webui_js: No such file or directory (2)
+12-28 08:24:00.449  2476  2507 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-28 08:24:00.450  2476  2510 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-28 08:24:00.455  2476  2522 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-28 08:24:00.495  2476  2476 D Capacitor: Starting BridgeActivity
+12-28 08:24:00.510  2476  2476 D Capacitor: Registering plugin instance: CapacitorCookies
+12-28 08:24:00.514  2476  2476 D Capacitor: Registering plugin instance: WebView
+12-28 08:24:00.515  2476  2476 D Capacitor: Registering plugin instance: CapacitorHttp
+12-28 08:24:00.517  2476  2476 D Capacitor: Registering plugin instance: SystemBars
+12-28 08:24:00.519  2476  2476 D Capacitor: Registering plugin instance: LedgerStorage
+12-28 08:24:00.522  2476  2476 D Capacitor: Registering plugin instance: LedgerFiles
+12-28 08:24:00.524  2476  2476 D Capacitor: Registering plugin instance: App
+12-28 08:24:00.548  2476  2476 W Capacitor: Unable to read file at path public/plugins
+12-28 08:24:00.552  2476  2476 D Capacitor: Loading app at https://localhost
+12-28 08:24:00.585  2506  2532 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-28 08:24:00.591  2476  2476 D Capacitor: App started
+12-28 08:24:00.601  2476  2476 D Capacitor: App resumed
+12-28 08:24:00.612  2476  2507 D Capacitor: Handling local request: https://localhost/
+12-28 08:24:00.819  2476  2533 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-28 08:24:01.432  2476  2476 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-28 08:24:01.433  2476  2476 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-28 08:24:01.433  2476  2476 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-28 08:24:01.613  2506  2532 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-28 08:24:01.619  2476  2507 D Capacitor: Handling local request: https://localhost/styles.css
+12-28 08:24:01.939  2476  2505 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-28 08:24:01.945  2476  2522 D Capacitor: Handling local request: https://localhost/core.bundle.js
+12-28 08:24:01.946  2506  2532 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:01.950  2506  2532 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:01.988  2476  2507 D Capacitor: Handling local request: https://localhost/app.js
+12-28 08:24:02.013  2476  2476 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:24:02.016  2476  2476 V Capacitor: callback: 71000957, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-28 08:24:02.029  2506  2532 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:02.031  2506  2532 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:02.066  2476  2507 D Capacitor: Handling local request: https://localhost/icon.svg
+12-28 08:24:03.875  2506  2506 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 08:24:05.503  2594  2623 I chromium: [1228/082405.503021:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-28 08:24:05.506  2594  2623 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-28 08:24:05.534  2594  2628 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-28 08:24:05.618  2594  2594 D Capacitor: Starting BridgeActivity
+12-28 08:24:05.634  2594  2594 D Capacitor: Registering plugin instance: CapacitorCookies
+12-28 08:24:05.637  2594  2594 D Capacitor: Registering plugin instance: WebView
+12-28 08:24:05.639  2594  2594 D Capacitor: Registering plugin instance: CapacitorHttp
+12-28 08:24:05.641  2594  2594 D Capacitor: Registering plugin instance: SystemBars
+12-28 08:24:05.643  2594  2594 D Capacitor: Registering plugin instance: LedgerStorage
+12-28 08:24:05.645  2594  2594 D Capacitor: Registering plugin instance: LedgerFiles
+12-28 08:24:05.646  2594  2594 D Capacitor: Registering plugin instance: App
+12-28 08:24:05.667  2594  2594 W Capacitor: Unable to read file at path public/plugins
+12-28 08:24:05.671  2594  2594 D Capacitor: Loading app at https://localhost
+12-28 08:24:05.700  2631  2652 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-28 08:24:05.702  2594  2594 D Capacitor: App started
+12-28 08:24:05.715  2594  2594 D Capacitor: App resumed
+12-28 08:24:05.737  2594  2626 D Capacitor: Handling local request: https://localhost/
+12-28 08:24:05.939  2594  2651 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-28 08:24:06.144  2631  2652 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-28 08:24:06.156  2594  2626 D Capacitor: Handling local request: https://localhost/styles.css
+12-28 08:24:06.565  2594  2634 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-28 08:24:06.573  2594  2633 D Capacitor: Handling local request: https://localhost/core.bundle.js
+12-28 08:24:06.575  2631  2652 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:06.577  2631  2652 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:06.600  2594  2634 D Capacitor: Handling local request: https://localhost/app.js
+12-28 08:24:06.635  2594  2594 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:24:06.637  2594  2594 V Capacitor: callback: 99249906, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-28 08:24:06.656  2594  2628 D Capacitor: Handling local request: https://localhost/icon.svg
+12-28 08:24:12.621  2594  2594 I Capacitor/Console: File:  - Line 323 - Msg: {"canGoBack":false}
+12-28 08:24:13.355  2631  2631 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 08:24:15.212  2719  2760 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-28 08:24:15.274  2719  2719 D Capacitor: Starting BridgeActivity
+12-28 08:24:15.291  2719  2719 D Capacitor: Registering plugin instance: CapacitorCookies
+12-28 08:24:15.294  2719  2719 D Capacitor: Registering plugin instance: WebView
+12-28 08:24:15.296  2719  2719 D Capacitor: Registering plugin instance: CapacitorHttp
+12-28 08:24:15.298  2719  2719 D Capacitor: Registering plugin instance: SystemBars
+12-28 08:24:15.300  2719  2719 D Capacitor: Registering plugin instance: LedgerStorage
+12-28 08:24:15.302  2719  2719 D Capacitor: Registering plugin instance: LedgerFiles
+12-28 08:24:15.303  2719  2719 D Capacitor: Registering plugin instance: App
+12-28 08:24:15.324  2719  2719 W Capacitor: Unable to read file at path public/plugins
+12-28 08:24:15.328  2719  2719 D Capacitor: Loading app at https://localhost
+12-28 08:24:15.354  2719  2719 D Capacitor: App started
+12-28 08:24:15.360  2719  2719 D Capacitor: App resumed
+12-28 08:24:15.371  2747  2772 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-28 08:24:15.372  2719  2765 D Capacitor: Handling local request: https://localhost/
+12-28 08:24:15.527  2719  2774 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-28 08:24:15.921  2747  2772 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-28 08:24:15.929  2719  2764 D Capacitor: Handling local request: https://localhost/styles.css
+12-28 08:24:16.218  2719  2760 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-28 08:24:16.225  2747  2772 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:16.226  2747  2772 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:16.227  2719  2759 D Capacitor: Handling local request: https://localhost/core.bundle.js
+12-28 08:24:16.268  2719  2756 D Capacitor: Handling local request: https://localhost/app.js
+12-28 08:24:16.286  2719  2719 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:24:16.289  2719  2719 V Capacitor: callback: 112011028, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-28 08:24:16.336  2719  2755 D Capacitor: Handling local request: https://localhost/icon.svg
+12-28 08:24:22.128  2719  2719 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:24:22.133  2719  2719 V Capacitor: callback: 112011029, pluginId: LedgerFiles, methodName: save, methodData: {"content":"{\n  \"version\": 1,\n  \"app\": \"ledger-mp\",\n  \"exportedAt\": 1798446262126,\n  \"count\": 2,\n  \"data\": {\n    \"ledger:records:v1\": [\n      {\n        \"id\": \"r17984462513282\",\n        \"type\": \"income\",\n        \"amount\": 10000,\n        \"categoryId\": \"inc_salary\",\n        \"note\": \"Android smoke income\",\n        \"date\": \"2026-12-28\",\n        \"account\": \"wechat\",\n        \"sourceId\": \"\",\n        \"createdAt\": 1798446251328,\n        \"updatedAt\": 1798446251328\n      },\n      {\n        \"id\": \"r17984462577231\",\n        \"type\": \"expense\",\n        \"amount\": 2550,\n        \"categoryId\": \"exp_food\",\n        \"note\": \"Round 2 expense\",\n        \"date\": \"2026-12-28\",\n        \"account\": \"wechat\",\n        \"sourceId\": \"\",\n        \"createdAt\": 1798446257723,\n        \"updatedAt\": 1798446257723\n      }\n    ],\n    \"ledger:categories:v1\": [\n      {\n        \"id\": \"exp_food\",\n        \"type\": \"expense\",\n        \"name\": \"餐饮\",\n        \"icon\": \"🍜\",\n        \"color\": \"#A66959\",\n        \"sort\": 1,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_transport\",\n        \"type\": \"expense\",\n        \"name\": \"交通\",\n        \"icon\": \"🚌\",\n        \"color\": \"#4F7092\",\n        \"sort\": 2,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_shopping\",\n        \"type\": \"expense\",\n        \"name\": \"购物\",\n        \"icon\": \"🛍️\",\n        \"color\": \"#AD9567\",\n        \"sort\": 3,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_home\",\n        \"type\": \"expense\",\n        \"name\": \"居住\",\n        \"icon\": \"🏠\",\n        \"color\": \"#735298\",\n        \"sort\": 4,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_fun\",\n        \"type\": \"expense\",\n        \"name\": \"娱乐\",\n        \"icon\": \"🎮\",\n        \"color\": \"#A96078\",\n        \"sort\": 5,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_medical\",\n        \"type\": \"expense\",\n        \"name\": \"医疗\",\n        \"icon\": \"💊\",\n        \"color\": \"#4F8B92\",\n        \"sort\": 6,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_study\",\n        \"type\": \"expense\",\n        \"name\": \"学习\",\n        \"icon\": \"📚\",\n        \"color\": \"#60A978\",\n        \"sort\": 7,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_phone\",\n        \"type\": \"expense\",\n        \"name\": \"通讯\",\n        \"icon\": \"📱\",\n        \"color\": \"#69924F\",\n        \"sort\": 8,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_gift\",\n        \"type\": \"expense\",\n        \"name\": \"人情\",\n        \"icon\": \"🎁\",\n        \"color\": \"#B181A1\",\n        \"sort\": 9,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_other\",\n        \"type\": \"expense\",\n        \"name\": \"其他\",\n        \"icon\": \"📦\",\n        \"color\": \"#97989B\",\n        \"sort\": 10,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"inc_salary\",\n        \"type\": \"income\",\n        \"name\": \"工资\",\n        \"icon\": \"💰\",\n        \"color\": \"#2E9E77\",\n        \"sort\": 1,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"inc_parttime\",\n        \"type\": \"income\",\n        \"name\": \"兼职\",\n        \"icon\": \"💼\",\n        \"color\": \"#4F7092\",\n        \"sort\": 2,\n        \"hidden\": false,\n        \"builtin\": true\n  
+12-28 08:24:22.152  2719  2719 D Capacitor: App paused
+12-28 08:24:23.844  2719  2719 D Capacitor: App stopped
+12-28 08:24:23.845  2719  2719 D Capacitor: Saving instance state!
+12-28 08:24:24.468  2844  2844 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 08:24:24.472  2844  2844 I AndroidRuntime: Using default boot image
+12-28 08:24:24.472  2844  2844 I AndroidRuntime: Leaving lock profiling enabled
+12-28 08:24:24.557  2844  2844 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 08:24:25.586  2844  2844 D AndroidRuntime: Shutting down VM
+12-28 08:24:26.713  2719  2719 D Capacitor: App restarted
+12-28 08:24:26.714  2719  2719 D Capacitor: App started
+12-28 08:24:26.718  2719  2719 D Capacitor: Unable to find a Capacitor plugin to handle requestCode, trying Cordova plugins 706012047
+12-28 08:24:26.765  2719  2719 D Capacitor: App resumed
+12-28 08:24:27.304  2719  2719 I Capacitor/Console: File:  - Line 323 - Msg: {"cancelled":false}
+12-28 08:24:28.146  2719  2719 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:24:28.146  2719  2719 V Capacitor: callback: 112011030, pluginId: LedgerFiles, methodName: open, methodData: {}
+12-28 08:24:28.158  2719  2719 D Capacitor: App paused
+12-28 08:24:28.357  2875  2875 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 08:24:28.362  2875  2875 I AndroidRuntime: Using default boot image
+12-28 08:24:28.363  2875  2875 I AndroidRuntime: Leaving lock profiling enabled
+12-28 08:24:28.500  2875  2875 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 08:24:30.388  2719  2719 D Capacitor: App stopped
+12-28 08:24:30.389  2719  2719 D Capacitor: Saving instance state!
+12-28 08:24:31.118  2875  2875 D AndroidRuntime: Shutting down VM
+12-28 08:24:31.987  2719  2719 D Capacitor: App restarted
+12-28 08:24:31.988  2719  2719 D Capacitor: App started
+12-28 08:24:31.989  2719  2719 D Capacitor: Unable to find a Capacitor plugin to handle requestCode, trying Cordova plugins 427982809
+12-28 08:24:32.005  2719  2719 D Capacitor: App resumed
+12-28 08:24:32.006  2719  2719 I Capacitor/Console: File:  - Line 323 - Msg: {"cancelled":false,"content":"{\n  \"version\": 1,\n  \"app\": \"ledger-mp\",\n  \"exportedAt\": 1798446262126,\n  \"count\": 2,\n  \"data\": {\n    \"ledger:records:v1\": [\n      {\n        \"id\": \"r17984462513282\",\n        \"type\": \"income\",\n        \"amount\": 10000,\n        \"categoryId\": \"inc_salary\",\n        \"note\": \"Android smoke income\",\n        \"date\": \"2026-12-28\",\n        \"account\": \"wechat\",\n        \"sourceId\": \"\",\n        \"createdAt\": 1798446251328,\n        \"updatedAt\": 1798446251328\n      },\n      {\n        \"id\": \"r17984462577231\",\n        \"type\": \"expense\",\n        \"amount\": 2550,\n        \"categoryId\": \"exp_food\",\n        \"note\": \"Round 2 expense\",\n        \"date\": \"2026-12-28\",\n        \"account\": \"wechat\",\n        \"sourceId\": \"\",\n        \"createdAt\": 1798446257723,\n        \"updatedAt\": 1798446257723\n      }\n    ],\n    \"ledger:categories:v1\": [\n      {\n        \"id\": \"exp_food\",\n        \"type\": \"expense\",\n        \"name\": \"餐饮\",\n        \"icon\": \"🍜\",\n        \"color\": \"#A66959\",\n        \"sort\": 1,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_transport\",\n        \"type\": \"expense\",\n        \"name\": \"交通\",\n        \"icon\": \"🚌\",\n        \"color\": \"#4F7092\",\n        \"sort\": 2,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_shopping\",\n        \"type\": \"expense\",\n        \"name\": \"购物\",\n        \"icon\": \"🛍️\",\n        \"color\": \"#AD9567\",\n        \"sort\": 3,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_home\",\n        \"type\": \"expense\",\n        \"name\": \"居住\",\n        \"icon\": \"🏠\",\n        \"color\": \"#735298\",\n        \"sort\": 4,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_fun\",\n        \"type\": \"expense\",\n        \"name\": \"娱乐\",\n        \"icon\": \"🎮\",\n        \"color\": \"#A96078\",\n        \"sort\": 5,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_medical\",\n        \"type\": \"expense\",\n        \"name\": \"医疗\",\n        \"icon\": \"💊\",\n        \"color\": \"#4F8B92\",\n        \"sort\": 6,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_study\",\n        \"type\": \"expense\",\n        \"name\": \"学习\",\n        \"icon\": \"📚\",\n        \"color\": \"#60A978\",\n        \"sort\": 7,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_phone\",\n        \"type\": \"expense\",\n        \"name\": \"通讯\",\n        \"icon\": \"📱\",\n        \"color\": \"#69924F\",\n        \"sort\": 8,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_gift\",\n        \"type\": \"expense\",\n        \"name\": \"人情\",\n        \"icon\": \"🎁\",\n        \"color\": \"#B181A1\",\n        \"sort\": 9,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"exp_other\",\n        \"type\": \"expense\",\n        \"name\": \"其他\",\n        \"icon\": \"📦\",\n        \"color\": \"#97989B\",\n        \"sort\": 10,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"inc_salary\",\n        \"type\": \"income\",\n        \"name\": \"工资\",\n        \"icon\": \"💰\",\n        \"color\": \"#2E9E77\",\n        \"sort\": 1,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n        \"id\": \"inc_parttime\",\n        \"type\": \"income\",\n        \"name\": \"兼职\",\n        \"icon\": \"💼\",\n        \"color\": \"#4F7092\",\n        \"sort\": 2,\n        \"hidden\": false,\n        \"builtin\": true\n      },\n      {\n      
+12-28 08:24:34.338  2719  2719 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:24:34.341  2719  2719 V Capacitor: callback: 112011031, pluginId: LedgerFiles, methodName: open, methodData: {}
+12-28 08:24:34.354  2719  2719 D Capacitor: App paused
+12-28 08:24:35.623  2719  2719 D Capacitor: App stopped
+12-28 08:24:35.623  2719  2719 D Capacitor: Saving instance state!
+12-28 08:24:36.152  2719  2719 D Capacitor: App restarted
+12-28 08:24:36.152  2719  2719 D Capacitor: App started
+12-28 08:24:36.153  2719  2719 D Capacitor: Unable to find a Capacitor plugin to handle requestCode, trying Cordova plugins 427982809
+12-28 08:24:36.154  2719  2719 D Capacitor: App resumed
+12-28 08:24:36.154  2719  2719 I Capacitor/Console: File:  - Line 323 - Msg: {"cancelled":true}
+12-28 08:24:36.471  2747  2747 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 08:24:38.051  2938  2964 I chromium: [1228/082438.051424:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-28 08:24:38.091  2938  2978 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-28 08:24:38.118  2938  2989 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-28 08:24:38.155  2938  2938 D Capacitor: Starting BridgeActivity
+12-28 08:24:38.169  2938  2938 D Capacitor: Registering plugin instance: CapacitorCookies
+12-28 08:24:38.173  2938  2938 D Capacitor: Registering plugin instance: WebView
+12-28 08:24:38.175  2938  2938 D Capacitor: Registering plugin instance: CapacitorHttp
+12-28 08:24:38.176  2938  2938 D Capacitor: Registering plugin instance: SystemBars
+12-28 08:24:38.178  2938  2938 D Capacitor: Registering plugin instance: LedgerStorage
+12-28 08:24:38.180  2938  2938 D Capacitor: Registering plugin instance: LedgerFiles
+12-28 08:24:38.181  2938  2938 D Capacitor: Registering plugin instance: App
+12-28 08:24:38.212  2938  2938 W Capacitor: Unable to read file at path public/plugins
+12-28 08:24:38.215  2938  2938 D Capacitor: Loading app at https://localhost
+12-28 08:24:38.244  2938  2938 D Capacitor: App started
+12-28 08:24:38.247  2938  2938 D Capacitor: App resumed
+12-28 08:24:38.247  2966  2993 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-28 08:24:38.313  2938  2974 D Capacitor: Handling local request: https://localhost/
+12-28 08:24:38.435  2938  2994 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-28 08:24:38.720  2938  2938 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-28 08:24:38.724  2938  2938 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-28 08:24:38.724  2938  2938 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-28 08:24:38.750  2966  2993 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-28 08:24:38.756  2938  2970 D Capacitor: Handling local request: https://localhost/styles.css
+12-28 08:24:39.065  2938  2989 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-28 08:24:39.071  2938  2974 D Capacitor: Handling local request: https://localhost/core.bundle.js
+12-28 08:24:39.076  2966  2993 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:39.077  2966  2993 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:39.141  2966  2993 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:39.142  2966  2993 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:39.148  2938  2981 D Capacitor: Handling local request: https://localhost/app.js
+12-28 08:24:39.174  2938  2938 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:24:39.180  2938  2938 V Capacitor: callback: 112032991, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-28 08:24:39.201  2938  2989 D Capacitor: Handling local request: https://localhost/icon.svg
+12-28 08:24:43.449  2966  2993 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:44.016  2966  2993 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:45.420  2938  2938 I Capacitor/Console: File:  - Line 323 - Msg: {"canGoBack":false}
+12-28 08:24:45.517  2938  2938 I Capacitor/Console: File:  - Line 323 - Msg: {"canGoBack":false}
+12-28 08:24:46.031  2938  2938 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:24:46.033  2938  2938 V Capacitor: callback: 112032992, pluginId: LedgerFiles, methodName: open, methodData: {}
+12-28 08:24:46.149  3062  3062 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-28 08:24:46.154  3062  3062 I AndroidRuntime: Using default boot image
+12-28 08:24:46.154  3062  3062 I AndroidRuntime: Leaving lock profiling enabled
+12-28 08:24:46.172  2938  2938 D Capacitor: App paused
+12-28 08:24:46.335  3062  3062 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-28 08:24:47.301  2938  2938 D Capacitor: App stopped
+12-28 08:24:47.302  2938  2938 D Capacitor: Saving instance state!
+12-28 08:24:48.921  3062  3062 D AndroidRuntime: Shutting down VM
+12-28 08:24:49.822  2938  2938 D Capacitor: App restarted
+12-28 08:24:49.823  2938  2938 D Capacitor: App started
+12-28 08:24:49.823  2938  2938 D Capacitor: Unable to find a Capacitor plugin to handle requestCode, trying Cordova plugins 758527050
+12-28 08:24:49.872  2938  2938 D Capacitor: Sending plugin error: {"save":false,"callbackId":"112032992","pluginId":"LedgerFiles","methodName":"open","success":false,"error":{"message":"备份读取失败，请选择 2 MB 以内的 JSON 文件"}}
+12-28 08:24:49.873  2938  2938 D Capacitor: App resumed
+12-28 08:24:50.053  2938  2938 E Capacitor/Console: File:  - Line 320 - Msg: [object Object]
+12-28 08:24:51.371  2938  2938 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:24:51.373  2938  2938 V Capacitor: callback: 112032993, pluginId: LedgerFiles, methodName: open, methodData: {}
+12-28 08:24:51.381  2938  2938 D Capacitor: App paused
+12-28 08:24:53.323  2938  2938 D Capacitor: App stopped
+12-28 08:24:53.323  2938  2938 D Capacitor: Saving instance state!
+12-28 08:24:53.326  2938  2938 D Capacitor: App restarted
+12-28 08:24:53.326  2938  2938 D Capacitor: App started
+12-28 08:24:53.327  2938  2938 D Capacitor: Unable to find a Capacitor plugin to handle requestCode, trying Cordova plugins 758527050
+12-28 08:24:53.328  2938  2938 D Capacitor: App resumed
+12-28 08:24:53.333  2938  2938 I Capacitor/Console: File:  - Line 323 - Msg: {"cancelled":true}
+12-28 08:24:53.676  2966  2966 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 08:24:54.461  3127  3148 I chromium: [1228/082454.461585:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-28 08:24:54.486  3127  3154 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-28 08:24:54.547  3127  3127 D Capacitor: Starting BridgeActivity
+12-28 08:24:54.562  3127  3127 D Capacitor: Registering plugin instance: CapacitorCookies
+12-28 08:24:54.564  3127  3127 D Capacitor: Registering plugin instance: WebView
+12-28 08:24:54.566  3127  3127 D Capacitor: Registering plugin instance: CapacitorHttp
+12-28 08:24:54.567  3127  3127 D Capacitor: Registering plugin instance: SystemBars
+12-28 08:24:54.569  3127  3127 D Capacitor: Registering plugin instance: LedgerStorage
+12-28 08:24:54.572  3127  3127 D Capacitor: Registering plugin instance: LedgerFiles
+12-28 08:24:54.574  3127  3127 D Capacitor: Registering plugin instance: App
+12-28 08:24:54.598  3127  3127 W Capacitor: Unable to read file at path public/plugins
+12-28 08:24:54.601  3127  3127 D Capacitor: Loading app at https://localhost
+12-28 08:24:54.640  3127  3127 D Capacitor: App started
+12-28 08:24:54.642  3127  3127 D Capacitor: App resumed
+12-28 08:24:54.658  3165  3178 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-28 08:24:54.669  3127  3157 D Capacitor: Handling local request: https://localhost/
+12-28 08:24:54.841  3127  3176 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-28 08:24:55.289  3165  3178 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-28 08:24:55.297  3127  3153 D Capacitor: Handling local request: https://localhost/styles.css
+12-28 08:24:55.640  3127  3151 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-28 08:24:55.643  3165  3178 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:55.644  3165  3178 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 08:24:55.661  3127  3150 D Capacitor: Handling local request: https://localhost/core.bundle.js
+12-28 08:24:55.670  3127  3153 D Capacitor: Handling local request: https://localhost/app.js
+12-28 08:24:55.679  3127  3127 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 08:24:55.682  3127  3127 V Capacitor: callback: 100424375, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-28 08:24:56.251  3127  3152 D Capacitor: Handling local request: https://localhost/icon.svg

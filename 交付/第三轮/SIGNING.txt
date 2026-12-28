@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Jianji Coursework, OU=Student Project, O=Jianji, C=CN
+Signer #1 certificate SHA-256 digest: d243a7259c3beb3caf29c8604625ad872e627e01813e99eecbfb48e0d11a5e7f
+Signer #1 certificate SHA-1 digest: ffd30ee83181d29bef9a22df4b2783b4744d7941
+Signer #1 certificate MD5 digest: 9113e7060051eff2b1640285e17b5ba7
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 3072
+Signer #1 public key SHA-256 digest: 66456588ab62c741acba64d1560505d9fd1ad337f076e8cfb14a5515119a2a97
+Signer #1 public key SHA-1 digest: 6f1c0950e1c71b6a35c427797a68e8d63c4a414e
+Signer #1 public key MD5 digest: b17f90f57c95a4e06047dcaff5979150
