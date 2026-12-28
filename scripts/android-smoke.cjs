@@ -63,7 +63,10 @@ async function check(name,expression) {
   if(!await evaluate(expression)) throw new Error(name);
   checks.push({name,passed:true});console.log('PASS '+name);
 }
-function screenshot(name) {
+async function screenshot(name) {
+  // DOM assertions can finish before WebView's compositor presents the frame.
+  // Allow the native surface to catch up before taking an adb screenshot.
+  await pause(1000);
   fs.writeFileSync(path.join(out,name+'.png'),execFileSync('adb',['exec-out','screencap','-p'],{timeout:30000}));
 }
 function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity'); }
@@ -72,20 +75,20 @@ function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity
   launch();await connect();
   await check('native Android platform and durable storage', "window.Capacitor.isNativePlatform() && window.Capacitor.getPlatform()==='android' && window.LedgerStorageKind==='android-preferences'");
   await check('fresh install has no demonstration records', "document.querySelector('#record-count').textContent==='0'");
-  screenshot('01-installed');
+  await screenshot('01-installed');
   await click('#quick-add');await click('#save-record');
   await check('empty amount rejected', "document.querySelector('#form-error').textContent.includes('金额')");
-  screenshot('02-validation');
+  await screenshot('02-validation');
   await fill('#amount','25.50');await fill('#note','Android smoke expense');await click('#save-record');
   await until("document.querySelector('#record-count').textContent==='1'");
   await check('expense and integer cents', "window.wx.getStorageSync('ledger:records:v1')[0].amount===2550 && document.querySelector('#balance-total').textContent==='-¥25.50'");
-  screenshot('03-expense');
+  await screenshot('03-expense');
   await click('#quick-add');await click('[data-type="income"]');await fill('#amount','100');await fill('#note','Android smoke income');await click('#save-record');
   await until("document.querySelector('#record-count').textContent==='2'");
   await check('income summary', "document.querySelector('#balance-total').textContent==='¥74.50'");
   await click('[data-nav="stats"]');
   await check('statistics from saved records', "document.querySelector('#category-list').textContent.includes('¥25.50')");
-  screenshot('04-statistics');
+  await screenshot('04-statistics');
   adb('shell','input','keyevent','4');
   await until("document.querySelector('[data-page=home]').classList.contains('page-active')");
   checks.push({name:'Android back key returns to home',passed:true});
@@ -101,7 +104,7 @@ function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity
   await until("document.querySelector('#record-count').textContent==='1' && document.querySelector('#income-total').textContent==='¥100.00'");
   await check('force-stop and relaunch preserve data',"document.querySelector('#record-count').textContent==='1' && document.querySelector('#income-total').textContent==='¥100.00'");
   await check('no horizontal overflow',"document.documentElement.scrollWidth<=innerWidth");
-  screenshot('05-relaunched');
+  await screenshot('05-relaunched');
   if(errors.length) throw new Error('Android WebView runtime exceptions: '+JSON.stringify(errors));
   console.log('Android APK smoke test passed');
 })().catch(async error=>{
@@ -111,7 +114,7 @@ function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity
     fs.writeFileSync(path.join(out,'startup-state.json'),JSON.stringify(state,null,2));
   } catch(e) { errors.push({diagnostics:e.message}); }
   try{fs.writeFileSync(path.join(out,'failure-state.json'),JSON.stringify(await evaluate("({readyState:document.readyState,month:document.querySelector('#month-label')?.textContent,count:document.querySelector('#record-count')?.textContent,income:document.querySelector('#income-total')?.textContent,storageKind:window.LedgerStorageKind,records:window.wx?.getStorageSync('ledger:records:v1')})"),null,2));}catch{}
-  try{screenshot('failure');}catch{}
+  try{await screenshot('failure');}catch{}
   process.exitCode=1;
 }).finally(()=>{
   try{fs.writeFileSync(path.join(out,'logcat.txt'),adb('logcat','-d','-s','Capacitor:V','Capacitor/Console:V','chromium:V','AndroidRuntime:V'));}catch{}
