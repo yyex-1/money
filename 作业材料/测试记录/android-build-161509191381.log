@@ -1,0 +1,572 @@
+﻿2026-12-28T04:59:03.4268146Z Current runner version: '2.338.2'
+2026-12-28T04:59:03.4288962Z ##[group]Runner Image Provisioner
+2026-12-28T04:59:03.4289772Z Hosted Compute Agent
+2026-12-28T04:59:03.4290293Z Version: 20261207.648
+2026-12-28T04:59:03.4291019Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-28T04:59:03.4291634Z Build Date: 2026-12-07T12:11:09Z
+2026-12-28T04:59:03.4292198Z Worker ID: {c27240ec-d991-4b40-860e-ab8d10ee4ee4}
+2026-12-28T04:59:03.4292923Z Region: eastus2
+2026-12-28T04:59:03.4293384Z Cloud: Azure
+2026-12-28T04:59:03.4293875Z ##[endgroup]
+2026-12-28T04:59:03.4294978Z ##[group]Operating System
+2026-12-28T04:59:03.4295475Z Ubuntu
+2026-12-28T04:59:03.4296044Z 26.04.1
+2026-12-28T04:59:03.4296483Z LTS
+2026-12-28T04:59:03.4296962Z ##[endgroup]
+2026-12-28T04:59:03.4297505Z ##[group]Runner Image
+2026-12-28T04:59:03.4298063Z Image: ubuntu-26.04
+2026-12-28T04:59:03.4298584Z Version: 20261214.36.1
+2026-12-28T04:59:03.4299616Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-28T04:59:03.4301062Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-28T04:59:03.4301902Z ##[endgroup]
+2026-12-28T04:59:03.4302862Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T04:59:03.4304461Z Contents: read
+2026-12-28T04:59:03.4305006Z Metadata: read
+2026-12-28T04:59:03.4305454Z ##[endgroup]
+2026-12-28T04:59:03.4307730Z Secret source: Actions
+2026-12-28T04:59:03.4308851Z Cache mode: write
+2026-12-28T04:59:03.4309781Z Prepare workflow directory
+2026-12-28T04:59:03.4576506Z Prepare all required actions
+2026-12-28T04:59:03.4631232Z Getting action download info
+2026-12-28T04:59:03.7745641Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-28T04:59:03.9718742Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-28T04:59:04.0588258Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-28T04:59:04.3534821Z Download action repository 'android-actions/setup-android@v3' (SHA:9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407)
+2026-12-28T04:59:04.4646584Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-28T04:59:04.6481142Z Complete job name: apk
+2026-12-28T04:59:04.7238413Z ##[group]Run actions/checkout@v4
+2026-12-28T04:59:04.7239323Z with:
+2026-12-28T04:59:04.7239686Z   repository: yyex-1/money
+2026-12-28T04:59:04.7243100Z   token: ***
+2026-12-28T04:59:04.7243460Z   ssh-strict: true
+2026-12-28T04:59:04.7243823Z   ssh-user: git
+2026-12-28T04:59:04.7244194Z   persist-credentials: true
+2026-12-28T04:59:04.7244583Z   clean: true
+2026-12-28T04:59:04.7244942Z   sparse-checkout-cone-mode: true
+2026-12-28T04:59:04.7245359Z   fetch-depth: 1
+2026-12-28T04:59:04.7245709Z   fetch-tags: false
+2026-12-28T04:59:04.7246075Z   show-progress: true
+2026-12-28T04:59:04.7246433Z   lfs: false
+2026-12-28T04:59:04.7246766Z   submodules: false
+2026-12-28T04:59:04.7247150Z   set-safe-directory: true
+2026-12-28T04:59:04.7247559Z   allow-unsafe-pr-checkout: false
+2026-12-28T04:59:04.7248146Z ##[endgroup]
+2026-12-28T04:59:04.8159417Z Syncing repository: yyex-1/money
+2026-12-28T04:59:04.8162353Z ##[group]Getting Git version info
+2026-12-28T04:59:04.8163336Z Working directory is '/home/runner/work/money/money'
+2026-12-28T04:59:04.8164629Z [command]/usr/bin/git version
+2026-12-28T04:59:04.8165304Z git version 2.56.1
+2026-12-28T04:59:04.8167170Z ##[endgroup]
+2026-12-28T04:59:04.8171839Z Temporarily overriding HOME='/home/runner/work/_temp/fd9445bc-069a-475c-ad50-7492d349fbf7' before making global git config changes
+2026-12-28T04:59:04.8173401Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T04:59:04.8174361Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/money/money
+2026-12-28T04:59:04.8216583Z Deleting the contents of '/home/runner/work/money/money'
+2026-12-28T04:59:04.8223749Z ##[group]Initializing the repository
+2026-12-28T04:59:04.8226469Z [command]/usr/bin/git init /home/runner/work/money/money
+2026-12-28T04:59:04.8363036Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T04:59:04.8364189Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T04:59:04.8365002Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T04:59:04.8365633Z hint: call:
+2026-12-28T04:59:04.8366437Z hint:
+2026-12-28T04:59:04.8367117Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T04:59:04.8367726Z hint:
+2026-12-28T04:59:04.8368232Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T04:59:04.8369013Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T04:59:04.8369648Z hint:
+2026-12-28T04:59:04.8370248Z hint: 	git branch -m <name>
+2026-12-28T04:59:04.8371070Z hint:
+2026-12-28T04:59:04.8371940Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T04:59:04.8372915Z Initialized empty Git repository in /home/runner/work/money/money/.git/
+2026-12-28T04:59:04.8386560Z [command]/usr/bin/git remote add origin https://github.com/yyex-1/money
+2026-12-28T04:59:04.8458561Z ##[endgroup]
+2026-12-28T04:59:04.8459260Z ##[group]Disabling automatic garbage collection
+2026-12-28T04:59:04.8462077Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T04:59:04.8514124Z ##[endgroup]
+2026-12-28T04:59:04.8515040Z ##[group]Setting up auth
+2026-12-28T04:59:04.8520934Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T04:59:04.8556105Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T04:59:04.8942724Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T04:59:04.8971599Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T04:59:04.9204562Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T04:59:04.9236056Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T04:59:04.9474772Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T04:59:04.9624724Z ##[endgroup]
+2026-12-28T04:59:04.9625756Z ##[group]Fetching the repository
+2026-12-28T04:59:04.9634298Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5e23871aa9b92d508b4c36207d8c3bb2079ac68c:refs/remotes/origin/main
+2026-12-28T04:59:05.5347450Z From https://github.com/yyex-1/money
+2026-12-28T04:59:05.5349563Z  * [new ref]         5e23871aa9b92d508b4c36207d8c3bb2079ac68c -> origin/main
+2026-12-28T04:59:05.5354442Z ##[endgroup]
+2026-12-28T04:59:05.5356111Z ##[group]Determining the checkout info
+2026-12-28T04:59:05.5357849Z ##[endgroup]
+2026-12-28T04:59:05.5361871Z [command]/usr/bin/git sparse-checkout disable
+2026-12-28T04:59:05.5411096Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-28T04:59:05.5437627Z ##[group]Checking out the ref
+2026-12-28T04:59:05.5440542Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-28T04:59:05.5813384Z Switched to a new branch 'main'
+2026-12-28T04:59:05.5816803Z branch 'main' set up to track 'origin/main'.
+2026-12-28T04:59:05.5824068Z ##[endgroup]
+2026-12-28T04:59:05.5862338Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T04:59:05.5883390Z 5e23871aa9b92d508b4c36207d8c3bb2079ac68c
+2026-12-28T04:59:05.6202289Z ##[group]Run actions/setup-node@v4
+2026-12-28T04:59:05.6203247Z with:
+2026-12-28T04:59:05.6204078Z   node-version: 24
+2026-12-28T04:59:05.6204800Z   cache: npm
+2026-12-28T04:59:05.6205473Z   always-auth: false
+2026-12-28T04:59:05.6206230Z   check-latest: false
+2026-12-28T04:59:05.6214962Z   token: ***
+2026-12-28T04:59:05.6215672Z ##[endgroup]
+2026-12-28T04:59:05.7388435Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2026-12-28T04:59:05.7391236Z (node:2115) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T04:59:05.7393843Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T04:59:05.7396234Z ##[group]Environment details
+2026-12-28T04:59:06.0733901Z node: v24.24.0
+2026-12-28T04:59:06.0734438Z npm: 11.21.3
+2026-12-28T04:59:06.0734742Z yarn: 1.22.22
+2026-12-28T04:59:06.0735696Z ##[endgroup]
+2026-12-28T04:59:06.0767755Z [command]/opt/hostedtoolcache/node/24.24.0/x64/bin/npm config get cache
+2026-12-28T04:59:06.1637228Z /home/runner/.npm
+2026-12-28T04:59:06.2334817Z npm cache is not found
+2026-12-28T04:59:06.2515827Z ##[group]Run actions/setup-java@v4
+2026-12-28T04:59:06.2516253Z with:
+2026-12-28T04:59:06.2516590Z   distribution: temurin
+2026-12-28T04:59:06.2516950Z   java-version: 21
+2026-12-28T04:59:06.2517301Z   java-package: jdk
+2026-12-28T04:59:06.2517661Z   check-latest: false
+2026-12-28T04:59:06.2518019Z   server-id: github
+2026-12-28T04:59:06.2518375Z   server-username: GITHUB_ACTOR
+2026-12-28T04:59:06.2518769Z   server-password: GITHUB_TOKEN
+2026-12-28T04:59:06.2519163Z   overwrite-settings: true
+2026-12-28T04:59:06.2519544Z   job-status: success
+2026-12-28T04:59:06.2522182Z   token: ***
+2026-12-28T04:59:06.2522525Z ##[endgroup]
+2026-12-28T04:59:06.3869557Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-28T04:59:06.3881318Z ##[group]Installed distributions
+2026-12-28T04:59:06.3918069Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-28T04:59:06.3918931Z Setting Java 21.0.13+2 as the default
+2026-12-28T04:59:06.3922911Z (node:2159) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T04:59:06.3924253Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T04:59:06.3925277Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-28T04:59:06.3979959Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-28T04:59:06.3980399Z 
+2026-12-28T04:59:06.3980802Z Java configuration:
+2026-12-28T04:59:06.3981327Z   Distribution: temurin
+2026-12-28T04:59:06.3981856Z   Version: 21.0.13+2
+2026-12-28T04:59:06.3982570Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T04:59:06.3983074Z 
+2026-12-28T04:59:06.3983661Z ##[endgroup]
+2026-12-28T04:59:06.3987594Z Creating settings.xml with server-id: github
+2026-12-28T04:59:06.4025987Z Writing to /home/runner/.m2/settings.xml
+2026-12-28T04:59:06.4204268Z ##[group]Run android-actions/setup-android@v3
+2026-12-28T04:59:06.4204712Z with:
+2026-12-28T04:59:06.4205072Z   packages: platform-tools
+2026-12-28T04:59:06.4205478Z   log-accepted-android-sdk-licenses: false
+2026-12-28T04:59:06.4205896Z   cmdline-tools-version: 12266719
+2026-12-28T04:59:06.4206305Z   accept-android-sdk-licenses: true
+2026-12-28T04:59:06.4206690Z env:
+2026-12-28T04:59:06.4207104Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T04:59:06.4207688Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T04:59:06.4208174Z ##[endgroup]
+2026-12-28T04:59:06.4922806Z Found preinstalled sdkmanager in /usr/local/lib/android/sdk/cmdline-tools/latest with following source.properties:
+2026-12-28T04:59:06.4924070Z Pkg.Revision=20.0
+2026-12-28T04:59:06.4924740Z Pkg.Path=cmdline-tools;20.0
+2026-12-28T04:59:06.4925511Z Pkg.Desc=Android SDK Command-line Tools
+2026-12-28T04:59:06.4925934Z 
+2026-12-28T04:59:06.4926543Z Wrong version in preinstalled sdkmanager
+2026-12-28T04:59:06.4927876Z Downloading commandline tools from https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip
+2026-12-28T04:59:07.0122814Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/da30bf20-01ed-4776-8eed-87e55c42639c
+2026-12-28T04:59:07.6801244Z Accepting Android SDK licenses
+2026-12-28T04:59:12.4211383Z [command]/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager platform-tools
+2026-12-28T04:59:13.0463119Z Loading package information...                                                  
+2026-12-28T04:59:13.1234613Z Loading local repository...                                                     
+2026-12-28T04:59:13.1243979Z [                                       ] 3% Loading local repository...        
+2026-12-28T04:59:13.1268337Z [                                       ] 3% Fetch remote repository...         
+2026-12-28T04:59:13.3721685Z [=                                      ] 3% Fetch remote repository...         
+2026-12-28T04:59:13.4139820Z [=                                      ] 4% Fetch remote repository...         
+2026-12-28T04:59:13.4378568Z [=                                      ] 5% Fetch remote repository...         
+2026-12-28T04:59:13.4785492Z [==                                     ] 5% Fetch remote repository...         
+2026-12-28T04:59:13.5145660Z [==                                     ] 6% Fetch remote repository...         
+2026-12-28T04:59:13.5842585Z [==                                     ] 7% Fetch remote repository...         
+2026-12-28T04:59:13.5844418Z [==                                     ] 7% Computing updates...               
+2026-12-28T04:59:13.5958528Z [===                                    ] 8% Computing updates...               
+2026-12-28T04:59:13.6024144Z [===                                    ] 10% Computing updates...              
+2026-12-28T04:59:13.6029312Z [=======================================] 100% Computing updates...             
+2026-12-28T04:59:13.6032006Z 
+2026-12-28T04:59:13.6453873Z ##[group]Run npm ci
+2026-12-28T04:59:13.6454138Z [36;1mnpm ci[0m
+2026-12-28T04:59:13.6454331Z [36;1mnpm run build[0m
+2026-12-28T04:59:13.6454547Z [36;1mnpm test[0m
+2026-12-28T04:59:13.6454737Z [36;1mnpx cap sync android[0m
+2026-12-28T04:59:13.6496035Z shell: /usr/bin/bash -e {0}
+2026-12-28T04:59:13.6496267Z env:
+2026-12-28T04:59:13.6496543Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T04:59:13.6496950Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T04:59:13.6497272Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-28T04:59:13.6497523Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-28T04:59:13.6497757Z ##[endgroup]
+2026-12-28T04:59:14.8991898Z 
+2026-12-28T04:59:14.8992797Z added 93 packages, and audited 94 packages in 1s
+2026-12-28T04:59:14.8993275Z 
+2026-12-28T04:59:14.9021652Z 11 packages are looking for funding
+2026-12-28T04:59:14.9031663Z   run `npm fund` for details
+2026-12-28T04:59:14.9032007Z 
+2026-12-28T04:59:14.9032203Z found 0 vulnerabilities
+2026-12-28T04:59:15.0135159Z 
+2026-12-28T04:59:15.0135892Z > jianji-ledger@0.3.0 build
+2026-12-28T04:59:15.0136359Z > node scripts/build-web.cjs
+2026-12-28T04:59:15.0136592Z 
+2026-12-28T04:59:15.0400997Z Built 13 original modules and mobile UI into dist/
+2026-12-28T04:59:15.1298327Z 
+2026-12-28T04:59:15.1299172Z > jianji-ledger@0.3.0 test
+2026-12-28T04:59:15.1300433Z > node --check mobile-web/app.js && node --check scripts/android-smoke.cjs && node --test tests/mobile-core.test.cjs
+2026-12-28T04:59:15.1301362Z 
+2026-12-28T04:59:15.2792248Z ✔ original stores: create -> reload storage -> edit -> delete (6.125936ms)
+2026-12-28T04:59:15.2793624Z ✔ integer cents and original monthly summary preserve negative balance (1.149026ms)
+2026-12-28T04:59:15.2794797Z ✔ zero, excessive amount and impossible date do not write records (0.860017ms)
+2026-12-28T04:59:15.2796068Z ✔ storage quota failure is returned, never reported as successful save (0.779989ms)
+2026-12-28T04:59:15.2797367Z ✔ malformed existing JSON is reported and is not overwritten by record writes (1.44155ms)
+2026-12-28T04:59:15.2799115Z ✔ income and expense use separate original category lists; month shift crosses years (1.060504ms)
+2026-12-28T04:59:15.2800364Z ✔ native storage is used across fresh contexts without browser storage (1.461059ms)
+2026-12-28T04:59:15.2801640Z ✔ native disk commit failure is returned as a failed save (0.756453ms)
+2026-12-28T04:59:15.2803285Z ✔ wallet calibration preserves records; invalid precision and bounds never write (1.261383ms)
+2026-12-28T04:59:15.2804890Z ✔ account balances count only new entries after calibration and honor signed amounts (0.973084ms)
+2026-12-28T04:59:15.2806252Z ✔ budget persists and uses expense only; overspend is distinct from income (1.803198ms)
+2026-12-28T04:59:15.2807795Z ✔ backup round trip restores records, budget and baseline and keeps undo snapshot (3.489351ms)
+2026-12-28T04:59:15.2809306Z ✔ legacy six-key backup clears missing new fields rather than retaining stale baselines (0.941458ms)
+2026-12-28T04:59:15.2811801Z ✔ invalid backup versions, IDs, money and dates are rejected before writes (1.476583ms)
+2026-12-28T04:59:15.2813165Z ✔ unreadable original data cannot be silently exported as an empty backup (0.684026ms)
+2026-12-28T04:59:15.2815357Z ✔ browser import rolls back preceding keys if a later quota write fails (1.354562ms)
+2026-12-28T04:59:15.2816813Z ✔ native restore uses one commit; failed batch never reports success (0.911614ms)
+2026-12-28T04:59:15.2898447Z ℹ tests 17
+2026-12-28T04:59:15.2898762Z ℹ suites 0
+2026-12-28T04:59:15.2899053Z ℹ pass 17
+2026-12-28T04:59:15.2899336Z ℹ fail 0
+2026-12-28T04:59:15.2899617Z ℹ cancelled 0
+2026-12-28T04:59:15.2899861Z ℹ skipped 0
+2026-12-28T04:59:15.2900065Z ℹ todo 0
+2026-12-28T04:59:15.2900316Z ℹ duration_ms 76.781168
+2026-12-28T04:59:15.6788189Z ✔ Copying web assets from dist to android/app/src/main/assets/public in 3.03ms
+2026-12-28T04:59:15.6794337Z ✔ Creating capacitor.config.json in android/app/src/main/assets in 434.37μs
+2026-12-28T04:59:15.6812791Z ✔ copy android in 7.50ms
+2026-12-28T04:59:15.6834301Z ✔ Updating Android plugins in 423.55μs
+2026-12-28T04:59:15.6849280Z [info] Found 1 Capacitor plugin for android:
+2026-12-28T04:59:15.6849817Z        @capacitor/app@8.0.1
+2026-12-28T04:59:15.7001100Z ✔ update android in 17.92ms
+2026-12-28T04:59:15.7008959Z [info] Sync finished in 0.035s
+2026-12-28T04:59:15.7291248Z ##[group]Run sdkmanager "platforms;android-36" "build-tools;36.0.0"
+2026-12-28T04:59:15.7291880Z [36;1msdkmanager "platforms;android-36" "build-tools;36.0.0"[0m
+2026-12-28T04:59:15.7326082Z shell: /usr/bin/bash -e {0}
+2026-12-28T04:59:15.7326290Z env:
+2026-12-28T04:59:15.7326546Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T04:59:15.7326943Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T04:59:15.7327278Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-28T04:59:15.7327520Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-28T04:59:15.7327749Z ##[endgroup]
+2026-12-28T04:59:16.3582634Z Loading package information...                                                  
+2026-12-28T04:59:16.4725803Z Loading local repository...                                                     
+2026-12-28T04:59:16.4751951Z [                                       ] 3% Loading local repository...        
+2026-12-28T04:59:16.4791541Z [                                       ] 3% Fetch remote repository...         
+2026-12-28T04:59:16.7462289Z [=                                      ] 3% Fetch remote repository...         
+2026-12-28T04:59:16.8362522Z [=                                      ] 4% Fetch remote repository...         
+2026-12-28T04:59:16.8873285Z [=                                      ] 5% Fetch remote repository...         
+2026-12-28T04:59:16.9280217Z [==                                     ] 5% Fetch remote repository...         
+2026-12-28T04:59:17.0025089Z [==                                     ] 6% Fetch remote repository...         
+2026-12-28T04:59:17.0984146Z [==                                     ] 7% Fetch remote repository...         
+2026-12-28T04:59:17.1011710Z [==                                     ] 7% Computing updates...               
+2026-12-28T04:59:17.1090202Z [===                                    ] 8% Computing updates...               
+2026-12-28T04:59:17.1131454Z [===                                    ] 10% Computing updates...              
+2026-12-28T04:59:17.1132827Z [=======================================] 100% Computing updates...             
+2026-12-28T04:59:17.1135915Z 
+2026-12-28T04:59:17.1357439Z ##[group]Run python - <<'PY'
+2026-12-28T04:59:17.1357700Z [36;1mpython - <<'PY'[0m
+2026-12-28T04:59:17.1357915Z [36;1mimport os,json,base64,pathlib[0m
+2026-12-28T04:59:17.1358202Z [36;1mbundle=json.loads(os.environ['JIANJI_SIGNING_BUNDLE'])[0m
+2026-12-28T04:59:17.1358518Z [36;1mprint('::add-mask::'+bundle['password'])[0m
+2026-12-28T04:59:17.1358859Z [36;1mkey=pathlib.Path(os.environ['RUNNER_TEMP'])/'jianji-coursework.p12'[0m
+2026-12-28T04:59:17.1359225Z [36;1mkey.write_bytes(base64.b64decode(bundle['keystore']))[0m
+2026-12-28T04:59:17.1359507Z [36;1mkey.chmod(0o600)[0m
+2026-12-28T04:59:17.1359756Z [36;1mwith open(os.environ['GITHUB_ENV'],'a') as f:[0m
+2026-12-28T04:59:17.1360234Z [36;1m    f.write('JIANJI_KEYSTORE='+str(key)+'\nJIANJI_STORE_PASSWORD='+bundle['password']+'\nJIANJI_KEY_ALIAS='+bundle['alias']+'\n')[0m
+2026-12-28T04:59:17.1360857Z [36;1mPY[0m
+2026-12-28T04:59:17.1394212Z shell: /usr/bin/bash -e {0}
+2026-12-28T04:59:17.1394429Z env:
+2026-12-28T04:59:17.1394716Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T04:59:17.1395123Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T04:59:17.1395442Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-28T04:59:17.1395688Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-28T04:59:17.1413418Z   JIANJI_SIGNING_BUNDLE: ***
+2026-12-28T04:59:17.1413633Z ##[endgroup]
+2026-12-28T04:59:17.1785154Z ##[group]Run chmod +x gradlew
+2026-12-28T04:59:17.1785399Z [36;1mchmod +x gradlew[0m
+2026-12-28T04:59:17.1785658Z [36;1m./gradlew assembleDebug --no-daemon --stacktrace[0m
+2026-12-28T04:59:17.1785949Z [36;1mmkdir -p ../artifacts[0m
+2026-12-28T04:59:17.1786282Z [36;1mcp app/build/outputs/apk/debug/app-debug.apk ../artifacts/jianji-round3.apk[0m
+2026-12-28T04:59:17.1786798Z [36;1m./gradlew assembleDebug -PledgerVersionCode=2 -PledgerVersionName=0.2.99-upgrade-probe --no-daemon[0m
+2026-12-28T04:59:17.1787340Z [36;1mcp app/build/outputs/apk/debug/app-debug.apk ../artifacts/jianji-upgrade-probe.apk[0m
+2026-12-28T04:59:17.1787790Z [36;1mcp ../artifacts/jianji-upgrade-probe.apk ../artifacts/jianji-round2.apk[0m
+2026-12-28T04:59:17.1818623Z shell: /usr/bin/bash -e {0}
+2026-12-28T04:59:17.1818854Z env:
+2026-12-28T04:59:17.1819116Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T04:59:17.1819551Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T04:59:17.1819883Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-28T04:59:17.1820137Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-28T04:59:17.1820456Z   JIANJI_KEYSTORE: /home/runner/work/_temp/jianji-coursework.p12
+2026-12-28T04:59:17.1821124Z   JIANJI_STORE_PASSWORD: ***
+2026-12-28T04:59:17.1821346Z   JIANJI_KEY_ALIAS: jianji-coursework
+2026-12-28T04:59:17.1821569Z ##[endgroup]
+2026-12-28T04:59:17.2967040Z Downloading https://services.gradle.org/distributions/gradle-8.14.3-all.zip
+2026-12-28T04:59:18.7988970Z .....................10%.....................20%......................30%.....................40%......................50%.....................60%.....................70%......................80%.....................90%......................100%
+2026-12-28T04:59:21.8079607Z 
+2026-12-28T04:59:21.8132809Z Welcome to Gradle 8.14.3!
+2026-12-28T04:59:21.8140957Z 
+2026-12-28T04:59:21.8149805Z Here are the highlights of this release:
+2026-12-28T04:59:21.8165782Z  - Java 24 support
+2026-12-28T04:59:21.8166448Z  - GraalVM Native Image toolchain selection
+2026-12-28T04:59:21.8167730Z  - Enhancements to test reporting
+2026-12-28T04:59:21.8168332Z  - Build Authoring improvements
+2026-12-28T04:59:21.8168754Z 
+2026-12-28T04:59:21.8169360Z For more details see https://docs.gradle.org/8.14.3/release-notes.html
+2026-12-28T04:59:21.8169958Z 
+2026-12-28T04:59:21.9061393Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-28T04:59:22.9072577Z Daemon will be stopped at the end of the build 
+2026-12-28T04:59:43.6081530Z 
+2026-12-28T04:59:43.6111745Z FAILURE: Build failed with an exception.
+2026-12-28T04:59:43.6140988Z 
+2026-12-28T04:59:43.6171286Z * Where:
+2026-12-28T04:59:43.6191636Z Build file '/home/runner/work/money/money/android/app/build.gradle' line: 10
+2026-12-28T04:59:43.6192311Z 
+2026-12-28T04:59:43.6193187Z * What went wrong:
+2026-12-28T04:59:43.6193779Z A problem occurred evaluating project ':app'.
+2026-12-28T04:59:43.6194275Z > Value is null
+2026-12-28T04:59:43.6194457Z 
+2026-12-28T04:59:43.6194566Z * Try:
+2026-12-28T04:59:43.6195119Z > Run with --info or --debug option to get more log output.
+2026-12-28T04:59:43.6195719Z > Run with --scan to get full insights.
+2026-12-28T04:59:43.6196278Z > Get more help at https://help.gradle.org.
+2026-12-28T04:59:43.6196571Z 
+2026-12-28T04:59:43.6196720Z * Exception is:
+2026-12-28T04:59:43.6197493Z org.gradle.api.GradleScriptException: A problem occurred evaluating project ':app'.
+2026-12-28T04:59:43.6198897Z 	at org.gradle.groovy.scripts.internal.DefaultScriptRunnerFactory$ScriptRunnerImpl.run(DefaultScriptRunnerFactory.java:93)
+2026-12-28T04:59:43.6200518Z 	at org.gradle.configuration.DefaultScriptPluginFactory$ScriptPluginImpl.lambda$apply$1(DefaultScriptPluginFactory.java:141)
+2026-12-28T04:59:43.6221216Z 	at org.gradle.configuration.ProjectScriptTarget.addConfiguration(ProjectScriptTarget.java:79)
+2026-12-28T04:59:43.6222792Z 	at org.gradle.configuration.DefaultScriptPluginFactory$ScriptPluginImpl.apply(DefaultScriptPluginFactory.java:144)
+2026-12-28T04:59:43.6224476Z 	at org.gradle.configuration.BuildOperationScriptPlugin$1.run(BuildOperationScriptPlugin.java:68)
+2026-12-28T04:59:43.6225837Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-28T04:59:43.6227244Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-28T04:59:43.6228628Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T04:59:43.6229999Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T04:59:43.6231525Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T04:59:43.6232874Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T04:59:43.6234248Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-28T04:59:43.6235615Z 	at org.gradle.configuration.BuildOperationScriptPlugin.lambda$apply$0(BuildOperationScriptPlugin.java:65)
+2026-12-28T04:59:43.6237061Z 	at org.gradle.internal.code.DefaultUserCodeApplicationContext.apply(DefaultUserCodeApplicationContext.java:44)
+2026-12-28T04:59:43.6238428Z 	at org.gradle.configuration.BuildOperationScriptPlugin.apply(BuildOperationScriptPlugin.java:65)
+2026-12-28T04:59:43.6240044Z 	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.lambda$applyToMutableState$1(DefaultProjectStateRegistry.java:435)
+2026-12-28T04:59:43.6273109Z 	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.fromMutableState(DefaultProjectStateRegistry.java:453)
+2026-12-28T04:59:43.6274968Z 	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.applyToMutableState(DefaultProjectStateRegistry.java:434)
+2026-12-28T04:59:43.6276811Z 	at org.gradle.configuration.project.BuildScriptProcessor.execute(BuildScriptProcessor.java:46)
+2026-12-28T04:59:43.6278079Z 	at org.gradle.configuration.project.BuildScriptProcessor.execute(BuildScriptProcessor.java:27)
+2026-12-28T04:59:43.6279507Z 	at org.gradle.configuration.project.ConfigureActionsProjectEvaluator.evaluate(ConfigureActionsProjectEvaluator.java:35)
+2026-12-28T04:59:43.6281253Z 	at org.gradle.configuration.project.LifecycleProjectEvaluator$EvaluateProject.lambda$run$0(LifecycleProjectEvaluator.java:109)
+2026-12-28T04:59:43.6282937Z 	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.lambda$applyToMutableState$1(DefaultProjectStateRegistry.java:435)
+2026-12-28T04:59:43.6284859Z 	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.lambda$fromMutableState$2(DefaultProjectStateRegistry.java:458)
+2026-12-28T04:59:43.6286452Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withReplacedLocks(DefaultWorkerLeaseService.java:359)
+2026-12-28T04:59:43.6288068Z 	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.fromMutableState(DefaultProjectStateRegistry.java:458)
+2026-12-28T04:59:43.6289819Z 	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.applyToMutableState(DefaultProjectStateRegistry.java:434)
+2026-12-28T04:59:43.6333480Z 	at org.gradle.configuration.project.LifecycleProjectEvaluator$EvaluateProject.run(LifecycleProjectEvaluator.java:100)
+2026-12-28T04:59:43.6334927Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-28T04:59:43.6336326Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-28T04:59:43.6338023Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T04:59:43.6339443Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T04:59:43.6371179Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T04:59:43.6372844Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T04:59:43.6374268Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-28T04:59:43.6375657Z 	at org.gradle.configuration.project.LifecycleProjectEvaluator.evaluate(LifecycleProjectEvaluator.java:72)
+2026-12-28T04:59:43.6376984Z 	at org.gradle.api.internal.project.DefaultProject.evaluateUnchecked(DefaultProject.java:827)
+2026-12-28T04:59:43.6378473Z 	at org.gradle.api.internal.project.ProjectLifecycleController.lambda$ensureSelfConfigured$2(ProjectLifecycleController.java:88)
+2026-12-28T04:59:43.6380044Z 	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$14(StateTransitionController.java:255)
+2026-12-28T04:59:43.6381599Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+2026-12-28T04:59:43.6382963Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:254)
+2026-12-28T04:59:43.6384632Z 	at org.gradle.internal.model.StateTransitionController.lambda$maybeTransitionIfNotCurrentlyTransitioning$10(StateTransitionController.java:199)
+2026-12-28T04:59:43.6386082Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:36)
+2026-12-28T04:59:43.6387651Z 	at org.gradle.internal.model.StateTransitionController.maybeTransitionIfNotCurrentlyTransitioning(StateTransitionController.java:195)
+2026-12-28T04:59:43.6389400Z 	at org.gradle.api.internal.project.ProjectLifecycleController.ensureSelfConfigured(ProjectLifecycleController.java:88)
+2026-12-28T04:59:43.6391273Z 	at org.gradle.api.internal.project.DefaultProjectStateRegistry$ProjectStateImpl.ensureConfigured(DefaultProjectStateRegistry.java:400)
+2026-12-28T04:59:43.6392987Z 	at org.gradle.execution.TaskPathProjectEvaluator.configure(TaskPathProjectEvaluator.java:70)
+2026-12-28T04:59:43.6394300Z 	at org.gradle.execution.TaskPathProjectEvaluator.configureHierarchy(TaskPathProjectEvaluator.java:86)
+2026-12-28T04:59:43.6395665Z 	at org.gradle.configuration.DefaultProjectsPreparer.prepareProjects(DefaultProjectsPreparer.java:50)
+2026-12-28T04:59:43.6397207Z 	at org.gradle.configuration.BuildTreePreparingProjectsPreparer.prepareProjects(BuildTreePreparingProjectsPreparer.java:65)
+2026-12-28T04:59:43.6398937Z 	at org.gradle.configuration.BuildOperationFiringProjectsPreparer$ConfigureBuild.run(BuildOperationFiringProjectsPreparer.java:52)
+2026-12-28T04:59:43.6400500Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-28T04:59:43.6432480Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-28T04:59:43.6434250Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T04:59:43.6435707Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T04:59:43.6437142Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T04:59:43.6438560Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T04:59:43.6439914Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-28T04:59:43.6441615Z 	at org.gradle.configuration.BuildOperationFiringProjectsPreparer.prepareProjects(BuildOperationFiringProjectsPreparer.java:40)
+2026-12-28T04:59:43.6443471Z 	at org.gradle.initialization.VintageBuildModelController.lambda$prepareProjects$2(VintageBuildModelController.java:84)
+2026-12-28T04:59:43.6444992Z 	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$14(StateTransitionController.java:255)
+2026-12-28T04:59:43.6446339Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+2026-12-28T04:59:43.6447651Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:254)
+2026-12-28T04:59:43.6449199Z 	at org.gradle.internal.model.StateTransitionController.lambda$transitionIfNotPreviously$11(StateTransitionController.java:213)
+2026-12-28T04:59:43.6450522Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:36)
+2026-12-28T04:59:43.6452082Z 	at org.gradle.internal.model.StateTransitionController.transitionIfNotPreviously(StateTransitionController.java:209)
+2026-12-28T04:59:43.6453592Z 	at org.gradle.initialization.VintageBuildModelController.prepareProjects(VintageBuildModelController.java:84)
+2026-12-28T04:59:43.6455030Z 	at org.gradle.initialization.VintageBuildModelController.prepareToScheduleTasks(VintageBuildModelController.java:71)
+2026-12-28T04:59:43.6456902Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$prepareToScheduleTasks$6(DefaultBuildLifecycleController.java:175)
+2026-12-28T04:59:43.6458515Z 	at org.gradle.internal.model.StateTransitionController.lambda$doTransition$14(StateTransitionController.java:255)
+2026-12-28T04:59:43.6459923Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+2026-12-28T04:59:43.6470882Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:254)
+2026-12-28T04:59:43.6472391Z 	at org.gradle.internal.model.StateTransitionController.lambda$maybeTransition$9(StateTransitionController.java:190)
+2026-12-28T04:59:43.6473667Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:36)
+2026-12-28T04:59:43.6474962Z 	at org.gradle.internal.model.StateTransitionController.maybeTransition(StateTransitionController.java:186)
+2026-12-28T04:59:43.6476788Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.prepareToScheduleTasks(DefaultBuildLifecycleController.java:173)
+2026-12-28T04:59:43.6478461Z 	at org.gradle.internal.buildtree.DefaultBuildTreeWorkPreparer.scheduleRequestedTasks(DefaultBuildTreeWorkPreparer.java:36)
+2026-12-28T04:59:43.6480192Z 	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1.apply(VintageBuildTreeWorkController.kt:36)
+2026-12-28T04:59:43.6483137Z 	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController$scheduleAndRunRequestedTasks$1.apply(VintageBuildTreeWorkController.kt:35)
+2026-12-28T04:59:43.6484929Z 	at org.gradle.composite.internal.DefaultIncludedBuildTaskGraph.withNewWorkGraph(DefaultIncludedBuildTaskGraph.java:112)
+2026-12-28T04:59:43.6486778Z 	at org.gradle.internal.cc.impl.VintageBuildTreeWorkController.scheduleAndRunRequestedTasks(VintageBuildTreeWorkController.kt:35)
+2026-12-28T04:59:43.6488752Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.lambda$scheduleAndRunTasks$1(DefaultBuildTreeLifecycleController.java:77)
+2026-12-28T04:59:43.6490860Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.lambda$runBuild$4(DefaultBuildTreeLifecycleController.java:120)
+2026-12-28T04:59:43.6492580Z 	at org.gradle.internal.model.StateTransitionController.lambda$transition$6(StateTransitionController.java:169)
+2026-12-28T04:59:43.6493966Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+2026-12-28T04:59:43.6495363Z 	at org.gradle.internal.model.StateTransitionController.lambda$transition$7(StateTransitionController.java:169)
+2026-12-28T04:59:43.6496661Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:46)
+2026-12-28T04:59:43.6498156Z 	at org.gradle.internal.model.StateTransitionController.transition(StateTransitionController.java:169)
+2026-12-28T04:59:43.6499717Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.runBuild(DefaultBuildTreeLifecycleController.java:117)
+2026-12-28T04:59:43.6502016Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.scheduleAndRunTasks(DefaultBuildTreeLifecycleController.java:77)
+2026-12-28T04:59:43.6504077Z 	at org.gradle.internal.buildtree.DefaultBuildTreeLifecycleController.scheduleAndRunTasks(DefaultBuildTreeLifecycleController.java:72)
+2026-12-28T04:59:43.6505658Z 	at org.gradle.tooling.internal.provider.ExecuteBuildActionRunner.run(ExecuteBuildActionRunner.java:31)
+2026-12-28T04:59:43.6506918Z 	at org.gradle.launcher.exec.ChainingBuildActionRunner.run(ChainingBuildActionRunner.java:35)
+2026-12-28T04:59:43.6508303Z 	at org.gradle.internal.buildtree.ProblemReportingBuildActionRunner.run(ProblemReportingBuildActionRunner.java:49)
+2026-12-28T04:59:43.6509915Z 	at org.gradle.launcher.exec.BuildOutcomeReportingBuildActionRunner.run(BuildOutcomeReportingBuildActionRunner.java:71)
+2026-12-28T04:59:43.6512032Z 	at org.gradle.tooling.internal.provider.FileSystemWatchingBuildActionRunner.run(FileSystemWatchingBuildActionRunner.java:135)
+2026-12-28T04:59:43.6513771Z 	at org.gradle.launcher.exec.BuildCompletionNotifyingBuildActionRunner.run(BuildCompletionNotifyingBuildActionRunner.java:41)
+2026-12-28T04:59:43.6515411Z 	at org.gradle.launcher.exec.RootBuildLifecycleBuildActionExecutor.lambda$execute$0(RootBuildLifecycleBuildActionExecutor.java:54)
+2026-12-28T04:59:43.6516835Z 	at org.gradle.composite.internal.DefaultRootBuildState.run(DefaultRootBuildState.java:130)
+2026-12-28T04:59:43.6518202Z 	at org.gradle.launcher.exec.RootBuildLifecycleBuildActionExecutor.execute(RootBuildLifecycleBuildActionExecutor.java:54)
+2026-12-28T04:59:43.6519860Z 	at org.gradle.internal.buildtree.InitDeprecationLoggingActionExecutor.execute(InitDeprecationLoggingActionExecutor.java:62)
+2026-12-28T04:59:43.6521305Z 	at org.gradle.internal.buildtree.InitProblems.execute(InitProblems.java:36)
+2026-12-28T04:59:43.6522728Z 	at org.gradle.internal.buildtree.DefaultBuildTreeContext.execute(DefaultBuildTreeContext.java:40)
+2026-12-28T04:59:43.6524463Z 	at org.gradle.launcher.exec.BuildTreeLifecycleBuildActionExecutor.lambda$execute$0(BuildTreeLifecycleBuildActionExecutor.java:71)
+2026-12-28T04:59:43.6525740Z 	at org.gradle.internal.buildtree.BuildTreeState.run(BuildTreeState.java:60)
+2026-12-28T04:59:43.6527062Z 	at org.gradle.launcher.exec.BuildTreeLifecycleBuildActionExecutor.execute(BuildTreeLifecycleBuildActionExecutor.java:71)
+2026-12-28T04:59:43.6528621Z 	at org.gradle.launcher.exec.RunAsBuildOperationBuildActionExecutor$2.call(RunAsBuildOperationBuildActionExecutor.java:67)
+2026-12-28T04:59:43.6530174Z 	at org.gradle.launcher.exec.RunAsBuildOperationBuildActionExecutor$2.call(RunAsBuildOperationBuildActionExecutor.java:63)
+2026-12-28T04:59:43.6532100Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+2026-12-28T04:59:43.6533867Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+2026-12-28T04:59:43.6535428Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T04:59:43.6536772Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T04:59:43.6538098Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T04:59:43.6539479Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T04:59:43.6541028Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+2026-12-28T04:59:43.6542595Z 	at org.gradle.launcher.exec.RunAsBuildOperationBuildActionExecutor.execute(RunAsBuildOperationBuildActionExecutor.java:63)
+2026-12-28T04:59:43.6544587Z 	at org.gradle.launcher.exec.RunAsWorkerThreadBuildActionExecutor.lambda$execute$0(RunAsWorkerThreadBuildActionExecutor.java:36)
+2026-12-28T04:59:43.6546085Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+2026-12-28T04:59:43.6547450Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+2026-12-28T04:59:43.6548932Z 	at org.gradle.launcher.exec.RunAsWorkerThreadBuildActionExecutor.execute(RunAsWorkerThreadBuildActionExecutor.java:36)
+2026-12-28T04:59:43.6550852Z 	at org.gradle.tooling.internal.provider.continuous.ContinuousBuildActionExecutor.execute(ContinuousBuildActionExecutor.java:110)
+2026-12-28T04:59:43.6552536Z 	at org.gradle.tooling.internal.provider.SubscribableBuildActionExecutor.execute(SubscribableBuildActionExecutor.java:64)
+2026-12-28T04:59:43.6553967Z 	at org.gradle.internal.session.DefaultBuildSessionContext.execute(DefaultBuildSessionContext.java:46)
+2026-12-28T04:59:43.6555668Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor$ActionImpl.apply(BuildSessionLifecycleBuildActionExecutor.java:92)
+2026-12-28T04:59:43.6557734Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor$ActionImpl.apply(BuildSessionLifecycleBuildActionExecutor.java:80)
+2026-12-28T04:59:43.6559322Z 	at org.gradle.internal.session.BuildSessionState.run(BuildSessionState.java:73)
+2026-12-28T04:59:43.6561269Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor.execute(BuildSessionLifecycleBuildActionExecutor.java:62)
+2026-12-28T04:59:43.6563705Z 	at org.gradle.internal.buildprocess.execution.BuildSessionLifecycleBuildActionExecutor.execute(BuildSessionLifecycleBuildActionExecutor.java:41)
+2026-12-28T04:59:43.6565962Z 	at org.gradle.internal.buildprocess.execution.StartParamsValidatingActionExecutor.execute(StartParamsValidatingActionExecutor.java:64)
+2026-12-28T04:59:43.6567999Z 	at org.gradle.internal.buildprocess.execution.StartParamsValidatingActionExecutor.execute(StartParamsValidatingActionExecutor.java:32)
+2026-12-28T04:59:43.6570383Z 	at org.gradle.internal.buildprocess.execution.SessionFailureReportingActionExecutor.execute(SessionFailureReportingActionExecutor.java:51)
+2026-12-28T04:59:43.6572642Z 	at org.gradle.internal.buildprocess.execution.SessionFailureReportingActionExecutor.execute(SessionFailureReportingActionExecutor.java:39)
+2026-12-28T04:59:43.6574632Z 	at org.gradle.internal.buildprocess.execution.SetupLoggingActionExecutor.execute(SetupLoggingActionExecutor.java:47)
+2026-12-28T04:59:43.6576349Z 	at org.gradle.internal.buildprocess.execution.SetupLoggingActionExecutor.execute(SetupLoggingActionExecutor.java:31)
+2026-12-28T04:59:43.6577874Z 	at org.gradle.launcher.daemon.server.exec.ExecuteBuild.doBuild(ExecuteBuild.java:70)
+2026-12-28T04:59:43.6579142Z 	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+2026-12-28T04:59:43.6580570Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-28T04:59:43.6582387Z 	at org.gradle.launcher.daemon.server.exec.WatchForDisconnection.execute(WatchForDisconnection.java:39)
+2026-12-28T04:59:43.6583871Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-28T04:59:43.6585401Z 	at org.gradle.launcher.daemon.server.exec.ResetDeprecationLogger.execute(ResetDeprecationLogger.java:29)
+2026-12-28T04:59:43.6605294Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-28T04:59:43.6606827Z 	at org.gradle.launcher.daemon.server.exec.RequestStopIfSingleUsedDaemon.execute(RequestStopIfSingleUsedDaemon.java:35)
+2026-12-28T04:59:43.6608278Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-28T04:59:43.6609941Z 	at org.gradle.launcher.daemon.server.exec.ForwardClientInput.lambda$execute$0(ForwardClientInput.java:40)
+2026-12-28T04:59:43.6611454Z 	at org.gradle.internal.daemon.clientinput.ClientInputForwarder.forwardInput(ClientInputForwarder.java:80)
+2026-12-28T04:59:43.6612697Z 	at org.gradle.launcher.daemon.server.exec.ForwardClientInput.execute(ForwardClientInput.java:37)
+2026-12-28T04:59:43.6613895Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-28T04:59:43.6615199Z 	at org.gradle.launcher.daemon.server.exec.LogAndCheckHealth.execute(LogAndCheckHealth.java:53)
+2026-12-28T04:59:43.6616558Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-28T04:59:43.6617692Z 	at org.gradle.launcher.daemon.server.exec.LogToClient.doBuild(LogToClient.java:63)
+2026-12-28T04:59:43.6618807Z 	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+2026-12-28T04:59:43.6620070Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-28T04:59:43.6621616Z 	at org.gradle.launcher.daemon.server.exec.EstablishBuildEnvironment.doBuild(EstablishBuildEnvironment.java:84)
+2026-12-28T04:59:43.6622910Z 	at org.gradle.launcher.daemon.server.exec.BuildCommandOnly.execute(BuildCommandOnly.java:37)
+2026-12-28T04:59:43.6624170Z 	at org.gradle.launcher.daemon.server.api.DaemonCommandExecution.proceed(DaemonCommandExecution.java:104)
+2026-12-28T04:59:43.6625535Z 	at org.gradle.launcher.daemon.server.exec.StartBuildOrRespondWithBusy$1.run(StartBuildOrRespondWithBusy.java:52)
+2026-12-28T04:59:43.6626961Z 	at org.gradle.launcher.daemon.server.DaemonStateCoordinator.lambda$runCommand$0(DaemonStateCoordinator.java:321)
+2026-12-28T04:59:43.6628329Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-28T04:59:43.6629568Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
+2026-12-28T04:59:43.6630561Z Caused by: java.lang.IllegalArgumentException: Value is null
+2026-12-28T04:59:43.6631672Z 	at org.gradle.internal.metaobject.BeanDynamicObject.<init>(BeanDynamicObject.java:105)
+2026-12-28T04:59:43.6632827Z 	at org.gradle.internal.metaobject.BeanDynamicObject.<init>(BeanDynamicObject.java:96)
+2026-12-28T04:59:43.6633879Z 	at org.gradle.internal.metaobject.DynamicObjectUtil.asDynamicObject(DynamicObjectUtil.java:28)
+2026-12-28T04:59:43.6635487Z 	at org.gradle.internal.extensibility.MixInClosurePropertiesAsMethodsDynamicObject.tryInvokeMethod(MixInClosurePropertiesAsMethodsDynamicObject.java:60)
+2026-12-28T04:59:43.6637094Z 	at org.gradle.internal.metaobject.ConfigureDelegate.invokeMethod(ConfigureDelegate.java:65)
+2026-12-28T04:59:43.6638516Z 	at build_6azymw3lbvq7bozhxoyehm5zm$_run_closure1$_closure4.doCall$original(/home/runner/work/money/money/android/app/build.gradle:10)
+2026-12-28T04:59:43.6640011Z 	at build_6azymw3lbvq7bozhxoyehm5zm$_run_closure1$_closure4.doCall(/home/runner/work/money/money/android/app/build.gradle)
+2026-12-28T04:59:43.6641637Z 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+2026-12-28T04:59:43.6642860Z 	at org.gradle.util.internal.ClosureBackedAction.execute(ClosureBackedAction.java:73)
+2026-12-28T04:59:43.6643866Z 	at org.gradle.util.internal.ConfigureUtil.configureTarget(ConfigureUtil.java:166)
+2026-12-28T04:59:43.6644818Z 	at org.gradle.util.internal.ConfigureUtil.configure(ConfigureUtil.java:107)
+2026-12-28T04:59:43.6645885Z 	at org.gradle.util.internal.ConfigureUtil$WrappedConfigureAction.execute(ConfigureUtil.java:178)
+2026-12-28T04:59:43.6647125Z 	at com.android.build.gradle.internal.dsl.CommonExtensionImpl.defaultConfig(CommonExtensionImpl.kt:268)
+2026-12-28T04:59:43.6648469Z 	at com.android.build.gradle.internal.dsl.BaseAppModuleExtension.defaultConfig(BaseAppModuleExtension.kt)
+2026-12-28T04:59:43.6649802Z 	at com.android.build.gradle.internal.dsl.BaseAppModuleExtension_Decorated.defaultConfig(Unknown Source)
+2026-12-28T04:59:43.6651635Z 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+2026-12-28T04:59:43.6652992Z 	at org.gradle.internal.metaobject.BeanDynamicObject$MetaClassAdapter.invokeMethod(BeanDynamicObject.java:547)
+2026-12-28T04:59:43.6654265Z 	at org.gradle.internal.metaobject.BeanDynamicObject.tryInvokeMethod(BeanDynamicObject.java:218)
+2026-12-28T04:59:43.6655564Z 	at org.gradle.internal.metaobject.CompositeDynamicObject.tryInvokeMethod(CompositeDynamicObject.java:99)
+2026-12-28T04:59:43.6657346Z 	at org.gradle.internal.extensibility.MixInClosurePropertiesAsMethodsDynamicObject.tryInvokeMethod(MixInClosurePropertiesAsMethodsDynamicObject.java:38)
+2026-12-28T04:59:43.6658972Z 	at org.gradle.internal.metaobject.ConfigureDelegate.invokeMethod(ConfigureDelegate.java:65)
+2026-12-28T04:59:43.6660355Z 	at build_6azymw3lbvq7bozhxoyehm5zm$_run_closure1.doCall$original(/home/runner/work/money/money/android/app/build.gradle:6)
+2026-12-28T04:59:43.6662045Z 	at build_6azymw3lbvq7bozhxoyehm5zm$_run_closure1.doCall(/home/runner/work/money/money/android/app/build.gradle)
+2026-12-28T04:59:43.6668199Z 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+2026-12-28T04:59:43.6669429Z 	at org.gradle.util.internal.ClosureBackedAction.execute(ClosureBackedAction.java:73)
+2026-12-28T04:59:43.6670483Z 	at org.gradle.util.internal.ConfigureUtil.configureTarget(ConfigureUtil.java:166)
+2026-12-28T04:59:43.6691046Z 	at org.gradle.util.internal.ConfigureUtil.configure(ConfigureUtil.java:107)
+2026-12-28T04:59:43.6692177Z 	at org.gradle.util.internal.ConfigureUtil$WrappedConfigureAction.execute(ConfigureUtil.java:178)
+2026-12-28T04:59:43.6693473Z 	at org.gradle.internal.extensibility.ExtensionsStorage$ExtensionHolder.configure(ExtensionsStorage.java:177)
+2026-12-28T04:59:43.6694814Z 	at org.gradle.internal.extensibility.ExtensionsStorage.configureExtension(ExtensionsStorage.java:64)
+2026-12-28T04:59:43.6696130Z 	at org.gradle.internal.extensibility.DefaultConvention.configureExtension(DefaultConvention.java:388)
+2026-12-28T04:59:43.6697591Z 	at org.gradle.internal.extensibility.DefaultConvention.access$500(DefaultConvention.java:49)
+2026-12-28T04:59:43.6698960Z 	at org.gradle.internal.extensibility.DefaultConvention$ExtensionsDynamicObject.tryInvokeMethod(DefaultConvention.java:317)
+2026-12-28T04:59:43.6700419Z 	at org.gradle.internal.metaobject.CompositeDynamicObject.tryInvokeMethod(CompositeDynamicObject.java:99)
+2026-12-28T04:59:43.6702342Z 	at org.gradle.internal.extensibility.MixInClosurePropertiesAsMethodsDynamicObject.tryInvokeMethod(MixInClosurePropertiesAsMethodsDynamicObject.java:38)
+2026-12-28T04:59:43.6703964Z 	at org.gradle.groovy.scripts.BasicScript$ScriptDynamicObject.tryInvokeMethod(BasicScript.java:138)
+2026-12-28T04:59:43.6705216Z 	at org.gradle.internal.metaobject.AbstractDynamicObject.invokeMethod(AbstractDynamicObject.java:163)
+2026-12-28T04:59:43.6706611Z 	at org.gradle.api.internal.project.DefaultDynamicLookupRoutine.invokeMethod(DefaultDynamicLookupRoutine.java:58)
+2026-12-28T04:59:43.6707785Z 	at org.gradle.groovy.scripts.BasicScript.invokeMethod(BasicScript.java:87)
+2026-12-28T04:59:43.6708812Z 	at build_6azymw3lbvq7bozhxoyehm5zm.run(/home/runner/work/money/money/android/app/build.gradle:3)
+2026-12-28T04:59:43.6710182Z 	at org.gradle.groovy.scripts.internal.DefaultScriptRunnerFactory$ScriptRunnerImpl.run(DefaultScriptRunnerFactory.java:91)
+2026-12-28T04:59:43.6711191Z 	... 158 more
+2026-12-28T04:59:43.6711368Z 
+2026-12-28T04:59:43.6711380Z 
+2026-12-28T04:59:43.6711571Z BUILD FAILED in 26s
+2026-12-28T04:59:43.8673847Z ##[error]Process completed with exit code 1.
+2026-12-28T04:59:43.8782661Z Post job cleanup.
+2026-12-28T04:59:43.9857371Z (node:2678) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T04:59:43.9858105Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T04:59:44.0014123Z Post job cleanup.
+2026-12-28T04:59:44.0742579Z [command]/usr/bin/git version
+2026-12-28T04:59:44.0779220Z git version 2.56.1
+2026-12-28T04:59:44.0809751Z Temporarily overriding HOME='/home/runner/work/_temp/eb22b798-e8e2-4c32-a506-b6230c65bfb4' before making global git config changes
+2026-12-28T04:59:44.0811714Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T04:59:44.0814269Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/money/money
+2026-12-28T04:59:44.0848910Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T04:59:44.0879532Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T04:59:44.1156781Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T04:59:44.1183537Z http.https://github.com/.extraheader
+2026-12-28T04:59:44.1196064Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T04:59:44.1232794Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T04:59:44.1516473Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T04:59:44.1551672Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T04:59:44.1927926Z Cleaning up orphan processes
+2026-12-28T04:59:44.2283076Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/setup-node@v4, android-actions/setup-android@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

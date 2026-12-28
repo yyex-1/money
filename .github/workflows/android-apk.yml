@@ -58,11 +58,11 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleFinalCourseworkDebug --no-daemon --stacktrace
           mkdir -p ../artifacts
-          cp app/build/outputs/apk/debug/app-debug.apk ../artifacts/jianji-round3.apk
-          ./gradlew assembleDebug -PledgerVersionCode=2 -PledgerVersionName=0.2.99-upgrade-probe --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../artifacts/jianji-upgrade-probe.apk
+          cp app/build/outputs/apk/finalCoursework/debug/app-finalCoursework-debug.apk ../artifacts/jianji-round3.apk
+          ./gradlew assembleUpgradeProbeDebug --no-daemon
+          cp app/build/outputs/apk/upgradeProbe/debug/app-upgradeProbe-debug.apk ../artifacts/jianji-upgrade-probe.apk
           cp ../artifacts/jianji-upgrade-probe.apk ../artifacts/jianji-round2.apk
       - name: Prepare APK with checksum
         run: |
