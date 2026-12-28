@@ -1,0 +1,18 @@
+{
+  "generated_utc": "2026-12-28T08:43:21.694862+00:00",
+  "name": "闫雅欣",
+  "student_id": "1025007563",
+  "class": "待本人填写",
+  "version": "0.3.0",
+  "source_archive_commit": "4e54d8d3692c981445a6af0c66095c2bc3691cfb",
+  "apk_source_commit": "c9661e6e04529abcf1262d2210b054b53e6a874a",
+  "ci_run_id": "52255655856",
+  "apk_sha256": "9c2eba34ed3313a50416c3b930c9a5f4bf95013fca98c15b2e6c95fc4cbcca1a",
+  "video_status": "missing_owner_recording_required",
+  "physical_final_apk_tested": false,
+  "zip_path": "交付/闫雅欣（标志性成果）.zip",
+  "zip_sha256": "56d309eb293a14550994e64eccdb69cdd71088fddf8dd416e515fb4ef8fc5d8f",
+  "zip_size": 10833287,
+  "file_count": 153,
+  "crc_and_all_file_hashes_verified": true
+}
