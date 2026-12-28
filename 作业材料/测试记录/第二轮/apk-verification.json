@@ -1,0 +1,24 @@
+{
+  "completed_utc": "2026-12-28T03:11:03.230085+00:00",
+  "round": 2,
+  "version": "0.2.0",
+  "version_code": 2,
+  "source_commit": "859bb626f0f54c06cdc294e5be1d8da63ca85f87",
+  "run_id": "52214083131",
+  "run_url": "https://github.com/yyex-1/money/actions/runs/52214083131",
+  "sha256": "37dbdc9a8e227f275dd4cfe5d489b659bb9bd1b566b96311a1f87c443172f77d",
+  "size_bytes": 4110365,
+  "checksum_matches_ci": true,
+  "embedded_sources_match_after_crlf_normalization": true,
+  "core_checks": 17,
+  "browser_checks": 31,
+  "android_checks": 24,
+  "evidence_artifact_id": 18017522178,
+  "environment_events": [
+    {
+      "component": "Quickstep system launcher",
+      "event": "ANR dialog covered app; closed launcher, relaunched app and repeated back-key assertion"
+    }
+  ],
+  "physical_phone_tested": false
+}
