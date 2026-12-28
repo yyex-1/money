@@ -1,18 +1,18 @@
 {
-  "generated_utc": "2026-12-28T08:51:12.080562+00:00",
+  "generated_utc": "2026-12-28T08:53:42.053915+00:00",
   "name": "闫雅欣",
   "student_id": "1025007563",
   "class": "数字经济2501",
   "version": "0.3.0",
-  "source_archive_commit": "136850f11e72c436576a10ee0ff89833e5175d66",
+  "source_archive_commit": "a2f8e4bf1b3ba41f56d26b680fc5db4c465f3552",
   "apk_source_commit": "c9661e6e04529abcf1262d2210b054b53e6a874a",
   "ci_run_id": "52255655856",
   "apk_sha256": "9c2eba34ed3313a50416c3b930c9a5f4bf95013fca98c15b2e6c95fc4cbcca1a",
   "video_status": "missing_owner_recording_required",
   "physical_final_apk_tested": false,
   "zip_path": "交付/闫雅欣（标志性成果）.zip",
-  "zip_sha256": "e1be5e2c35f1f9205e3aade823fd45cc7e920b3d3471d547a08ff3f35d02292d",
-  "zip_size": 10834374,
+  "zip_sha256": "4ed6aafd40201f84b2078e1540cad92195a1a6f5bf875cee32985ae75792e274",
+  "zip_size": 10834390,
   "file_count": 153,
   "crc_and_all_file_hashes_verified": true
 }
