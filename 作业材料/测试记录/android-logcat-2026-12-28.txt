@@ -1,0 +1,63 @@
+--------- beginning of main
+12-28 02:41:31.054   871   871 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 02:41:42.156  2081  2175 I chromium: [1228/024142.156687:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-28 02:41:42.156  2081  2175 I chromium: [1228/024142.156967:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-28 02:41:42.234  2081  2183 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-28 02:41:42.630  2081  2081 D Capacitor: Starting BridgeActivity
+12-28 02:41:42.664  2081  2081 D Capacitor: Registering plugin instance: CapacitorCookies
+12-28 02:41:42.682  2081  2081 D Capacitor: Registering plugin instance: WebView
+12-28 02:41:42.685  2081  2081 D Capacitor: Registering plugin instance: CapacitorHttp
+12-28 02:41:42.686  2081  2081 D Capacitor: Registering plugin instance: SystemBars
+12-28 02:41:42.688  2081  2081 D Capacitor: Registering plugin instance: LedgerStorage
+12-28 02:41:42.695  2081  2081 D Capacitor: Registering plugin instance: App
+12-28 02:41:42.723  2081  2081 W Capacitor: Unable to read file at path public/plugins
+12-28 02:41:42.730  2081  2081 D Capacitor: Loading app at https://localhost
+12-28 02:41:42.782  2081  2081 D Capacitor: App started
+12-28 02:41:42.789  2081  2081 D Capacitor: App resumed
+12-28 02:41:42.810  2081  2180 D Capacitor: Handling local request: https://localhost/
+12-28 02:41:42.868  2215  2280 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-28 02:41:43.054  2215  2280 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-28 02:41:43.061  2081  2180 D Capacitor: Handling local request: https://localhost/styles.css
+12-28 02:41:43.095  2081  2257 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-28 02:41:44.089  2081  2183 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-28 02:41:44.096  2081  2182 D Capacitor: Handling local request: https://localhost/core.bundle.js
+12-28 02:41:44.102  2081  2189 D Capacitor: Handling local request: https://localhost/app.js
+12-28 02:41:44.103  2215  2280 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 02:41:44.105  2215  2280 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 02:41:44.160  2081  2081 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 02:41:44.163  2081  2081 V Capacitor: callback: 18793516, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-28 02:41:44.236  2081  2183 D Capacitor: Handling local request: https://localhost/icon.svg
+12-28 02:41:49.744  2081  2081 I Capacitor/Console: File:  - Line 323 - Msg: {"canGoBack":false}
+12-28 02:41:50.199  2215  2215 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-28 02:41:50.759  2446  2465 E chromium: [1228/024150.759798:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-28 02:41:50.768  2446  2465 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-28 02:41:50.806  2446  2469 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-28 02:41:50.876  2446  2446 D Capacitor: Starting BridgeActivity
+12-28 02:41:50.887  2446  2446 D Capacitor: Registering plugin instance: CapacitorCookies
+12-28 02:41:50.890  2446  2446 D Capacitor: Registering plugin instance: WebView
+12-28 02:41:50.896  2446  2446 D Capacitor: Registering plugin instance: CapacitorHttp
+12-28 02:41:50.897  2446  2446 D Capacitor: Registering plugin instance: SystemBars
+12-28 02:41:50.899  2446  2446 D Capacitor: Registering plugin instance: LedgerStorage
+12-28 02:41:50.900  2446  2446 D Capacitor: Registering plugin instance: App
+12-28 02:41:50.920  2446  2446 W Capacitor: Unable to read file at path public/plugins
+12-28 02:41:50.922  2446  2446 D Capacitor: Loading app at https://localhost
+12-28 02:41:50.955  2471  2495 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-28 02:41:50.968  2446  2446 D Capacitor: App started
+12-28 02:41:50.984  2446  2446 D Capacitor: App resumed
+12-28 02:41:51.009  2446  2485 D Capacitor: Handling local request: https://localhost/
+12-28 02:41:51.134  2446  2496 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-28 02:41:51.305  2471  2495 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-28 02:41:51.306  2446  2469 D Capacitor: Handling local request: https://localhost/styles.css
+12-28 02:41:51.374  2446  2446 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-28 02:41:51.374  2446  2446 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-28 02:41:51.374  2446  2446 E Capacitor/Console: File:  - Line 6 - Msg: Error injecting safe area CSS: TypeError: Cannot read properties of null (reading 'style')
+12-28 02:41:51.583  2446  2469 D Capacitor: Handling local request: https://localhost/capacitor.js
+12-28 02:41:51.586  2471  2495 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 02:41:51.586  2471  2495 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 02:41:51.602  2446  2469 D Capacitor: Handling local request: https://localhost/core.bundle.js
+12-28 02:41:51.618  2446  2479 D Capacitor: Handling local request: https://localhost/app.js
+12-28 02:41:51.637  2446  2446 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+12-28 02:41:51.640  2471  2495 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 02:41:51.640  2446  2446 V Capacitor: callback: 19888303, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-28 02:41:51.640  2471  2495 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-28 02:41:51.651  2446  2485 D Capacitor: Handling local request: https://localhost/icon.svg

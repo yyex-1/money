@@ -1,0 +1,4 @@
+﻿node --check mobile-web/app.js: PASS
+Playwright flow: open app -> add expense 25.50 -> home shows -¥25.50 balance -> reload preserves record: PASS
+Screenshot: 作业材料/截图/第一轮/mobile-web-home.png
+Screenshot: 作业材料/截图/第一轮/mobile-web-stats.png

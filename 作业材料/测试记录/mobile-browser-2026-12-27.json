@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-27T15:01:31.799Z",
+  "type": "browser test, not Android device test",
+  "results": [
+    {
+      "name": "empty amount blocked",
+      "passed": true
+    },
+    {
+      "name": "expense saved in integer cents",
+      "passed": true
+    },
+    {
+      "name": "negative balance",
+      "passed": true
+    },
+    {
+      "name": "reload preserves record",
+      "passed": true
+    },
+    {
+      "name": "income category and summary",
+      "passed": true
+    },
+    {
+      "name": "edit does not duplicate record",
+      "passed": true
+    },
+    {
+      "name": "statistics uses saved data",
+      "passed": true
+    },
+    {
+      "name": "delete cancellation preserves record",
+      "passed": true
+    },
+    {
+      "name": "delete updates total",
+      "passed": true
+    },
+    {
+      "name": "previous month is empty",
+      "passed": true
+    },
+    {
+      "name": "return month restores record list",
+      "passed": true
+    },
+    {
+      "name": "three decimal places blocked",
+      "passed": true
+    },
+    {
+      "name": "390px layout has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "320px layout has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "offline saving works",
+      "passed": true
+    },
+    {
+      "name": "total count on mine page",
+      "passed": true
+    }
+  ]
+}

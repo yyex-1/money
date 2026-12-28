@@ -1,0 +1,8 @@
+{
+  "type": "native bridge API simulation in browser, not Android",
+  "nativePlatform": true,
+  "registerPlugin": "function",
+  "month": "2026年12月",
+  "errors": [],
+  "note": "Real APK verification is recorded separately in android-smoke-2026-12-27.json"
+}

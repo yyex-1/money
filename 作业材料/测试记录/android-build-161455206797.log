@@ -1,0 +1,542 @@
+﻿2026-12-28T02:40:28.5939128Z Current runner version: '2.338.2'
+2026-12-28T02:40:28.5957731Z ##[group]Runner Image Provisioner
+2026-12-28T02:40:28.5958395Z Hosted Compute Agent
+2026-12-28T02:40:28.5958815Z Version: 20261207.648
+2026-12-28T02:40:28.5959264Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-28T02:40:28.5959995Z Build Date: 2026-12-07T12:11:09Z
+2026-12-28T02:40:28.5960515Z Worker ID: {6796a631-438a-4c9b-ba8d-c057ea7ad7ae}
+2026-12-28T02:40:28.5961037Z Region: us-east-1
+2026-12-28T02:40:28.5961446Z Cloud: AWS
+2026-12-28T02:40:28.5961826Z ##[endgroup]
+2026-12-28T02:40:28.5963010Z ##[group]Operating System
+2026-12-28T02:40:28.5963462Z Ubuntu
+2026-12-28T02:40:28.5963862Z 26.04.1
+2026-12-28T02:40:28.5964238Z LTS
+2026-12-28T02:40:28.5964614Z ##[endgroup]
+2026-12-28T02:40:28.5965034Z ##[group]Runner Image
+2026-12-28T02:40:28.5965480Z Image: ubuntu-26.04
+2026-12-28T02:40:28.5966092Z Version: 20261214.36.1
+2026-12-28T02:40:28.5967209Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-28T02:40:28.5968306Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-28T02:40:28.5969052Z ##[endgroup]
+2026-12-28T02:40:28.5969851Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T02:40:28.5971660Z Contents: read
+2026-12-28T02:40:28.5972070Z Metadata: read
+2026-12-28T02:40:28.5972499Z ##[endgroup]
+2026-12-28T02:40:28.5973995Z Secret source: Actions
+2026-12-28T02:40:28.5974671Z Cache mode: write
+2026-12-28T02:40:28.5975155Z Prepare workflow directory
+2026-12-28T02:40:28.6212744Z Prepare all required actions
+2026-12-28T02:40:28.6274529Z Getting action download info
+2026-12-28T02:40:28.9022131Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-28T02:40:30.0425580Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-28T02:40:30.2336462Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-28T02:40:30.4003038Z Download action repository 'actions/download-artifact@v4' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-28T02:40:30.5302894Z Download action repository 'reactivecircus/android-emulator-runner@v2' (SHA:a421e43855164a8197daf9d8d40fe71c6996bb0d)
+2026-12-28T02:40:30.6327221Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-28T02:40:30.9278246Z Complete job name: android-smoke
+2026-12-28T02:40:30.9954457Z ##[group]Run actions/checkout@v4
+2026-12-28T02:40:30.9955118Z with:
+2026-12-28T02:40:30.9955482Z   repository: yyex-1/money
+2026-12-28T02:40:30.9961414Z   token: ***
+2026-12-28T02:40:30.9961809Z   ssh-strict: true
+2026-12-28T02:40:30.9962244Z   ssh-user: git
+2026-12-28T02:40:30.9962639Z   persist-credentials: true
+2026-12-28T02:40:30.9963071Z   clean: true
+2026-12-28T02:40:30.9963524Z   sparse-checkout-cone-mode: true
+2026-12-28T02:40:30.9964025Z   fetch-depth: 1
+2026-12-28T02:40:30.9964417Z   fetch-tags: false
+2026-12-28T02:40:30.9964843Z   show-progress: true
+2026-12-28T02:40:30.9965220Z   lfs: false
+2026-12-28T02:40:30.9965616Z   submodules: false
+2026-12-28T02:40:30.9966022Z   set-safe-directory: true
+2026-12-28T02:40:30.9966699Z   allow-unsafe-pr-checkout: false
+2026-12-28T02:40:30.9967425Z ##[endgroup]
+2026-12-28T02:40:31.0788574Z Syncing repository: yyex-1/money
+2026-12-28T02:40:31.0791082Z ##[group]Getting Git version info
+2026-12-28T02:40:31.0792102Z Working directory is '/home/runner/work/money/money'
+2026-12-28T02:40:31.0793601Z [command]/usr/bin/git version
+2026-12-28T02:40:31.0794144Z git version 2.56.1
+2026-12-28T02:40:31.0796636Z ##[endgroup]
+2026-12-28T02:40:31.0802908Z Temporarily overriding HOME='/home/runner/work/_temp/6cdf199e-ef6a-41ad-b4e7-672ec4b13f80' before making global git config changes
+2026-12-28T02:40:31.0804847Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T02:40:31.0806503Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/money/money
+2026-12-28T02:40:31.1255682Z Deleting the contents of '/home/runner/work/money/money'
+2026-12-28T02:40:31.1260125Z ##[group]Initializing the repository
+2026-12-28T02:40:31.1263937Z [command]/usr/bin/git init /home/runner/work/money/money
+2026-12-28T02:40:31.2070296Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T02:40:31.2071585Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T02:40:31.2072552Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T02:40:31.2073304Z hint: call:
+2026-12-28T02:40:31.2073665Z hint:
+2026-12-28T02:40:31.2074160Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T02:40:31.2074764Z hint:
+2026-12-28T02:40:31.2075297Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T02:40:31.2076483Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T02:40:31.2077246Z hint:
+2026-12-28T02:40:31.2077598Z hint: 	git branch -m <name>
+2026-12-28T02:40:31.2078037Z hint:
+2026-12-28T02:40:31.2078834Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T02:40:31.2089047Z Initialized empty Git repository in /home/runner/work/money/money/.git/
+2026-12-28T02:40:31.2098367Z [command]/usr/bin/git remote add origin https://github.com/yyex-1/money
+2026-12-28T02:40:31.2155285Z ##[endgroup]
+2026-12-28T02:40:31.2156333Z ##[group]Disabling automatic garbage collection
+2026-12-28T02:40:31.2158264Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T02:40:31.2183982Z ##[endgroup]
+2026-12-28T02:40:31.2184933Z ##[group]Setting up auth
+2026-12-28T02:40:31.2189865Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T02:40:31.2213414Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T02:40:31.5669134Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T02:40:31.5694206Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T02:40:31.5883529Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T02:40:31.5906411Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T02:40:31.6086511Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T02:40:31.6111213Z ##[endgroup]
+2026-12-28T02:40:31.6112031Z ##[group]Fetching the repository
+2026-12-28T02:40:31.6116873Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +293c0ec3232e39089d6df634123883d0520a15a3:refs/remotes/origin/main
+2026-12-28T02:40:32.0021564Z From https://github.com/yyex-1/money
+2026-12-28T02:40:32.0022746Z  * [new ref]         293c0ec3232e39089d6df634123883d0520a15a3 -> origin/main
+2026-12-28T02:40:32.0025828Z ##[endgroup]
+2026-12-28T02:40:32.0026771Z ##[group]Determining the checkout info
+2026-12-28T02:40:32.0027723Z ##[endgroup]
+2026-12-28T02:40:32.0031710Z [command]/usr/bin/git sparse-checkout disable
+2026-12-28T02:40:32.0079910Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-28T02:40:32.0100225Z ##[group]Checking out the ref
+2026-12-28T02:40:32.0103606Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-28T02:40:32.0254113Z Switched to a new branch 'main'
+2026-12-28T02:40:32.0263065Z branch 'main' set up to track 'origin/main'.
+2026-12-28T02:40:32.0266743Z ##[endgroup]
+2026-12-28T02:40:32.0305825Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T02:40:32.0321855Z 293c0ec3232e39089d6df634123883d0520a15a3
+2026-12-28T02:40:32.0517358Z ##[group]Run actions/setup-node@v4
+2026-12-28T02:40:32.0517673Z with:
+2026-12-28T02:40:32.0517948Z   node-version: 24
+2026-12-28T02:40:32.0518224Z   always-auth: false
+2026-12-28T02:40:32.0518476Z   check-latest: false
+2026-12-28T02:40:32.0520666Z   token: ***
+2026-12-28T02:40:32.0520929Z ##[endgroup]
+2026-12-28T02:40:32.3383015Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2026-12-28T02:40:32.3386711Z (node:2289) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T02:40:32.3387802Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T02:40:32.3388911Z ##[group]Environment details
+2026-12-28T02:40:35.8539924Z node: v24.24.0
+2026-12-28T02:40:35.8540378Z npm: 11.21.3
+2026-12-28T02:40:35.8540648Z yarn: 1.22.22
+2026-12-28T02:40:35.8542023Z ##[endgroup]
+2026-12-28T02:40:35.8680689Z ##[group]Run actions/setup-java@v4
+2026-12-28T02:40:35.8681035Z with:
+2026-12-28T02:40:35.8681315Z   distribution: temurin
+2026-12-28T02:40:35.8681613Z   java-version: 21
+2026-12-28T02:40:35.8681849Z   java-package: jdk
+2026-12-28T02:40:35.8682091Z   check-latest: false
+2026-12-28T02:40:35.8682305Z   server-id: github
+2026-12-28T02:40:35.8682569Z   server-username: GITHUB_ACTOR
+2026-12-28T02:40:35.8682823Z   server-password: GITHUB_TOKEN
+2026-12-28T02:40:35.8683077Z   overwrite-settings: true
+2026-12-28T02:40:35.8683358Z   job-status: success
+2026-12-28T02:40:35.8685290Z   token: ***
+2026-12-28T02:40:35.8685542Z ##[endgroup]
+2026-12-28T02:40:35.9910865Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-28T02:40:35.9916020Z ##[group]Installed distributions
+2026-12-28T02:40:36.0642660Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-28T02:40:36.0643172Z Setting Java 21.0.13+2 as the default
+2026-12-28T02:40:36.0644619Z (node:2326) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T02:40:36.0645255Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T02:40:36.0647148Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-28T02:40:36.0716467Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-28T02:40:36.0716823Z 
+2026-12-28T02:40:36.0717141Z Java configuration:
+2026-12-28T02:40:36.0717430Z   Distribution: temurin
+2026-12-28T02:40:36.0717717Z   Version: 21.0.13+2
+2026-12-28T02:40:36.0718143Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T02:40:36.0718385Z 
+2026-12-28T02:40:36.0718956Z ##[endgroup]
+2026-12-28T02:40:36.0722757Z Creating settings.xml with server-id: github
+2026-12-28T02:40:36.0733560Z Writing to /home/runner/.m2/settings.xml
+2026-12-28T02:40:36.0855451Z ##[group]Run actions/download-artifact@v4
+2026-12-28T02:40:36.0855768Z with:
+2026-12-28T02:40:36.0856041Z   name: jianji-round1-apk
+2026-12-28T02:40:36.0856494Z   path: artifacts
+2026-12-28T02:40:36.0856752Z   merge-multiple: false
+2026-12-28T02:40:36.0857001Z   repository: yyex-1/money
+2026-12-28T02:40:36.0857240Z   run-id: 52210955483
+2026-12-28T02:40:36.0857485Z env:
+2026-12-28T02:40:36.0857768Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T02:40:36.0858176Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T02:40:36.0858566Z ##[endgroup]
+2026-12-28T02:40:36.2031069Z Downloading single artifact
+2026-12-28T02:40:36.2142100Z (node:2338) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T02:40:36.2143259Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T02:40:36.2982958Z Preparing to download the following artifacts:
+2026-12-28T02:40:36.2984039Z - jianji-round1-apk (ID: 18016795645, Size: 3714452, Expected Digest: sha256:f564387f7e97d1f59048c9f3027203eedfe4d7d406e3ba4ba3d17f81120f0c02)
+2026-12-28T02:40:36.4524183Z Redirecting to blob download url: https://productionresultssa19.blob.core.windows.net/actions-results/23f7b2c4-6dfa-869d-8cff-ed7c21a1a575/workflow-job-run-8466fa65-cf78-5c99-beb0-6d7c52d44ea3/artifacts/1084905a824ad1fd1c84ea8cb5fb1b306436aa4f89438b31459e3cd70066ab9e.zip
+2026-12-28T02:40:36.4526567Z Starting download of artifact to: /home/runner/work/money/money/artifacts
+2026-12-28T02:40:36.5407842Z (node:2338) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-28T02:40:36.6095492Z SHA256 digest of downloaded artifact is f564387f7e97d1f59048c9f3027203eedfe4d7d406e3ba4ba3d17f81120f0c02
+2026-12-28T02:40:36.6096525Z Artifact download completed successfully.
+2026-12-28T02:40:36.6097053Z Total of 1 artifact(s) downloaded
+2026-12-28T02:40:36.6100574Z Download artifact has finished successfully
+2026-12-28T02:40:36.6194891Z ##[group]Run echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+2026-12-28T02:40:36.6195780Z [36;1mecho 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules[0m
+2026-12-28T02:40:36.6196606Z [36;1msudo udevadm control --reload-rules[0m
+2026-12-28T02:40:36.6196907Z [36;1msudo udevadm trigger --name-match=kvm[0m
+2026-12-28T02:40:36.9033610Z shell: /usr/bin/bash -e {0}
+2026-12-28T02:40:36.9033917Z env:
+2026-12-28T02:40:36.9034233Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T02:40:36.9034751Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T02:40:36.9035095Z ##[endgroup]
+2026-12-28T02:40:36.9176621Z KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"
+2026-12-28T02:40:36.9532984Z ##[group]Run reactivecircus/android-emulator-runner@v2
+2026-12-28T02:40:36.9533328Z with:
+2026-12-28T02:40:36.9533554Z   api-level: 35
+2026-12-28T02:40:36.9533819Z   arch: x86_64
+2026-12-28T02:40:36.9534091Z   profile: pixel_6
+2026-12-28T02:40:36.9534330Z   disable-animations: true
+2026-12-28T02:40:36.9534606Z   script: node scripts/android-smoke.cjs
+2026-12-28T02:40:36.9534874Z   target: default
+2026-12-28T02:40:36.9535149Z   cores: 2
+2026-12-28T02:40:36.9535361Z   avd-name: test
+2026-12-28T02:40:36.9535598Z   force-avd-creation: true
+2026-12-28T02:40:36.9535862Z   emulator-boot-timeout: 600
+2026-12-28T02:40:36.9536287Z   emulator-port: 5554
+2026-12-28T02:40:36.9536745Z   emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+2026-12-28T02:40:36.9537156Z   disable-spellchecker: false
+2026-12-28T02:40:36.9537430Z   disable-linux-hw-accel: auto
+2026-12-28T02:40:36.9537729Z   enable-hw-keyboard: false
+2026-12-28T02:40:36.9538073Z   channel: stable
+2026-12-28T02:40:36.9538297Z env:
+2026-12-28T02:40:36.9538584Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T02:40:36.9539039Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T02:40:36.9539438Z ##[endgroup]
+2026-12-28T02:40:36.9979600Z ##[group]Configure emulator
+2026-12-28T02:40:36.9980990Z API level: 35
+2026-12-28T02:40:36.9981379Z System image API level: 35
+2026-12-28T02:40:36.9981756Z target: default
+2026-12-28T02:40:36.9982125Z CPU architecture: x86_64
+2026-12-28T02:40:36.9982535Z Hardware profile: pixel_6
+2026-12-28T02:40:36.9984028Z Cores: 2
+2026-12-28T02:40:36.9984371Z RAM size: 
+2026-12-28T02:40:36.9984621Z Heap size: 
+2026-12-28T02:40:36.9984890Z SD card path or size: 
+2026-12-28T02:40:36.9985203Z Disk size: 
+2026-12-28T02:40:36.9985442Z AVD name: test
+2026-12-28T02:40:36.9985681Z force avd creation: true
+2026-12-28T02:40:36.9985967Z Emulator boot timeout: 600
+2026-12-28T02:40:36.9986482Z emulator port: 5554
+2026-12-28T02:40:36.9987016Z emulator options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+2026-12-28T02:40:36.9987470Z disable animations: true
+2026-12-28T02:40:36.9987745Z disable spellchecker: false
+2026-12-28T02:40:36.9988305Z disable Linux hardware acceleration: false
+2026-12-28T02:40:36.9988684Z enable hardware keyboard: false
+2026-12-28T02:40:36.9988943Z Channel: 0 (stable)
+2026-12-28T02:40:36.9989194Z Script:
+2026-12-28T02:40:36.9989544Z node scripts/android-smoke.cjs
+2026-12-28T02:40:36.9989833Z Pre emulator launch script:
+2026-12-28T02:40:36.9990338Z ##[endgroup]
+2026-12-28T02:40:36.9990748Z ##[group]Install Android SDK
+2026-12-28T02:40:37.0624157Z [command]/usr/bin/sh -c \yes | sdkmanager --licenses > /dev/null
+2026-12-28T02:40:45.8601176Z Installing latest build tools, platform tools, and platform.
+2026-12-28T02:40:45.8615362Z [command]/usr/bin/sh -c \sdkmanager --install 'build-tools;37.0.0' platform-tools 'platforms;android-35'> /dev/null
+2026-12-28T02:40:47.0475507Z Installing latest emulator.
+2026-12-28T02:40:47.0486466Z [command]/usr/bin/sh -c \sdkmanager --install emulator --channel=0 > /dev/null
+2026-12-28T02:40:53.7921223Z Installing system images.
+2026-12-28T02:40:53.7930352Z [command]/usr/bin/sh -c \sdkmanager --install 'system-images;android-35;default;x86_64' --channel=0 > /dev/null
+2026-12-28T02:41:10.1339845Z ##[endgroup]
+2026-12-28T02:41:10.1340625Z ##[group]Create AVD
+2026-12-28T02:41:10.1341115Z Creating AVD.
+2026-12-28T02:41:10.1361975Z [command]/usr/bin/sh -c \echo no | avdmanager create avd --force -n test --package 'system-images;android-35;default;x86_64' --device 'pixel_6'
+2026-12-28T02:41:10.7286838Z Loading local repository...                                                     
+2026-12-28T02:41:10.8967631Z [=========                              ] 25% Loading local repository...       
+2026-12-28T02:41:10.8968079Z Auto-selecting single ABI x86_64
+2026-12-28T02:41:11.1865786Z [command]/usr/bin/sh -c \printf 'hw.cpu.ncore=2\n' >> /home/runner/.android/avd/test.avd/config.ini
+2026-12-28T02:41:11.1883240Z ##[endgroup]
+2026-12-28T02:41:11.1884979Z ##[group]Launch Emulator
+2026-12-28T02:41:11.1885443Z Starting emulator.
+2026-12-28T02:41:11.1895703Z [command]/usr/bin/sh -c \/usr/local/lib/android/sdk/emulator/emulator -port 5554 -avd test -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim &
+2026-12-28T02:41:11.1982795Z INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+2026-12-28T02:41:11.1983486Z INFO         | Graphics backend: gfxstream
+2026-12-28T02:41:11.1984089Z INFO         | Found systemPath /usr/local/lib/android/sdk/system-images/android-35/default/x86_64/
+2026-12-28T02:41:11.2342384Z INFO         | Saving last run QEMU version for the AVD to 2
+2026-12-28T02:41:11.2343276Z INFO         | Increasing RAM size to 2560MB
+2026-12-28T02:41:11.2344324Z ##############################################################################
+2026-12-28T02:41:11.2344882Z ##                        WARNING - ACTION REQUIRED                         ##
+2026-12-28T02:41:11.2345326Z ##  Consider using the '-metrics-collection' flag to help improve the       ##
+2026-12-28T02:41:11.2345799Z ##  emulator by sending anonymized usage data. Or use the '-no-metrics'     ##
+2026-12-28T02:41:11.2346453Z ##  flag to bypass this warning and turn off the metrics collection.        ##
+2026-12-28T02:41:11.2346924Z ##  In a future release this warning will turn into a one-time blocking     ##
+2026-12-28T02:41:11.2347430Z ##  prompt to ask for explicit user input regarding metrics collection.     ##
+2026-12-28T02:41:11.2347837Z ##                                                                          ##
+2026-12-28T02:41:11.2348256Z ##  Please see '-help-metrics-collection' for more details. You can use     ##
+2026-12-28T02:41:11.2348755Z ##  '-metrics-to-file' or '-metrics-to-console' flags to see what type of   ##
+2026-12-28T02:41:11.2349355Z ##  data is being collected by emulator as part of usage statistics.        ##
+2026-12-28T02:41:11.2349778Z ##############################################################################
+2026-12-28T02:41:11.2350147Z INFO         | Guest GLES Driver: Auto (ext controls)
+2026-12-28T02:41:11.2350627Z INFO         | emuglConfig_init: vulkan_mode_selected:swiftshader gles_mode_selected:swiftshader
+2026-12-28T02:41:11.2351283Z INFO         | Checking system compatibility:
+2026-12-28T02:41:11.2351656Z INFO         |   Checking: hasSufficientDiskSpace
+2026-12-28T02:41:11.2352090Z INFO         |      Ok: Disk space requirements to run avd: `test` are met
+2026-12-28T02:41:11.2352442Z INFO         |   Checking: hasSufficientHwGpu
+2026-12-28T02:41:11.2352881Z INFO         |      Ok: Hardware GPU compatibility checks are not required
+2026-12-28T02:41:11.2353238Z INFO         |   Checking: hasSufficientSystem
+2026-12-28T02:41:11.2353601Z INFO         |      Ok: System requirements to run avd: `test` are met
+2026-12-28T02:41:11.2354374Z WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
+2026-12-28T02:41:11.5251581Z ERROR        | Unable to connect to adb daemon on port: 5037
+2026-12-28T02:41:11.5284421Z INFO         | Storing crashdata in: /tmp/android-runner/emu-crash-37.3.10.db, detection is enabled for process: 2769
+2026-12-28T02:41:11.5285356Z INFO         | Initializing gfxstream backend
+2026-12-28T02:41:11.5289881Z INFO         | startOpenglesRendererImpl: gpu info
+2026-12-28T02:41:11.5290188Z INFO         | 
+2026-12-28T02:41:11.5291195Z INFO         | initIcdPaths: ICD set to 'swiftshader', using Swiftshader ICD
+2026-12-28T02:41:11.5292501Z INFO         | Setting ICD filenames for the loader = /usr/local/lib/android/sdk/emulator/lib64/vulkan/vk_swiftshader_icd.json
+2026-12-28T02:41:11.5293229Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so]
+2026-12-28T02:41:11.5294250Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/lib64/vulkan/libvulkan.so.1]
+2026-12-28T02:41:11.5294928Z INFO         | SharedLibrary::open for [/usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so]
+2026-12-28T02:41:11.5295487Z INFO         | Added library: /usr/local/lib/android/sdk/emulator/lib64/vulkan/libvulkan.so
+2026-12-28T02:41:11.5663408Z INFO         | Selecting Vulkan device: SwiftShader Device (Subzero), Version: 1.3.0
+2026-12-28T02:41:11.5663989Z INFO         | Using Vulkan externalMemoryMode: OpaqueFd for VkEmulation
+2026-12-28T02:41:11.6117047Z INFO         | Format VK_FORMAT_G10X6_B10X6R10X6_2PLANE_422_UNORM_3PACK16 does not support YCbCr sampler conversion
+2026-12-28T02:41:11.6487015Z INFO         | SharedLibrary::open for [libX11]
+2026-12-28T02:41:11.6487502Z WARNING      | Could not open libX11.so, try libX11.so.6
+2026-12-28T02:41:11.6487878Z INFO         | SharedLibrary::open for [libX11.so.6]
+2026-12-28T02:41:11.6488285Z INFO         | SharedLibrary::open for [libX11-xcb]
+2026-12-28T02:41:11.6488726Z WARNING      | Could not open libX11-xcb.so, try libX11-xcb.so.1
+2026-12-28T02:41:11.6489129Z INFO         | SharedLibrary::open for [libX11-xcb.so.1]
+2026-12-28T02:41:11.6506801Z INFO         | queryConfigs: Host EGL config 0x10 was not added
+2026-12-28T02:41:11.6507729Z INFO         | queryConfigs: Host EGL config 0x11 was not added
+2026-12-28T02:41:11.6508368Z INFO         | queryConfigs: Host EGL config 0x12 was not added
+2026-12-28T02:41:11.6509005Z INFO         | queryConfigs: Host EGL config 0x13 was not added
+2026-12-28T02:41:11.6509553Z INFO         | queryConfigs: Host EGL config 0x14 was not added
+2026-12-28T02:41:11.6510064Z INFO         | queryConfigs: Host EGL config 0x15 was not added
+2026-12-28T02:41:11.6510693Z INFO         | queryConfigs: Host EGL config 0x17 was not added
+2026-12-28T02:41:11.6511373Z INFO         | queryConfigs: Host EGL config 0x18 was not added
+2026-12-28T02:41:11.6512107Z INFO         | queryConfigs: Host EGL config 0x19 was not added
+2026-12-28T02:41:11.6512696Z INFO         | queryConfigs: Host EGL config 0x1a was not added
+2026-12-28T02:41:11.6513314Z INFO         | queryConfigs: Host EGL config 0x1b was not added
+2026-12-28T02:41:11.6513850Z INFO         | queryConfigs: Host EGL config 0x1c was not added
+2026-12-28T02:41:11.6514643Z INFO         | queryConfigs: Host EGL config 0x1d was not added
+2026-12-28T02:41:11.6515205Z INFO         | queryConfigs: Host EGL config 0x1e was not added
+2026-12-28T02:41:11.6515719Z INFO         | queryConfigs: Host EGL config 0x1f was not added
+2026-12-28T02:41:11.6516501Z INFO         | queryConfigs: Host EGL config 0x21 was not added
+2026-12-28T02:41:11.6516978Z INFO         | queryConfigs: Host EGL config 0x22 was not added
+2026-12-28T02:41:11.6517481Z INFO         | queryConfigs: Host EGL config 0x23 was not added
+2026-12-28T02:41:11.6518076Z INFO         | queryConfigs: Host EGL config 0x24 was not added
+2026-12-28T02:41:11.6518679Z INFO         | queryConfigs: Host EGL config 0x25 was not added
+2026-12-28T02:41:11.6519246Z INFO         | queryConfigs: Host EGL config 0x26 was not added
+2026-12-28T02:41:11.6519826Z INFO         | queryConfigs: Host EGL config 0x27 was not added
+2026-12-28T02:41:11.6520381Z INFO         | queryConfigs: Host EGL config 0x28 was not added
+2026-12-28T02:41:11.6520965Z INFO         | queryConfigs: Host EGL config 0x29 was not added
+2026-12-28T02:41:11.6521552Z INFO         | queryConfigs: Host EGL config 0x2a was not added
+2026-12-28T02:41:11.6522090Z INFO         | queryConfigs: Host EGL config 0x2b was not added
+2026-12-28T02:41:11.6522600Z INFO         | queryConfigs: Host EGL config 0x2c was not added
+2026-12-28T02:41:11.6523147Z INFO         | queryConfigs: Host EGL config 0x2d was not added
+2026-12-28T02:41:11.6523665Z INFO         | queryConfigs: Host EGL config 0x2e was not added
+2026-12-28T02:41:11.6524285Z INFO         | queryConfigs: Host EGL config 0x2f was not added
+2026-12-28T02:41:11.6524829Z INFO         | queryConfigs: Host EGL config 0x30 was not added
+2026-12-28T02:41:11.6525679Z INFO         | queryConfigs: Host EGL config 0x31 was not added
+2026-12-28T02:41:11.6526582Z INFO         | queryConfigs: Host EGL config 0x32 was not added
+2026-12-28T02:41:11.6527160Z INFO         | queryConfigs: Host EGL config 0x33 was not added
+2026-12-28T02:41:11.6527729Z INFO         | queryConfigs: Host EGL config 0x35 was not added
+2026-12-28T02:41:11.6528326Z INFO         | queryConfigs: Host EGL config 0x36 was not added
+2026-12-28T02:41:11.6528847Z INFO         | queryConfigs: Host EGL config 0x37 was not added
+2026-12-28T02:41:11.6529444Z INFO         | queryConfigs: Host EGL config 0x38 was not added
+2026-12-28T02:41:11.6530002Z INFO         | queryConfigs: Host EGL config 0x39 was not added
+2026-12-28T02:41:11.6530526Z INFO         | queryConfigs: Host EGL config 0x3a was not added
+2026-12-28T02:41:11.6531038Z INFO         | queryConfigs: Host EGL config 0x3b was not added
+2026-12-28T02:41:11.6531582Z INFO         | queryConfigs: Host EGL config 0x3c was not added
+2026-12-28T02:41:11.6532129Z INFO         | queryConfigs: Host EGL config 0x3d was not added
+2026-12-28T02:41:11.6532664Z INFO         | queryConfigs: Host EGL config 0x3f was not added
+2026-12-28T02:41:11.6533234Z INFO         | queryConfigs: Host EGL config 0x40 was not added
+2026-12-28T02:41:11.6533758Z INFO         | queryConfigs: Host EGL config 0x41 was not added
+2026-12-28T02:41:11.6534267Z INFO         | queryConfigs: Host EGL config 0x42 was not added
+2026-12-28T02:41:11.6534837Z INFO         | queryConfigs: Host EGL config 0x43 was not added
+2026-12-28T02:41:11.6535350Z INFO         | queryConfigs: Host EGL config 0x44 was not added
+2026-12-28T02:41:11.6535944Z INFO         | queryConfigs: Host EGL config 0x45 was not added
+2026-12-28T02:41:11.6536715Z INFO         | queryConfigs: Host EGL config 0x46 was not added
+2026-12-28T02:41:11.6537276Z INFO         | queryConfigs: Host EGL config 0x47 was not added
+2026-12-28T02:41:11.6537770Z INFO         | queryConfigs: Host EGL config 0x48 was not added
+2026-12-28T02:41:11.6538337Z INFO         | queryConfigs: Host EGL config 0x49 was not added
+2026-12-28T02:41:11.6538854Z INFO         | queryConfigs: Host EGL config 0x4a was not added
+2026-12-28T02:41:11.6539359Z INFO         | queryConfigs: Host EGL config 0x4b was not added
+2026-12-28T02:41:11.6540083Z INFO         | queryConfigs: Host EGL config 0x1 was not added
+2026-12-28T02:41:11.6540592Z INFO         | queryConfigs: Host EGL config 0x2 was not added
+2026-12-28T02:41:11.6541097Z INFO         | queryConfigs: Host EGL config 0x3 was not added
+2026-12-28T02:41:11.6541807Z INFO         | queryConfigs: Host EGL config 0x5 was not added
+2026-12-28T02:41:11.6542390Z INFO         | queryConfigs: Host EGL config 0x6 was not added
+2026-12-28T02:41:11.6543031Z INFO         | queryConfigs: Host EGL config 0x7 was not added
+2026-12-28T02:41:11.6543580Z INFO         | queryConfigs: Host EGL config 0x8 was not added
+2026-12-28T02:41:11.6544138Z INFO         | queryConfigs: Host EGL config 0xa was not added
+2026-12-28T02:41:11.6544720Z INFO         | queryConfigs: Host EGL config 0xb was not added
+2026-12-28T02:41:11.6545260Z INFO         | queryConfigs: Host EGL config 0xc was not added
+2026-12-28T02:41:11.6545875Z INFO         | queryConfigs: Host EGL config 0xd was not added
+2026-12-28T02:41:11.6546589Z INFO         | queryConfigs: Host EGL config 0xe was not added
+2026-12-28T02:41:11.6547168Z INFO         | queryConfigs: Host EGL config 0xf was not added
+2026-12-28T02:41:11.6571341Z INFO         | Initializing VkEmulation features:
+2026-12-28T02:41:11.6571971Z INFO         |     glInteropSupported: false
+2026-12-28T02:41:11.6572461Z INFO         |     useDeferredCommands: true
+2026-12-28T02:41:11.6572992Z INFO         |     createResourceWithRequirements: true
+2026-12-28T02:41:11.6573462Z INFO         |     useVulkanComposition: false
+2026-12-28T02:41:11.6573932Z INFO         |     useVulkanNativeSwapchain: false
+2026-12-28T02:41:11.6574505Z INFO         |     enable guestRenderDoc: false
+2026-12-28T02:41:11.6575177Z INFO         |     enable Ycbcr emulation: false
+2026-12-28T02:41:11.6575648Z INFO         |     guestVulkanOnly: false
+2026-12-28T02:41:11.6576329Z INFO         |     useDedicatedAllocations: false
+2026-12-28T02:41:11.6576784Z INFO         |     guestVulkanMaxApiVersion: 1.3.0
+2026-12-28T02:41:11.6577179Z INFO         |     enableProtectedMemoryEmulation: false
+2026-12-28T02:41:11.6578441Z INFO         |     VulkanDisableShaderFloatControls2: disabled ((vk_util::extensionSupported(mDeviceInfo.extensions, VK_KHR_SHADER_FLOAT_CONTROLS_2_EXTENSION_NAME) || mDeviceInfo.physdevProps.apiVersion >= VK_API_VERSION_1_4) && mDeviceInfo.physdevProps.vendorID == 0x1010)
+2026-12-28T02:41:11.6579687Z INFO         | Graphics Adapter Vendor Google (Google Inc.)
+2026-12-28T02:41:11.6580334Z INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (Google SwiftShader)
+2026-12-28T02:41:11.6581137Z INFO         | Graphics API Version OpenGL ES 3.0 (OpenGL ES 3.0 SwiftShader 4.0.0.1)
+2026-12-28T02:41:11.6583607Z INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_standard_derivatives GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 
+2026-12-28T02:41:11.6585555Z INFO         | Graphics Device Extensions N/A
+2026-12-28T02:41:11.6586053Z INFO         | Disabling sparse binding feature support
+2026-12-28T02:41:11.6650718Z INFO         | Sending adb public key [QAAAAGl2Nv0nhtFn13UDTPo6bK0l7wyqDpEJ2Vv3W35lf+OyfuoKG0QWO1OFrBv0V7DxBB++cSpJb6ZJpAnVbw+uLrWqFFN/aJytg2YnMlf1QPhuC+ISjm2VH19yXrT7zD71V7rX6GMbvjabN+MdBP93VJ3vu3VhTbU4PzzvTNMDmkp74oD5SvJdX/EF+Uwhd73A4yhw75mYTExaPVjkc3E7sypPdEfNV0hyWz6m/exOcN+FtlJomhfq1JDbPvU96kDKNXMXu0qvyAngg4woJ4NpB8snTG28oA8dixvMTc/s9X1B9pl22XtRXbAmDMdG2mQhfNKitLX1HCECLZQHqfQfuvLVVy2ul6DGxOfx01gvaIYiX0WcomFoTbb06eB1BR/Z6A5YmJhfr0+64+MZmugLf12FAluVdasPjavoU45ByCQD0GXerunOnR1i4NI5bKsKfDcbTw5uGBcF4AKZSV6w6NvGgxa0LZIlehufYN5v8O48x8/+soeXNp6DS5xIjC8+CcfM8RUbdIFODUWyP8nsLBrww64sEgzPHw2sBnbKu3uStEmb1hua6xwtpbl3RA6lp/Vvvb3RgiiQn+vG4Xnx3YIjSD3o7rxL0R6l6AteiHa2oSp7WEcznRrC08Buz5ntJvBybFfLgnllfJAjHc6iNVymW/q4nb2S94xMWLlvJCjV8zrnKwEAAQA= runner@unknown]
+2026-12-28T02:41:11.6654663Z INFO         | Userspace boot properties:
+2026-12-28T02:41:11.6655975Z INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+2026-12-28T02:41:11.6656820Z INFO         |   androidboot.dalvik.vm.heapsize=576m
+2026-12-28T02:41:11.6657420Z INFO         |   androidboot.debug.hwui.renderer=skiagl
+2026-12-28T02:41:11.6657998Z INFO         |   androidboot.debug.sf.nobootanimation=1
+2026-12-28T02:41:11.6658491Z INFO         |   androidboot.hardware=ranchu
+2026-12-28T02:41:11.6659061Z INFO         |   androidboot.hardware.gltransport=pipe
+2026-12-28T02:41:11.6659576Z INFO         |   androidboot.hardware.vulkan=ranchu
+2026-12-28T02:41:11.6660063Z INFO         |   androidboot.logcat=*:V
+2026-12-28T02:41:11.6660611Z INFO         |   androidboot.opengles.version=196608
+2026-12-28T02:41:11.6661032Z INFO         |   androidboot.qemu=1
+2026-12-28T02:41:11.6665308Z INFO         |   androidboot.qemu.adb.pubkey=QAAAAGl2Nv0nhtFn13UDTPo6bK0l7wyqDpEJ2Vv3W35lf+OyfuoKG0QWO1OFrBv0V7DxBB++cSpJb6ZJpAnVbw+uLrWqFFN/aJytg2YnMlf1QPhuC+ISjm2VH19yXrT7zD71V7rX6GMbvjabN+MdBP93VJ3vu3VhTbU4PzzvTNMDmkp74oD5SvJdX/EF+Uwhd73A4yhw75mYTExaPVjkc3E7sypPdEfNV0hyWz6m/exOcN+FtlJomhfq1JDbPvU96kDKNXMXu0qvyAngg4woJ4NpB8snTG28oA8dixvMTc/s9X1B9pl22XtRXbAmDMdG2mQhfNKitLX1HCECLZQHqfQfuvLVVy2ul6DGxOfx01gvaIYiX0WcomFoTbb06eB1BR/Z6A5YmJhfr0+64+MZmugLf12FAluVdasPjavoU45ByCQD0GXerunOnR1i4NI5bKsKfDcbTw5uGBcF4AKZSV6w6NvGgxa0LZIlehufYN5v8O48x8/+soeXNp6DS5xIjC8+CcfM8RUbdIFODUWyP8nsLBrww64sEgzPHw2sBnbKu3uStEmb1hua6xwtpbl3RA6lp/Vvvb3RgiiQn+vG4Xnx3YIjSD3o7rxL0R6l6AteiHa2oSp7WEcznRrC08Buz5ntJvBybFfLgnllfJAjHc6iNVymW/q4nb2S94xMWLlvJCjV8zrnKwEAAQA= runner@unknown
+2026-12-28T02:41:11.6669250Z INFO         |   androidboot.qemu.avd_name=test
+2026-12-28T02:41:11.6669845Z INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+2026-12-28T02:41:11.6670419Z INFO         |   androidboot.qemu.camera_protocol_ver=1
+2026-12-28T02:41:11.6671010Z INFO         |   androidboot.qemu.cpuvulkan.version=4206592
+2026-12-28T02:41:11.6671653Z INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+2026-12-28T02:41:11.6672193Z INFO         |   androidboot.qemu.gltransport.name=pipe
+2026-12-28T02:41:11.6672744Z INFO         |   androidboot.qemu.hwcodec.avcdec=2
+2026-12-28T02:41:11.6673230Z INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+2026-12-28T02:41:11.6673689Z INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+2026-12-28T02:41:11.6674320Z INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+2026-12-28T02:41:11.6674842Z INFO         |   androidboot.qemu.skin=1080x2400
+2026-12-28T02:41:11.6675342Z INFO         |   androidboot.qemu.virtiowifi=1
+2026-12-28T02:41:11.6675846Z INFO         |   androidboot.qemu.vsync=60
+2026-12-28T02:41:11.6676506Z INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+2026-12-28T02:41:11.6677145Z INFO         |   androidboot.vbmeta.digest=602b0c809848f3be570a96601071931225108ec3b3739d99a1dc41db38efe83c
+2026-12-28T02:41:11.6677781Z INFO         |   androidboot.vbmeta.hash_alg=sha256
+2026-12-28T02:41:11.6678242Z INFO         |   androidboot.vbmeta.size=6720
+2026-12-28T02:41:11.6678791Z INFO         |   androidboot.veritymode=enforcing
+2026-12-28T02:41:11.6796088Z WARNING: cannnot unmap ptr 0x7f8657201000 as it is in the protected range from 0x7f85b7200000 to 0x7f8657400000
+2026-12-28T02:41:11.6992008Z INFO         | Monitoring duration of emulator setup.
+2026-12-28T02:41:12.6938368Z INFO         | Successfully initialized netsim WiFi
+2026-12-28T02:41:12.6939519Z INFO         | Activated packet streamer for bluetooth emulation
+2026-12-28T02:41:12.6970089Z INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+2026-12-28T02:41:12.6970579Z INFO         | setDisplayActiveConfig: id:0, 1080x2400
+2026-12-28T02:41:12.6971364Z INFO         | emulatorSetupEnvironment: Environment scene is not required
+2026-12-28T02:41:12.7037764Z USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+2026-12-28T02:41:12.7039028Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+2026-12-28T02:41:12.8170430Z WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+2026-12-28T02:41:21.1965601Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T02:41:21.2024162Z * daemon not running; starting now at tcp:5037
+2026-12-28T02:41:21.2490812Z * daemon started successfully
+2026-12-28T02:41:21.2499928Z adb: device offline
+2026-12-28T02:41:21.2506329Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-12-28T02:41:23.2531288Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T02:41:23.2571668Z adb: device offline
+2026-12-28T02:41:23.2574216Z The process '/usr/local/lib/android/sdk/platform-tools/adb' failed with exit code 1
+2026-12-28T02:41:25.2611549Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T02:41:25.2795650Z 
+2026-12-28T02:41:27.2870010Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T02:41:27.3055515Z 
+2026-12-28T02:41:29.3087688Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T02:41:29.3659217Z 
+2026-12-28T02:41:31.3728466Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T02:41:31.3934011Z 
+2026-12-28T02:41:33.3998641Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T02:41:33.4185760Z 
+2026-12-28T02:41:35.4295341Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T02:41:35.4737203Z 
+2026-12-28T02:41:35.8320500Z INFO         | Boot completed in 24612 ms
+2026-12-28T02:41:35.8337771Z INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+2026-12-28T02:41:37.4778111Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell getprop sys.boot_completed
+2026-12-28T02:41:37.5384887Z 1
+2026-12-28T02:41:37.5408305Z Emulator booted.
+2026-12-28T02:41:37.5438332Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell input keyevent 82
+2026-12-28T02:41:39.7337326Z Disabling animations.
+2026-12-28T02:41:39.7338763Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global window_animation_scale 0.0
+2026-12-28T02:41:39.8945376Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global transition_animation_scale 0.0
+2026-12-28T02:41:40.4198243Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 shell settings put global animator_duration_scale 0.0
+2026-12-28T02:41:40.5699454Z ##[endgroup]
+2026-12-28T02:41:40.5727358Z [command]/usr/bin/sh -c node scripts/android-smoke.cjs
+2026-12-28T02:41:41.6128342Z Performing Streamed Install
+2026-12-28T02:41:41.6129263Z Success
+2026-12-28T02:41:41.8941772Z ERROR        | Failed to find ColorBuffer: 64
+2026-12-28T02:41:41.9037403Z ERROR        | Failed to bind to texture: invalid color buffer.
+2026-12-28T02:41:44.9502231Z PASS native Android platform and durable storage
+2026-12-28T02:41:45.0118291Z PASS fresh install has no demonstration records
+2026-12-28T02:41:46.2761066Z PASS empty amount rejected
+2026-12-28T02:41:47.5081123Z PASS expense and integer cents
+2026-12-28T02:41:48.7363504Z PASS income summary
+2026-12-28T02:41:48.7392553Z PASS statistics from saved records
+2026-12-28T02:41:50.0426370Z PASS edit preserves record count
+2026-12-28T02:41:50.3198811Z PASS delete cancellation
+2026-12-28T02:41:50.3775749Z PASS delete updates total
+2026-12-28T02:41:52.1268769Z PASS force-stop and relaunch preserve data
+2026-12-28T02:41:52.1327619Z PASS no horizontal overflow
+2026-12-28T02:41:53.4058997Z Android APK smoke test passed
+2026-12-28T02:41:53.4731160Z ##[group]Terminate Emulator
+2026-12-28T02:41:53.4742811Z [command]/usr/local/lib/android/sdk/platform-tools/adb -s emulator-5554 emu kill
+2026-12-28T02:41:53.4769675Z OK: killing emulator, bye bye
+2026-12-28T02:41:53.4773875Z OK
+2026-12-28T02:41:53.4774620Z ##[endgroup]
+2026-12-28T02:41:53.4775654Z INFO         | Wait for emulator (pid 2769) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+2026-12-28T02:41:53.4776498Z 
+2026-12-28T02:41:53.4938187Z USER_INFO    | Snapshots have been disabled by the user, save request is ignored.
+2026-12-28T02:41:53.4940006Z INFO         | Saving snapshot 'default_boot' took 0 ms
+2026-12-28T02:41:53.7083474Z WARNING      | Emulator client has not yet been configured.. Call configure me first!
+2026-12-28T02:41:53.7182521Z INFO         | removeAll
+2026-12-28T02:41:53.7662361Z WARNING      | Netsim Wifi dns:///localhost:38195 is gone due to Stream removed (CANCELLED)
+2026-12-28T02:41:54.7809395Z ##[group]Run actions/upload-artifact@v4
+2026-12-28T02:41:54.7809701Z with:
+2026-12-28T02:41:54.7809980Z   name: android-smoke-evidence
+2026-12-28T02:41:54.7810257Z   path: artifacts/android-smoke/
+2026-12-28T02:41:54.7810533Z   retention-days: 30
+2026-12-28T02:41:54.7810800Z   if-no-files-found: warn
+2026-12-28T02:41:54.7811084Z   compression-level: 6
+2026-12-28T02:41:54.7811336Z   overwrite: false
+2026-12-28T02:41:54.7811593Z   include-hidden-files: false
+2026-12-28T02:41:54.7811883Z env:
+2026-12-28T02:41:54.7812318Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T02:41:54.7812762Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T02:41:54.7813172Z   ANDROID_AVD_HOME: /home/runner/.android/avd
+2026-12-28T02:41:54.7813471Z ##[endgroup]
+2026-12-28T02:41:54.9023343Z (node:3158) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T02:41:54.9024167Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T02:41:54.9097963Z With the provided path, there will be 7 files uploaded
+2026-12-28T02:41:54.9098936Z Artifact name is valid!
+2026-12-28T02:41:54.9099478Z Root directory input is valid!
+2026-12-28T02:41:55.1011753Z Beginning upload of artifact content to blob storage
+2026-12-28T02:41:55.1373953Z (node:3158) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T02:41:55.2259779Z Uploaded bytes 422606
+2026-12-28T02:41:55.2468833Z Finished uploading artifact content to blob storage!
+2026-12-28T02:41:55.2469740Z SHA256 digest of uploaded artifact zip is dc0be940be58d3b04ab4cd0aad33cf5307b6c0b541566ebb742254c62d15cdb4
+2026-12-28T02:41:55.2470532Z Finalizing artifact upload
+2026-12-28T02:41:55.5516100Z Artifact android-smoke-evidence.zip successfully finalized. Artifact ID 18014994821
+2026-12-28T02:41:55.5517372Z Artifact android-smoke-evidence has been successfully uploaded! Final size is 422606 bytes. Artifact ID is 18014994821
+2026-12-28T02:41:55.5521907Z Artifact download URL: https://github.com/yyex-1/money/actions/runs/52210955483/artifacts/18014994821
+2026-12-28T02:41:55.5666283Z Post job cleanup.
+2026-12-28T02:41:55.6662606Z (node:3172) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T02:41:55.6663394Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T02:41:55.6767408Z Post job cleanup.
+2026-12-28T02:41:55.7723163Z (node:3180) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T02:41:55.7724354Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T02:41:55.7882668Z Post job cleanup.
+2026-12-28T02:41:55.8568947Z [command]/usr/bin/git version
+2026-12-28T02:41:55.8598948Z git version 2.56.1
+2026-12-28T02:41:55.8623978Z Temporarily overriding HOME='/home/runner/work/_temp/d2ce957c-c186-455b-b2d6-5d8b29f35de7' before making global git config changes
+2026-12-28T02:41:55.8625106Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T02:41:55.8628446Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/money/money
+2026-12-28T02:41:55.8656425Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T02:41:55.8681643Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T02:41:55.8891617Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T02:41:55.8908628Z http.https://github.com/.extraheader
+2026-12-28T02:41:55.8916581Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T02:41:55.8945187Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T02:41:55.9135968Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T02:41:55.9157180Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T02:41:55.9461378Z Cleaning up orphan processes
+2026-12-28T02:41:55.9743511Z Terminate orphan process: pid (2932) (adb)
+2026-12-28T02:41:55.9790311Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/download-artifact@v4, actions/setup-java@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

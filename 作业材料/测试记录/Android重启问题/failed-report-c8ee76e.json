@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-27T14:53:45.481Z",
+  "platform": "Android emulator API 35 x86_64",
+  "checks": [
+    {
+      "name": "native Android platform",
+      "passed": true
+    },
+    {
+      "name": "fresh install has no demonstration records",
+      "passed": true
+    },
+    {
+      "name": "empty amount rejected",
+      "passed": true
+    },
+    {
+      "name": "expense and integer cents",
+      "passed": true
+    },
+    {
+      "name": "income summary",
+      "passed": true
+    },
+    {
+      "name": "statistics from saved records",
+      "passed": true
+    },
+    {
+      "name": "Android back key returns to home",
+      "passed": true
+    },
+    {
+      "name": "edit preserves record count",
+      "passed": true
+    },
+    {
+      "name": "delete cancellation",
+      "passed": true
+    },
+    {
+      "name": "delete updates total",
+      "passed": true
+    }
+  ],
+  "errors": [
+    {
+      "message": "force-stop and relaunch preserve data"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+﻿
+> jianji-ledger@0.1.0 test
+> node --check mobile-web/app.js && node --check scripts/android-smoke.cjs && node --test tests/mobile-core.test.cjs
+
+✔ original stores: create -> reload storage -> edit -> delete (3.7492ms)
+✔ integer cents and original monthly summary preserve negative balance (0.7563ms)
+✔ zero, excessive amount and impossible date do not write records (0.5206ms)
+✔ storage quota failure is returned, never reported as successful save (0.4512ms)
+✔ malformed existing JSON is reported and is not overwritten by record writes (1.1969ms)
+✔ income and expense use separate original category lists; month shift crosses years (0.7947ms)
+✔ native storage is used across fresh contexts without browser storage (0.8114ms)
+✔ native disk commit failure is returned as a failed save (0.5185ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 64.7176

@@ -1,0 +1,530 @@
+﻿2026-12-27T14:40:18.9822826Z Current runner version: '2.338.2'
+2026-12-27T14:40:18.9852986Z ##[group]Runner Image Provisioner
+2026-12-27T14:40:18.9853822Z Hosted Compute Agent
+2026-12-27T14:40:18.9854579Z Version: 20261207.648
+2026-12-27T14:40:18.9855239Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-27T14:40:18.9856012Z Build Date: 2026-12-07T12:11:09Z
+2026-12-27T14:40:18.9856720Z Worker ID: {7add72f5-0cc3-4b8e-abaa-8b27bf16c704}
+2026-12-27T14:40:18.9857428Z Region: northcentralus
+2026-12-27T14:40:18.9858070Z Cloud: Azure
+2026-12-27T14:40:18.9858636Z ##[endgroup]
+2026-12-27T14:40:18.9860142Z ##[group]Operating System
+2026-12-27T14:40:18.9860810Z Ubuntu
+2026-12-27T14:40:18.9861333Z 26.04.1
+2026-12-27T14:40:18.9862279Z LTS
+2026-12-27T14:40:18.9862887Z ##[endgroup]
+2026-12-27T14:40:18.9863507Z ##[group]Runner Image
+2026-12-27T14:40:18.9864135Z Image: ubuntu-26.04
+2026-12-27T14:40:18.9864744Z Version: 20261214.36.1
+2026-12-27T14:40:18.9866656Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-27T14:40:18.9869230Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-27T14:40:18.9870902Z ##[endgroup]
+2026-12-27T14:40:18.9873000Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T14:40:18.9876027Z Contents: read
+2026-12-27T14:40:18.9876989Z Metadata: read
+2026-12-27T14:40:18.9878058Z ##[endgroup]
+2026-12-27T14:40:18.9881491Z Secret source: Actions
+2026-12-27T14:40:18.9883497Z Cache mode: write
+2026-12-27T14:40:18.9885041Z Prepare workflow directory
+2026-12-27T14:40:19.0390512Z Prepare all required actions
+2026-12-27T14:40:19.0497577Z Getting action download info
+2026-12-27T14:40:19.3770272Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-27T14:40:19.5289027Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-27T14:40:19.5989101Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-27T14:40:19.9660475Z Download action repository 'android-actions/setup-android@v3' (SHA:9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407)
+2026-12-27T14:40:20.1930244Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-27T14:40:20.4218155Z Complete job name: apk
+2026-12-27T14:40:20.5316352Z ##[group]Run actions/checkout@v4
+2026-12-27T14:40:20.5318008Z with:
+2026-12-27T14:40:20.5319062Z   repository: yyex-1/money
+2026-12-27T14:40:20.5328776Z   token: ***
+2026-12-27T14:40:20.5329822Z   ssh-strict: true
+2026-12-27T14:40:20.5330805Z   ssh-user: git
+2026-12-27T14:40:20.5331773Z   persist-credentials: true
+2026-12-27T14:40:20.5333239Z   clean: true
+2026-12-27T14:40:20.5334260Z   sparse-checkout-cone-mode: true
+2026-12-27T14:40:20.5335493Z   fetch-depth: 1
+2026-12-27T14:40:20.5336442Z   fetch-tags: false
+2026-12-27T14:40:20.5337403Z   show-progress: true
+2026-12-27T14:40:20.5338441Z   lfs: false
+2026-12-27T14:40:20.5339391Z   submodules: false
+2026-12-27T14:40:20.5340446Z   set-safe-directory: true
+2026-12-27T14:40:20.5341577Z   allow-unsafe-pr-checkout: false
+2026-12-27T14:40:20.5343210Z ##[endgroup]
+2026-12-27T14:40:20.6430322Z Syncing repository: yyex-1/money
+2026-12-27T14:40:20.6435662Z ##[group]Getting Git version info
+2026-12-27T14:40:20.6438550Z Working directory is '/home/runner/work/money/money'
+2026-12-27T14:40:20.6442535Z [command]/usr/bin/git version
+2026-12-27T14:40:20.6444988Z git version 2.56.1
+2026-12-27T14:40:20.6468840Z ##[endgroup]
+2026-12-27T14:40:20.6487028Z Temporarily overriding HOME='/home/runner/work/_temp/06040801-c3d3-40ef-9d22-706c7b28444c' before making global git config changes
+2026-12-27T14:40:20.6492832Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T14:40:20.6496849Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/money/money
+2026-12-27T14:40:20.6578436Z Deleting the contents of '/home/runner/work/money/money'
+2026-12-27T14:40:20.6583194Z ##[group]Initializing the repository
+2026-12-27T14:40:20.6588968Z [command]/usr/bin/git init /home/runner/work/money/money
+2026-12-27T14:40:20.6754954Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-27T14:40:20.6759261Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-27T14:40:20.6763397Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-27T14:40:20.6766567Z hint: call:
+2026-12-27T14:40:20.6768628Z hint:
+2026-12-27T14:40:20.6770959Z hint: 	git config --global init.defaultBranch <name>
+2026-12-27T14:40:20.6773747Z hint:
+2026-12-27T14:40:20.6776144Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-27T14:40:20.6780041Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-27T14:40:20.6783331Z hint:
+2026-12-27T14:40:20.6785330Z hint: 	git branch -m <name>
+2026-12-27T14:40:20.6787393Z hint:
+2026-12-27T14:40:20.6790087Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-27T14:40:20.6877181Z Initialized empty Git repository in /home/runner/work/money/money/.git/
+2026-12-27T14:40:20.6887889Z [command]/usr/bin/git remote add origin https://github.com/yyex-1/money
+2026-12-27T14:40:20.6893796Z ##[endgroup]
+2026-12-27T14:40:20.6896381Z ##[group]Disabling automatic garbage collection
+2026-12-27T14:40:20.6898666Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-27T14:40:20.6917553Z ##[endgroup]
+2026-12-27T14:40:20.6920126Z ##[group]Setting up auth
+2026-12-27T14:40:20.6926179Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T14:40:20.6982696Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T14:40:20.7548468Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T14:40:20.7586253Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T14:40:20.7866392Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T14:40:20.7906907Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T14:40:20.8186268Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-27T14:40:20.8227860Z ##[endgroup]
+2026-12-27T14:40:20.8236766Z ##[group]Fetching the repository
+2026-12-27T14:40:20.8239736Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a56c1dcbd0a756c5784cc3a90e6808d26c41d3b6:refs/remotes/origin/main
+2026-12-27T14:40:21.1511187Z From https://github.com/yyex-1/money
+2026-12-27T14:40:21.1513582Z  * [new ref]         a56c1dcbd0a756c5784cc3a90e6808d26c41d3b6 -> origin/main
+2026-12-27T14:40:21.1518735Z ##[endgroup]
+2026-12-27T14:40:21.1520816Z ##[group]Determining the checkout info
+2026-12-27T14:40:21.1523161Z ##[endgroup]
+2026-12-27T14:40:21.1524919Z [command]/usr/bin/git sparse-checkout disable
+2026-12-27T14:40:21.1589559Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-27T14:40:21.1623788Z ##[group]Checking out the ref
+2026-12-27T14:40:21.1627560Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-27T14:40:21.1846844Z Switched to a new branch 'main'
+2026-12-27T14:40:21.1852321Z branch 'main' set up to track 'origin/main'.
+2026-12-27T14:40:21.1861094Z ##[endgroup]
+2026-12-27T14:40:21.1913854Z [command]/usr/bin/git log -1 --format=%H
+2026-12-27T14:40:21.1940990Z a56c1dcbd0a756c5784cc3a90e6808d26c41d3b6
+2026-12-27T14:40:21.2307570Z ##[group]Run actions/setup-node@v4
+2026-12-27T14:40:21.2308638Z with:
+2026-12-27T14:40:21.2309633Z   node-version: 24
+2026-12-27T14:40:21.2310460Z   cache: npm
+2026-12-27T14:40:21.2311269Z   always-auth: false
+2026-12-27T14:40:21.2312480Z   check-latest: false
+2026-12-27T14:40:21.2321318Z   token: ***
+2026-12-27T14:40:21.2322227Z ##[endgroup]
+2026-12-27T14:40:21.3883301Z Found in cache @ /opt/hostedtoolcache/node/24.24.0/x64
+2026-12-27T14:40:21.3888004Z (node:2431) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T14:40:21.3893116Z ##[group]Environment details
+2026-12-27T14:40:21.3895964Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T14:40:21.8730682Z node: v24.24.0
+2026-12-27T14:40:21.8731686Z npm: 11.21.3
+2026-12-27T14:40:21.8732878Z yarn: 1.22.22
+2026-12-27T14:40:21.8734461Z ##[endgroup]
+2026-12-27T14:40:21.8778713Z [command]/opt/hostedtoolcache/node/24.24.0/x64/bin/npm config get cache
+2026-12-27T14:40:21.9979831Z /home/runner/.npm
+2026-12-27T14:40:22.1286976Z npm cache is not found
+2026-12-27T14:40:22.1518662Z ##[group]Run actions/setup-java@v4
+2026-12-27T14:40:22.1519114Z with:
+2026-12-27T14:40:22.1519457Z   distribution: temurin
+2026-12-27T14:40:22.1519805Z   java-version: 21
+2026-12-27T14:40:22.1520145Z   java-package: jdk
+2026-12-27T14:40:22.1520486Z   check-latest: false
+2026-12-27T14:40:22.1520824Z   server-id: github
+2026-12-27T14:40:22.1521165Z   server-username: GITHUB_ACTOR
+2026-12-27T14:40:22.1521558Z   server-password: GITHUB_TOKEN
+2026-12-27T14:40:22.1522209Z   overwrite-settings: true
+2026-12-27T14:40:22.1522585Z   job-status: success
+2026-12-27T14:40:22.1525430Z   token: ***
+2026-12-27T14:40:22.1525769Z ##[endgroup]
+2026-12-27T14:40:22.3271711Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-27T14:40:22.3284054Z ##[group]Installed distributions
+2026-12-27T14:40:22.3402902Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-27T14:40:22.3403636Z Setting Java 21.0.13+2 as the default
+2026-12-27T14:40:22.3409297Z (node:2474) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T14:40:22.3410552Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T14:40:22.3412384Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-27T14:40:22.3493323Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-27T14:40:22.3493981Z 
+2026-12-27T14:40:22.3494360Z Java configuration:
+2026-12-27T14:40:22.3495117Z   Distribution: temurin
+2026-12-27T14:40:22.3495864Z   Version: 21.0.13+2
+2026-12-27T14:40:22.3496862Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:40:22.3497602Z 
+2026-12-27T14:40:22.3498390Z ##[endgroup]
+2026-12-27T14:40:22.3502382Z Creating settings.xml with server-id: github
+2026-12-27T14:40:22.3549480Z Writing to /home/runner/.m2/settings.xml
+2026-12-27T14:40:22.3757377Z ##[group]Run android-actions/setup-android@v3
+2026-12-27T14:40:22.3758085Z with:
+2026-12-27T14:40:22.3758596Z   packages: platform-tools
+2026-12-27T14:40:22.3759210Z   log-accepted-android-sdk-licenses: false
+2026-12-27T14:40:22.3759897Z   cmdline-tools-version: 12266719
+2026-12-27T14:40:22.3760520Z   accept-android-sdk-licenses: true
+2026-12-27T14:40:22.3761103Z env:
+2026-12-27T14:40:22.3761765Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:40:22.3762980Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:40:22.3763807Z ##[endgroup]
+2026-12-27T14:40:22.4632628Z Found preinstalled sdkmanager in /usr/local/lib/android/sdk/cmdline-tools/latest with following source.properties:
+2026-12-27T14:40:22.4634570Z Pkg.Revision=20.0
+2026-12-27T14:40:22.4635383Z Pkg.Path=cmdline-tools;20.0
+2026-12-27T14:40:22.4636334Z Pkg.Desc=Android SDK Command-line Tools
+2026-12-27T14:40:22.4636902Z 
+2026-12-27T14:40:22.4637456Z Wrong version in preinstalled sdkmanager
+2026-12-27T14:40:22.4639244Z Downloading commandline tools from https://dl.google.com/android/repository/commandlinetools-linux-12266719_latest.zip
+2026-12-27T14:40:23.4977272Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/fb6bdb73-21bf-4653-93eb-e48bee40801f
+2026-12-27T14:40:24.3313905Z Accepting Android SDK licenses
+2026-12-27T14:40:31.0861635Z [command]/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager platform-tools
+2026-12-27T14:40:31.8978986Z Loading package information...                                                  
+2026-12-27T14:40:32.0184200Z Loading local repository...                                                     
+2026-12-27T14:40:32.0212875Z [                                       ] 3% Loading local repository...        
+2026-12-27T14:40:32.0213909Z [                                       ] 3% Fetch remote repository...         
+2026-12-27T14:40:32.3057207Z [=                                      ] 3% Fetch remote repository...         
+2026-12-27T14:40:32.4266861Z [=                                      ] 4% Fetch remote repository...         
+2026-12-27T14:40:32.4590660Z [=                                      ] 5% Fetch remote repository...         
+2026-12-27T14:40:32.5163500Z [==                                     ] 5% Fetch remote repository...         
+2026-12-27T14:40:32.5816561Z [==                                     ] 6% Fetch remote repository...         
+2026-12-27T14:40:32.6620512Z [==                                     ] 7% Fetch remote repository...         
+2026-12-27T14:40:32.6653095Z [==                                     ] 7% Computing updates...               
+2026-12-27T14:40:32.6785080Z [===                                    ] 8% Computing updates...               
+2026-12-27T14:40:32.6911964Z [===                                    ] 10% Computing updates...              
+2026-12-27T14:40:32.6913433Z [=======================================] 100% Computing updates...             
+2026-12-27T14:40:32.6917887Z 
+2026-12-27T14:40:32.7434062Z ##[group]Run npm ci
+2026-12-27T14:40:32.7434406Z [36;1mnpm ci[0m
+2026-12-27T14:40:32.7434659Z [36;1mnpm run build[0m
+2026-12-27T14:40:32.7434898Z [36;1mnpm test[0m
+2026-12-27T14:40:32.7435125Z [36;1mnpx cap sync android[0m
+2026-12-27T14:40:32.7483196Z shell: /usr/bin/bash -e {0}
+2026-12-27T14:40:32.7483486Z env:
+2026-12-27T14:40:32.7483818Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:40:32.7484347Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:40:32.7484779Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-27T14:40:32.7485083Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-27T14:40:32.7485398Z ##[endgroup]
+2026-12-27T14:40:34.4896110Z 
+2026-12-27T14:40:34.4896994Z added 93 packages, and audited 94 packages in 2s
+2026-12-27T14:40:34.4897618Z 
+2026-12-27T14:40:34.4909156Z 11 packages are looking for funding
+2026-12-27T14:40:34.4933096Z   run `npm fund` for details
+2026-12-27T14:40:34.4939504Z 
+2026-12-27T14:40:34.4940014Z found 0 vulnerabilities
+2026-12-27T14:40:34.6575211Z 
+2026-12-27T14:40:34.6576354Z > jianji-ledger@0.1.0 build
+2026-12-27T14:40:34.6577529Z > node scripts/build-web.cjs
+2026-12-27T14:40:34.6578124Z 
+2026-12-27T14:40:34.6948307Z Built 8 original modules and mobile UI into dist/
+2026-12-27T14:40:34.8115266Z 
+2026-12-27T14:40:34.8116154Z > jianji-ledger@0.1.0 test
+2026-12-27T14:40:34.8116746Z > node --test tests/mobile-core.test.cjs
+2026-12-27T14:40:34.8117008Z 
+2026-12-27T14:40:34.9086836Z ✔ original stores: create -> reload storage -> edit -> delete (6.765763ms)
+2026-12-27T14:40:34.9088891Z ✔ integer cents and original monthly summary preserve negative balance (1.433132ms)
+2026-12-27T14:40:34.9091348Z ✔ zero, excessive amount and impossible date do not write records (1.174588ms)
+2026-12-27T14:40:34.9093359Z ✔ storage quota failure is returned, never reported as successful save (0.992888ms)
+2026-12-27T14:40:34.9095261Z ✔ malformed existing JSON is reported and is not overwritten by record writes (1.059914ms)
+2026-12-27T14:40:34.9097204Z ✔ income and expense use separate original category lists; month shift crosses years (1.330771ms)
+2026-12-27T14:40:34.9204880Z ℹ tests 6
+2026-12-27T14:40:34.9205423Z ℹ suites 0
+2026-12-27T14:40:34.9205904Z ℹ pass 6
+2026-12-27T14:40:34.9206307Z ℹ fail 0
+2026-12-27T14:40:34.9206720Z ℹ cancelled 0
+2026-12-27T14:40:34.9207182Z ℹ skipped 0
+2026-12-27T14:40:34.9207606Z ℹ todo 0
+2026-12-27T14:40:34.9208147Z ℹ duration_ms 74.182431
+2026-12-27T14:40:35.4048309Z ✔ Copying web assets from dist to android/app/src/main/assets/public in 3.90ms
+2026-12-27T14:40:35.4056613Z ✔ Creating capacitor.config.json in android/app/src/main/assets in 549.03μs
+2026-12-27T14:40:35.4081154Z ✔ copy android in 9.98ms
+2026-12-27T14:40:35.4110420Z ✔ Updating Android plugins in 552.01μs
+2026-12-27T14:40:35.4128731Z [info] Found 1 Capacitor plugin for android:
+2026-12-27T14:40:35.4129407Z        @capacitor/app@8.0.1
+2026-12-27T14:40:35.4324776Z ✔ update android in 23.07ms
+2026-12-27T14:40:35.4335923Z [info] Sync finished in 0.045s
+2026-12-27T14:40:35.4671286Z ##[group]Run sdkmanager "platforms;android-36" "build-tools;36.0.0"
+2026-12-27T14:40:35.4672135Z [36;1msdkmanager "platforms;android-36" "build-tools;36.0.0"[0m
+2026-12-27T14:40:35.4709443Z shell: /usr/bin/bash -e {0}
+2026-12-27T14:40:35.4709705Z env:
+2026-12-27T14:40:35.4710011Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:40:35.4710517Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:40:35.4710932Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-27T14:40:35.4711244Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-27T14:40:35.4711529Z ##[endgroup]
+2026-12-27T14:40:36.3114956Z Loading package information...                                                  
+2026-12-27T14:40:36.4313746Z Loading local repository...                                                     
+2026-12-27T14:40:36.4315055Z [                                       ] 3% Loading local repository...        
+2026-12-27T14:40:36.4343023Z [                                       ] 3% Fetch remote repository...         
+2026-12-27T14:40:36.7854644Z [=                                      ] 3% Fetch remote repository...         
+2026-12-27T14:40:36.9503010Z [=                                      ] 4% Fetch remote repository...         
+2026-12-27T14:40:37.0099314Z [=                                      ] 5% Fetch remote repository...         
+2026-12-27T14:40:37.0699708Z [==                                     ] 5% Fetch remote repository...         
+2026-12-27T14:40:37.1624769Z [==                                     ] 6% Fetch remote repository...         
+2026-12-27T14:40:37.2633593Z [==                                     ] 7% Fetch remote repository...         
+2026-12-27T14:40:37.2635087Z [==                                     ] 7% Computing updates...               
+2026-12-27T14:40:37.2766925Z [===                                    ] 8% Computing updates...               
+2026-12-27T14:40:37.2820768Z [===                                    ] 10% Computing updates...              
+2026-12-27T14:40:37.2822458Z [=======================================] 100% Computing updates...             
+2026-12-27T14:40:37.2832486Z 
+2026-12-27T14:40:37.3173547Z ##[group]Run chmod +x gradlew
+2026-12-27T14:40:37.3173889Z [36;1mchmod +x gradlew[0m
+2026-12-27T14:40:37.3174194Z [36;1m./gradlew assembleDebug --no-daemon --stacktrace[0m
+2026-12-27T14:40:37.3211183Z shell: /usr/bin/bash -e {0}
+2026-12-27T14:40:37.3211447Z env:
+2026-12-27T14:40:37.3211764Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:40:37.3212506Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:40:37.3212928Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-27T14:40:37.3213232Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-27T14:40:37.3213518Z ##[endgroup]
+2026-12-27T14:40:37.4547878Z Downloading https://services.gradle.org/distributions/gradle-8.14.3-all.zip
+2026-12-27T14:40:38.9866088Z .....................10%.....................20%......................30%.....................40%......................50%.....................60%.....................70%......................80%.....................90%......................100%
+2026-12-27T14:40:42.3997154Z 
+2026-12-27T14:40:42.4003180Z Welcome to Gradle 8.14.3!
+2026-12-27T14:40:42.4005364Z 
+2026-12-27T14:40:42.4005809Z Here are the highlights of this release:
+2026-12-27T14:40:42.4006326Z  - Java 24 support
+2026-12-27T14:40:42.4006699Z  - GraalVM Native Image toolchain selection
+2026-12-27T14:40:42.4007082Z  - Enhancements to test reporting
+2026-12-27T14:40:42.4007431Z  - Build Authoring improvements
+2026-12-27T14:40:42.4007608Z 
+2026-12-27T14:40:42.4007964Z For more details see https://docs.gradle.org/8.14.3/release-notes.html
+2026-12-27T14:40:42.4008266Z 
+2026-12-27T14:40:42.4982832Z To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+2026-12-27T14:40:43.9978585Z Daemon will be stopped at the end of the build 
+2026-12-27T14:41:07.5987162Z 
+2026-12-27T14:41:07.6014475Z > Configure project :app
+2026-12-27T14:41:07.6016334Z WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+2026-12-27T14:41:09.6976582Z 
+2026-12-27T14:41:09.6980360Z > Configure project :capacitor-cordova-android-plugins
+2026-12-27T14:41:09.6982323Z WARNING: Using flatDir should be avoided because it doesn't support any meta-data formats.
+2026-12-27T14:41:10.8984740Z 
+2026-12-27T14:41:10.8993388Z > Task :app:preBuild UP-TO-DATE
+2026-12-27T14:41:10.8994291Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-27T14:41:10.8995336Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+2026-12-27T14:41:11.1003008Z > Task :capacitor-android:preBuild UP-TO-DATE
+2026-12-27T14:41:11.1033550Z > Task :capacitor-android:preDebugBuild UP-TO-DATE
+2026-12-27T14:41:11.1042577Z > Task :capacitor-app:preBuild UP-TO-DATE
+2026-12-27T14:41:11.1072772Z > Task :capacitor-app:preDebugBuild UP-TO-DATE
+2026-12-27T14:41:11.1104856Z > Task :capacitor-cordova-android-plugins:preBuild UP-TO-DATE
+2026-12-27T14:41:11.1132998Z > Task :capacitor-cordova-android-plugins:preDebugBuild UP-TO-DATE
+2026-12-27T14:41:11.1134049Z > Task :capacitor-android:writeDebugAarMetadata
+2026-12-27T14:41:11.1157856Z > Task :capacitor-app:writeDebugAarMetadata
+2026-12-27T14:41:11.1182786Z > Task :app:javaPreCompileDebug
+2026-12-27T14:41:11.1997091Z > Task :capacitor-cordova-android-plugins:writeDebugAarMetadata
+2026-12-27T14:41:11.2004139Z > Task :capacitor-android:processDebugNavigationResources
+2026-12-27T14:41:14.3983496Z > Task :capacitor-app:processDebugNavigationResources
+2026-12-27T14:41:14.3984018Z > Task :app:checkDebugAarMetadata
+2026-12-27T14:41:14.3984619Z > Task :capacitor-cordova-android-plugins:processDebugNavigationResources
+2026-12-27T14:41:14.3985178Z > Task :app:processDebugNavigationResources
+2026-12-27T14:41:14.6979589Z > Task :app:generateDebugResValues
+2026-12-27T14:41:14.6980831Z > Task :app:compileDebugNavigationResources
+2026-12-27T14:41:14.6982544Z > Task :capacitor-android:generateDebugResValues
+2026-12-27T14:41:14.6983708Z > Task :capacitor-android:generateDebugResources
+2026-12-27T14:41:14.7981737Z > Task :capacitor-android:packageDebugResources
+2026-12-27T14:41:14.8012957Z > Task :capacitor-app:generateDebugResValues
+2026-12-27T14:41:14.8036091Z > Task :capacitor-app:generateDebugResources
+2026-12-27T14:41:14.8037268Z > Task :capacitor-app:packageDebugResources
+2026-12-27T14:41:14.8038585Z > Task :capacitor-cordova-android-plugins:generateDebugResValues
+2026-12-27T14:41:14.8039816Z > Task :capacitor-cordova-android-plugins:generateDebugResources
+2026-12-27T14:41:14.8041066Z > Task :capacitor-cordova-android-plugins:packageDebugResources
+2026-12-27T14:41:14.8042268Z > Task :app:mapDebugSourceSetPaths
+2026-12-27T14:41:14.8043310Z > Task :app:generateDebugResources
+2026-12-27T14:41:15.5034843Z > Task :app:packageDebugResources
+2026-12-27T14:41:16.0976860Z > Task :app:mergeDebugResources
+2026-12-27T14:41:16.6058871Z > Task :app:createDebugCompatibleScreenManifests
+2026-12-27T14:41:16.6059836Z > Task :app:extractDeepLinksDebug
+2026-12-27T14:41:16.6060694Z > Task :capacitor-android:extractDeepLinksDebug
+2026-12-27T14:41:16.6997765Z > Task :capacitor-app:extractDeepLinksDebug
+2026-12-27T14:41:16.7003380Z > Task :capacitor-cordova-android-plugins:extractDeepLinksDebug
+2026-12-27T14:41:16.7979628Z > Task :app:parseDebugLocalResources
+2026-12-27T14:41:16.7980847Z > Task :capacitor-cordova-android-plugins:processDebugManifest
+2026-12-27T14:41:16.8023107Z > Task :capacitor-android:processDebugManifest
+2026-12-27T14:41:16.8024694Z > Task :capacitor-app:processDebugManifest
+2026-12-27T14:41:16.8054540Z > Task :capacitor-android:compileDebugLibraryResources
+2026-12-27T14:41:17.0023355Z > Task :app:processDebugMainManifest
+2026-12-27T14:41:17.4039303Z > Task :app:processDebugManifest
+2026-12-27T14:41:17.4053596Z > Task :capacitor-app:compileDebugLibraryResources
+2026-12-27T14:41:17.4060507Z > Task :capacitor-android:parseDebugLocalResources
+2026-12-27T14:41:17.4062191Z > Task :capacitor-cordova-android-plugins:compileDebugLibraryResources
+2026-12-27T14:41:17.4063696Z > Task :app:processDebugManifestForPackage
+2026-12-27T14:41:17.4065714Z > Task :capacitor-app:parseDebugLocalResources
+2026-12-27T14:41:17.4977480Z > Task :capacitor-android:javaPreCompileDebug
+2026-12-27T14:41:17.4983212Z > Task :capacitor-app:javaPreCompileDebug
+2026-12-27T14:41:17.4984705Z > Task :capacitor-cordova-android-plugins:javaPreCompileDebug
+2026-12-27T14:41:17.4986155Z > Task :capacitor-cordova-android-plugins:parseDebugLocalResources
+2026-12-27T14:41:17.4987298Z > Task :capacitor-app:generateDebugRFile
+2026-12-27T14:41:17.4988267Z > Task :capacitor-android:generateDebugRFile
+2026-12-27T14:41:17.4989129Z > Task :app:mergeDebugShaders
+2026-12-27T14:41:17.4990206Z > Task :capacitor-cordova-android-plugins:generateDebugRFile
+2026-12-27T14:41:23.9976452Z 
+2026-12-27T14:41:24.0023448Z Note: Some input files use unchecked or unsafe operations.
+2026-12-27T14:41:24.0024509Z > Task :capacitor-android:compileDebugJavaWithJavac
+2026-12-27T14:41:24.0059977Z Note: Recompile with -Xlint:unchecked for details.
+2026-12-27T14:41:27.0979124Z 
+2026-12-27T14:41:27.1003473Z > Task :capacitor-cordova-android-plugins:compileDebugJavaWithJavac NO-SOURCE
+2026-12-27T14:41:27.1033361Z > Task :capacitor-cordova-android-plugins:bundleLibCompileToJarDebug
+2026-12-27T14:41:27.1062740Z > Task :app:compileDebugShaders NO-SOURCE
+2026-12-27T14:41:27.1063848Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-12-27T14:41:27.1092825Z > Task :capacitor-android:mergeDebugShaders
+2026-12-27T14:41:27.1122789Z > Task :capacitor-android:compileDebugShaders NO-SOURCE
+2026-12-27T14:41:27.1155986Z > Task :capacitor-android:generateDebugAssets UP-TO-DATE
+2026-12-27T14:41:27.1157173Z > Task :capacitor-android:bundleLibCompileToJarDebug
+2026-12-27T14:41:27.1182645Z > Task :capacitor-android:mergeDebugAssets
+2026-12-27T14:41:27.4981125Z > Task :capacitor-app:compileDebugJavaWithJavac
+2026-12-27T14:41:27.5007381Z > Task :capacitor-app:bundleLibCompileToJarDebug
+2026-12-27T14:41:27.5010852Z > Task :capacitor-app:mergeDebugShaders
+2026-12-27T14:41:27.5023103Z > Task :capacitor-app:compileDebugShaders NO-SOURCE
+2026-12-27T14:41:27.5024180Z > Task :capacitor-app:generateDebugAssets UP-TO-DATE
+2026-12-27T14:41:27.5025132Z > Task :capacitor-app:mergeDebugAssets
+2026-12-27T14:41:27.5026339Z > Task :capacitor-cordova-android-plugins:mergeDebugShaders
+2026-12-27T14:41:27.5027601Z > Task :capacitor-cordova-android-plugins:compileDebugShaders NO-SOURCE
+2026-12-27T14:41:27.5028932Z > Task :capacitor-cordova-android-plugins:generateDebugAssets UP-TO-DATE
+2026-12-27T14:41:27.5030119Z > Task :capacitor-cordova-android-plugins:mergeDebugAssets
+2026-12-27T14:41:27.5031061Z > Task :app:processDebugResources
+2026-12-27T14:41:27.5976411Z > Task :app:mergeDebugAssets
+2026-12-27T14:41:27.7983304Z > Task :app:compileDebugJavaWithJavac
+2026-12-27T14:41:27.8022722Z > Task :capacitor-app:bundleLibRuntimeToJarDebug
+2026-12-27T14:41:27.8039481Z > Task :capacitor-cordova-android-plugins:bundleLibRuntimeToJarDebug
+2026-12-27T14:41:27.8063137Z > Task :app:compressDebugAssets
+2026-12-27T14:41:27.8064418Z > Task :capacitor-android:bundleLibRuntimeToJarDebug
+2026-12-27T14:41:27.8065469Z > Task :app:desugarDebugFileDependencies
+2026-12-27T14:41:28.9984942Z > Task :app:dexBuilderDebug
+2026-12-27T14:41:29.0003123Z > Task :app:processDebugJavaRes NO-SOURCE
+2026-12-27T14:41:29.0033230Z > Task :capacitor-android:processDebugJavaRes
+2026-12-27T14:41:29.0034423Z > Task :capacitor-app:processDebugJavaRes NO-SOURCE
+2026-12-27T14:41:29.0063226Z > Task :capacitor-cordova-android-plugins:processDebugJavaRes NO-SOURCE
+2026-12-27T14:41:30.1993532Z > Task :capacitor-app:bundleLibRuntimeToDirDebug
+2026-12-27T14:41:30.3023535Z > Task :app:checkDebugDuplicateClasses
+2026-12-27T14:41:30.3044881Z > Task :app:mergeDebugJavaResource
+2026-12-27T14:41:50.3977635Z > Task :app:mergeDebugGlobalSynthetics
+2026-12-27T14:41:50.3979187Z > Task :capacitor-cordova-android-plugins:bundleLibRuntimeToDirDebug
+2026-12-27T14:41:50.5013388Z > Task :capacitor-android:bundleLibRuntimeToDirDebug
+2026-12-27T14:41:50.5133169Z > Task :app:mergeDebugJniLibFolders
+2026-12-27T14:41:50.5192459Z > Task :capacitor-android:mergeDebugJniLibFolders
+2026-12-27T14:41:50.5253130Z > Task :capacitor-android:mergeDebugNativeLibs NO-SOURCE
+2026-12-27T14:41:50.5990107Z > Task :app:mergeProjectDexDebug
+2026-12-27T14:41:50.6024616Z > Task :capacitor-android:copyDebugJniLibsProjectOnly
+2026-12-27T14:41:50.6092946Z > Task :capacitor-app:mergeDebugJniLibFolders
+2026-12-27T14:41:50.6142798Z > Task :capacitor-app:mergeDebugNativeLibs NO-SOURCE
+2026-12-27T14:41:50.6181558Z > Task :capacitor-app:copyDebugJniLibsProjectOnly
+2026-12-27T14:41:50.6202884Z > Task :capacitor-cordova-android-plugins:mergeDebugJniLibFolders
+2026-12-27T14:41:50.6204052Z > Task :capacitor-cordova-android-plugins:mergeDebugNativeLibs NO-SOURCE
+2026-12-27T14:41:50.6205208Z > Task :capacitor-cordova-android-plugins:copyDebugJniLibsProjectOnly
+2026-12-27T14:41:53.1013440Z > Task :app:mergeExtDexDebug
+2026-12-27T14:41:53.1022825Z > Task :app:validateSigningDebug
+2026-12-27T14:41:53.1977644Z > Task :app:mergeDebugNativeLibs NO-SOURCE
+2026-12-27T14:41:53.1990277Z > Task :app:mergeLibDexDebug
+2026-12-27T14:41:53.1991303Z > Task :app:stripDebugDebugSymbols NO-SOURCE
+2026-12-27T14:41:53.1992744Z > Task :app:writeDebugAppMetadata
+2026-12-27T14:41:53.2976538Z > Task :app:writeDebugSigningConfigVersions
+2026-12-27T14:41:53.5053496Z > Task :capacitor-android:stripDebugDebugSymbols NO-SOURCE
+2026-12-27T14:41:53.5054458Z > Task :capacitor-android:checkDebugAarMetadata
+2026-12-27T14:41:53.5082879Z > Task :capacitor-android:copyDebugJniLibsProjectAndLocalJars
+2026-12-27T14:41:58.0980231Z > Task :capacitor-android:extractDebugAnnotations
+2026-12-27T14:41:58.0983313Z > Task :capacitor-android:extractDeepLinksForAarDebug
+2026-12-27T14:41:58.0984474Z > Task :capacitor-android:mergeDebugGeneratedProguardFiles
+2026-12-27T14:41:58.0985662Z > Task :capacitor-android:mergeDebugConsumerProguardFiles
+2026-12-27T14:41:58.0986309Z > Task :app:packageDebug
+2026-12-27T14:41:58.0987393Z > Task :app:createDebugApkListingFileRedirect
+2026-12-27T14:41:58.0987971Z > Task :app:assembleDebug
+2026-12-27T14:41:58.0988599Z > Task :capacitor-android:prepareDebugArtProfile
+2026-12-27T14:41:58.0989212Z > Task :capacitor-android:prepareLintJarForPublish
+2026-12-27T14:41:58.1997470Z > Task :capacitor-android:mergeDebugJavaResource
+2026-12-27T14:41:58.2022845Z > Task :capacitor-app:checkDebugAarMetadata
+2026-12-27T14:41:58.2053215Z > Task :capacitor-android:syncDebugLibJars
+2026-12-27T14:41:58.2065899Z > Task :capacitor-android:bundleDebugAar
+2026-12-27T14:41:58.2095983Z > Task :capacitor-android:assembleDebug
+2026-12-27T14:41:58.2112928Z > Task :capacitor-app:stripDebugDebugSymbols NO-SOURCE
+2026-12-27T14:41:58.2143082Z > Task :capacitor-app:copyDebugJniLibsProjectAndLocalJars
+2026-12-27T14:41:58.2977913Z > Task :capacitor-app:extractDebugAnnotations
+2026-12-27T14:41:58.2992891Z > Task :capacitor-app:extractDeepLinksForAarDebug
+2026-12-27T14:41:58.3022847Z > Task :capacitor-app:mergeDebugGeneratedProguardFiles
+2026-12-27T14:41:58.3033019Z > Task :capacitor-app:mergeDebugConsumerProguardFiles
+2026-12-27T14:41:58.3052428Z > Task :capacitor-app:prepareDebugArtProfile
+2026-12-27T14:41:58.3053408Z > Task :capacitor-app:prepareLintJarForPublish
+2026-12-27T14:41:58.3054288Z > Task :capacitor-app:mergeDebugJavaResource
+2026-12-27T14:41:59.1976613Z > Task :capacitor-cordova-android-plugins:checkDebugAarMetadata
+2026-12-27T14:41:59.1979650Z > Task :capacitor-app:syncDebugLibJars
+2026-12-27T14:41:59.1980560Z > Task :capacitor-app:bundleDebugAar
+2026-12-27T14:41:59.1981431Z > Task :capacitor-app:assembleDebug
+2026-12-27T14:41:59.1982880Z > Task :capacitor-cordova-android-plugins:stripDebugDebugSymbols NO-SOURCE
+2026-12-27T14:41:59.1984370Z > Task :capacitor-cordova-android-plugins:copyDebugJniLibsProjectAndLocalJars
+2026-12-27T14:41:59.4993643Z > Task :capacitor-cordova-android-plugins:extractDebugAnnotations
+2026-12-27T14:41:59.4998552Z > Task :capacitor-cordova-android-plugins:extractDeepLinksForAarDebug
+2026-12-27T14:41:59.5000240Z > Task :capacitor-cordova-android-plugins:mergeDebugGeneratedProguardFiles
+2026-12-27T14:41:59.5002023Z > Task :capacitor-cordova-android-plugins:mergeDebugConsumerProguardFiles
+2026-12-27T14:41:59.5003444Z > Task :capacitor-cordova-android-plugins:prepareDebugArtProfile
+2026-12-27T14:41:59.5004759Z > Task :capacitor-cordova-android-plugins:prepareLintJarForPublish
+2026-12-27T14:41:59.5006056Z > Task :capacitor-cordova-android-plugins:mergeDebugJavaResource
+2026-12-27T14:41:59.5007289Z > Task :capacitor-cordova-android-plugins:syncDebugLibJars
+2026-12-27T14:41:59.5008427Z > Task :capacitor-cordova-android-plugins:bundleDebugAar
+2026-12-27T14:41:59.5009533Z > Task :capacitor-cordova-android-plugins:assembleDebug
+2026-12-27T14:41:59.5902826Z 
+2026-12-27T14:41:59.5911752Z [Incubating] Problems report is available at: file:///home/runner/work/money/money/android/build/reports/problems/problems-report.html
+2026-12-27T14:41:59.5942908Z 
+2026-12-27T14:41:59.5952971Z BUILD SUCCESSFUL in 1m 22s
+2026-12-27T14:41:59.5954488Z 124 actionable tasks: 124 executed
+2026-12-27T14:41:59.7799555Z ##[group]Run mkdir -p artifacts
+2026-12-27T14:41:59.7800156Z [36;1mmkdir -p artifacts[0m
+2026-12-27T14:41:59.7800896Z [36;1mcp android/app/build/outputs/apk/debug/app-debug.apk artifacts/jianji-round1.apk[0m
+2026-12-27T14:41:59.7802108Z [36;1msha256sum artifacts/jianji-round1.apk > artifacts/SHA256SUMS.txt[0m
+2026-12-27T14:41:59.7803328Z [36;1mprintf 'Commit: %s\nBuild: %s\nType: debug signed; coursework preview\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > artifacts/BUILD.txt[0m
+2026-12-27T14:41:59.7844589Z shell: /usr/bin/bash -e {0}
+2026-12-27T14:41:59.7844854Z env:
+2026-12-27T14:41:59.7845181Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:41:59.7845694Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:41:59.7846116Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-27T14:41:59.7846418Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-27T14:41:59.7846703Z ##[endgroup]
+2026-12-27T14:41:59.8086308Z ##[group]Run actions/upload-artifact@v4
+2026-12-27T14:41:59.8086625Z with:
+2026-12-27T14:41:59.8086831Z   name: jianji-round1-apk
+2026-12-27T14:41:59.8087069Z   path: artifacts/*
+2026-12-27T14:41:59.8087288Z   retention-days: 30
+2026-12-27T14:41:59.8087515Z   if-no-files-found: error
+2026-12-27T14:41:59.8087757Z   compression-level: 6
+2026-12-27T14:41:59.8088112Z   overwrite: false
+2026-12-27T14:41:59.8088434Z   include-hidden-files: false
+2026-12-27T14:41:59.8088936Z env:
+2026-12-27T14:41:59.8089359Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:41:59.8089953Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-27T14:41:59.8090563Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-27T14:41:59.8090966Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-27T14:41:59.8091526Z ##[endgroup]
+2026-12-27T14:41:59.9819423Z (node:3105) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T14:41:59.9820490Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T14:41:59.9891139Z With the provided path, there will be 3 files uploaded
+2026-12-27T14:41:59.9894112Z Artifact name is valid!
+2026-12-27T14:41:59.9894917Z Root directory input is valid!
+2026-12-27T14:42:00.2294694Z Beginning upload of artifact content to blob storage
+2026-12-27T14:42:00.3759500Z (node:3105) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-27T14:42:00.6427760Z Uploaded bytes 3706388
+2026-12-27T14:42:00.6742418Z Finished uploading artifact content to blob storage!
+2026-12-27T14:42:00.6744308Z SHA256 digest of uploaded artifact zip is 055b2ad5dc7e4ce96e531338c809a970bf4f18037db0821e4227c122fb9a7141
+2026-12-27T14:42:00.6745936Z Finalizing artifact upload
+2026-12-27T14:42:01.0025892Z Artifact jianji-round1-apk.zip successfully finalized. Artifact ID 17981334262
+2026-12-27T14:42:01.0027940Z Artifact jianji-round1-apk has been successfully uploaded! Final size is 3706388 bytes. Artifact ID is 17981334262
+2026-12-27T14:42:01.0035382Z Artifact download URL: https://github.com/yyex-1/money/actions/runs/52124273124/artifacts/17981334262
+2026-12-27T14:42:01.0239790Z Post job cleanup.
+2026-12-27T14:42:01.1631655Z (node:3119) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T14:42:01.1633775Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T14:42:01.1813886Z Post job cleanup.
+2026-12-27T14:42:01.3315201Z (node:3127) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-27T14:42:01.3317062Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T14:42:01.3596261Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/money/money --files-from manifest.txt --use-compress-program zstdmt
+2026-12-27T14:42:01.5310290Z Failed to save: Unable to reserve cache with key node-cache-Linux-x64-npm-da269c727863259db85010f597b4860ab31f5e768c6cf116d9fd4dc9aecbb29a, another job may be creating this cache.
+2026-12-27T14:42:01.5458770Z Post job cleanup.
+2026-12-27T14:42:01.6376069Z [command]/usr/bin/git version
+2026-12-27T14:42:01.6424108Z git version 2.56.1
+2026-12-27T14:42:01.6470129Z Temporarily overriding HOME='/home/runner/work/_temp/2ed7a2aa-2017-44bc-8b4e-f815411a92d0' before making global git config changes
+2026-12-27T14:42:01.6472067Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T14:42:01.6476098Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/money/money
+2026-12-27T14:42:01.6525343Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T14:42:01.6575409Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T14:42:01.6942265Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T14:42:01.6975956Z http.https://github.com/.extraheader
+2026-12-27T14:42:01.6990163Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-27T14:42:01.7044892Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T14:42:01.7363437Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T14:42:01.7399181Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T14:42:01.7824208Z Cleaning up orphan processes
+2026-12-27T14:42:01.8200226Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, actions/setup-node@v4, actions/upload-artifact@v4, android-actions/setup-android@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

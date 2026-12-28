@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-28T02:30:58.315Z",
+  "platform": "Android emulator API 35 x86_64",
+  "checks": [
+    {
+      "name": "native Android platform and durable storage",
+      "passed": true
+    },
+    {
+      "name": "fresh install has no demonstration records",
+      "passed": true
+    },
+    {
+      "name": "empty amount rejected",
+      "passed": true
+    },
+    {
+      "name": "expense and integer cents",
+      "passed": true
+    },
+    {
+      "name": "income summary",
+      "passed": true
+    },
+    {
+      "name": "statistics from saved records",
+      "passed": true
+    }
+  ],
+  "errors": [
+    {
+      "message": "Condition failed: document.querySelector('[data-page=home]').classList.contains('page-active')"
+    }
+  ]
+}

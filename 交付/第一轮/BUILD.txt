@@ -1,0 +1,3 @@
+Commit: 293c0ec3232e39089d6df634123883d0520a15a3
+Build: 52210955483
+Type: debug signed; coursework preview

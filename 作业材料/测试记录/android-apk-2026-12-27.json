@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-28T02:42:47.975400+00:00",
+  "run_id": "52210955483",
+  "run_url": "https://github.com/yyex-1/money/actions/runs/52210955483",
+  "source_commit": "293c0ec3232e39089d6df634123883d0520a15a3",
+  "apk_filename": "简记-第一轮.apk",
+  "size_bytes": 4094301,
+  "sha256": "8ee097619e2d3a806ba6ee32a28ab28486b93519d026936ec12e6197e54292f4",
+  "checksum_matches_ci": true,
+  "zip_structure_valid": true,
+  "embedded_sources_match_local_build_after_crlf_normalization": true,
+  "android_smoke_checks_passed": 12,
+  "physical_phone_tested": false,
+  "round_started": "2026-12-27",
+  "completed": "2026-12-28",
+  "evidence_artifact_id": 18014994821,
+  "evidence_files": [
+    "01-installed.png",
+    "04-statistics.png",
+    "03-expense.png",
+    "02-validation.png",
+    "05-relaunched.png",
+    "logcat.txt",
+    "report.json"
+  ]
+}
