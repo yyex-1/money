@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-28T03:41:45.644Z",
+  "baseline": "round2-v0.2.0 / 07d8897",
+  "observations": {
+    "leftWithoutPrompt": true,
+    "lostInput": true,
+    "oversizeRetainedPrevious": true
+  },
+  "environment": "isolated browser context; not physical phone"
+}

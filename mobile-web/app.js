@@ -17,6 +17,19 @@
   let budget = {total:0};
   let baselines = {};
   let pendingRestore = null;
+  let initialForm = '';
+  let pendingLeave = null;
+  function formState() {
+    return JSON.stringify([selectedType,...['amount','category','account','date','note'].map(id=>$('#'+id).value)]);
+  }
+  function hasUnsavedRecord() { return activePage==='add' && initialForm!==formState(); }
+  function requestLeave(action) {
+    if (!hasUnsavedRecord()) { action();return; }
+    if ($('#discard-dialog').open) return;
+    pendingLeave=action;
+    document.activeElement?.blur();
+    $('#discard-dialog').showModal();
+  }
   const money = cents => (cents < 0 ? '-¥' : '¥') + format.formatAmount(cents);
   const escapeHtml = value => String(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
   const categoryName = id => categories.find(item => item.id === id)?.name || '未分类';
@@ -130,6 +143,7 @@
     renderFormCategories(record?.categoryId);
     $('#account').innerHTML = constants.ACCOUNTS.map(item => `<option value="${item.id}">${item.name}</option>`).join('');
     $('#account').value = record?.account || 'wechat';
+    initialForm = formState();
     showPage('add');
   }
 
@@ -175,10 +189,17 @@
     $('#record-actions').showModal();
   }
 
-  $$('.tabbar button').forEach(button => button.addEventListener('click', () => { showPage(button.dataset.nav); refresh(); }));
+  $$('.tabbar button').forEach(button => button.addEventListener('click', () => requestLeave(() => { showPage(button.dataset.nav); refresh(); })));
   $('#quick-add').addEventListener('click', () => openForm());
   $('#save-record').addEventListener('click', saveRecord);
-  $('#cancel-edit').addEventListener('click', () => showPage('home'));
+  $('#cancel-edit').addEventListener('click', () => requestLeave(() => showPage('home')));
+  $('#keep-editing').addEventListener('click',()=>{ pendingLeave=null;$('#discard-dialog').close(); });
+  $('#discard-changes').addEventListener('click',()=>{
+    const action=pendingLeave;pendingLeave=null;$('#discard-dialog').close();editingId='';
+    if(action) action();
+  });
+  $('#discard-dialog').addEventListener('cancel',()=>{pendingLeave=null;});
+  window.addEventListener('beforeunload',event=>{if(hasUnsavedRecord()){event.preventDefault();event.returnValue='';}});
   $('#type-switch').addEventListener('click', event => {
     const button = event.target.closest('button');
     if (!button) return;
@@ -216,11 +237,12 @@
     } finally { busy = false; }
   });
   function onBack() {
+    if ($('#discard-dialog').open) { pendingLeave=null;$('#discard-dialog').close();return; }
     if ($('#restore-dialog').open) { $('#restore-dialog').close(); pendingRestore=null; return; }
     if ($('#confirm-delete').open) { $('#confirm-delete').close(); return; }
     if ($('#record-actions').open) { $('#record-actions').close(); return; }
     if (['wallet','budget','backup'].includes(activePage)) { showPage('mine'); return; }
-    if (activePage !== 'home') { showPage('home'); return; }
+    if (activePage !== 'home') { requestLeave(()=>showPage('home')); return; }
     if (nativeApp) nativeApp.minimizeApp().catch(() => {});
   }
   const nativeApp = window.Capacitor?.isNativePlatform() ? window.Capacitor.registerPlugin('App') : null;
@@ -287,7 +309,13 @@
     $('#backup-text').value=text;$('#backup-error').textContent='';
     $('#backup-source').textContent=`已读取 ${name}，请检查并预览恢复。`;
   }
+  function clearBackupCandidate() {
+    $('#backup-text').value='';pendingRestore=null;
+    $('#backup-source').textContent='请选择备份文件，或粘贴备份内容。';
+    $('#backup-error').textContent='';
+  }
   $('#pick-backup').addEventListener('click',async()=>{
+    clearBackupCandidate();
     try {
       if(nativeFiles) {
         const result=await nativeFiles.open();
@@ -297,6 +325,7 @@
     } catch(error) { backupError(error); }
   });
   $('#backup-file').addEventListener('change',async()=>{
+    clearBackupCandidate();
     try {
       const file=$('#backup-file').files[0];if(!file) return;
       if(file.size>backup.MAX_BYTES) throw new Error('备份文件超过 2 MB');

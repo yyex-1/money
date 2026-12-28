@@ -135,8 +135,72 @@ async function round2() {
   await check('round2 native restore and calibration survive force-stop',"window.wx.getStorageSync('ledger:budget:v1').total===20000 && window.wx.getStorageSync('ledger:account-baseline:v1').wechat.amount===100000 && document.querySelector('#record-count').textContent==='2'");
   await go('wallet');await screenshot('10-round2-relaunched');
 }
+async function verifyUpgrade() {
+  console.log(adb('install','-r','artifacts/jianji-upgrade-probe.apk'));
+  launch();await connect();
+  const before=await evaluate(`(async()=>{
+    const c=window.LedgerCore;c.wallet.calibrate('wechat','500');
+    await c.budget.save({total:20000});
+    const r=await c.records.create({type:'expense',amount:1234,categoryId:'exp_food',account:'wechat',note:'Upgrade retained',date:c.format.currentDate()});
+    if(r.error)throw new Error(r.error.message);
+    return JSON.stringify(c.backup.create().data);
+  })()`);
+  const oldVersion=adb('shell','dumpsys','package','com.yyex.jianji').match(/versionCode=(\d+)/)?.[1];
+  if(oldVersion!=='2')throw new Error('Upgrade fixture versionCode must be 2');
+  socket.close();adb('shell','am','force-stop','com.yyex.jianji');
+  console.log(adb('install','-r','artifacts/jianji-round3.apk'));
+  const newVersion=adb('shell','dumpsys','package','com.yyex.jianji').match(/versionCode=(\d+)/)?.[1];
+  if(newVersion!=='3')throw new Error('Final APK versionCode must be 3');
+  checks.push({name:'round3 same-key upgrade from fixture code 2 to final code 3 accepted',passed:true});
+  launch();await connect();
+  const after=await evaluate('JSON.stringify(window.LedgerCore.backup.create().data)');
+  if(before!==after)throw new Error('Ledger data changed across same-signature update');
+  checks.push({name:'round3 upgrade preserves all eight ledger keys',passed:true});
+  await check('round3 upgraded APK shows saved transaction',"document.querySelector('#record-count').textContent==='1' && document.querySelector('#expense-total').textContent==='¥12.34'");
+  await screenshot('11-upgrade-preserved');
+  fs.writeFileSync(path.join(out,'upgrade-report.json'),JSON.stringify({fixture:'same third-round source, new stable key, lower versionCode; NOT old round2 APK',fromVersionCode:2,toVersionCode:3,equalAllEightKeys:true,data:JSON.parse(after)},null,2));
+  socket.close();
+  // This is a fresh dedicated CI emulator, containing only synthetic test input.
+  if(adb('shell','pm','clear','com.yyex.jianji')!=='Success')throw new Error('Cannot reset isolated CI app data');
+}
+async function round3() {
+  await click('[data-nav=home]');await click('#quick-add');
+  // Focus the actual Android editor and send keyboard events through adb.
+  await evaluate("document.querySelector('#amount').focus()");
+  adb('shell','input','text','38.50');
+  await until("document.querySelector('#amount').value==='38.50'");
+  await check('round3 Android input events enter decimal amount',"document.activeElement.id==='amount'");
+  await fill('#note','Round 3 unsaved');await click('[data-nav=stats]');
+  await check('round3 navigation prompts for unsaved transaction',"document.querySelector('#discard-dialog').open && window.wx.getStorageSync('ledger:records:v1').length===2");
+  await screenshot('12-unsaved-confirm');await click('#keep-editing');
+  await check('round3 continuing edit retains input',"document.querySelector('#amount').value==='38.50' && document.querySelector('#note').value==='Round 3 unsaved'");
+  adb('shell','input','keyevent','4');
+  await until("document.querySelector('#discard-dialog').open");
+  checks.push({name:'round3 Android back prompts before discarding input',passed:true});
+  adb('shell','input','keyevent','4');
+  await until("!document.querySelector('#discard-dialog').open");
+  await check('round3 Android back from confirmation retains editing',"document.querySelector('[data-page=add]').classList.contains('page-active') && document.querySelector('#amount').value==='38.50'");
+  await click('[data-nav=mine]');await click('#discard-changes');await click('#quick-add');
+  await check('round3 discard does not save and next form is empty',"document.querySelector('#amount').value==='' && window.wx.getStorageSync('ledger:records:v1').length===2");
+  await click('#cancel-edit');await click('[data-nav=mine]');await click('#open-backup');
+  await click('#generate-backup');
+  const huge=path.join(out,'oversize-input.json');fs.writeFileSync(huge,' '.repeat(2097153));
+  adb('push',huge,'/sdcard/Download/too-large-round3.json');
+  await click('#pick-backup');
+  await tapDocumentNode(node=>node.text==='too-large-round3.json','round3 oversized file');
+  await until("document.querySelector('#backup-error').textContent.includes('2 MB')");
+  await check('round3 actual native oversize failure clears old candidate',"document.querySelector('#backup-text').value==='' && window.wx.getStorageSync('ledger:records:v1').length===2");
+  await screenshot('13-native-file-error');await click('#review-backup');
+  await check('round3 failed file cannot restore stale content',"!document.querySelector('#restore-dialog').open");
+  await click('#generate-backup');await click('#pick-backup');await pause(1200);adb('shell','input','keyevent','4');
+  await until("document.querySelector('#status-message').textContent==='已取消选择文件'");
+  await check('round3 native cancellation also clears candidate',"document.querySelector('#backup-text').value===''");
+  socket.close();adb('shell','am','force-stop','com.yyex.jianji');launch();await connect();
+  await check('round3 ledger intact after failure and relaunch',"document.querySelector('#record-count').textContent==='2' && window.wx.getStorageSync('ledger:budget:v1').total===20000 && window.wx.getStorageSync('ledger:account-baseline:v1').wechat.amount===100000");
+  await click('[data-nav=mine]');await screenshot('14-final-version');
+}
 (async()=>{
-  console.log(adb('install','-r','artifacts/jianji-round2.apk'));
+  await verifyUpgrade();
   launch();await connect();
   await check('native Android platform and durable storage', "window.Capacitor.isNativePlatform() && window.Capacitor.getPlatform()==='android' && window.LedgerStorageKind==='android-preferences'");
   await check('fresh install has no demonstration records', "document.querySelector('#record-count').textContent==='0'");
@@ -184,6 +248,7 @@ async function round2() {
   await check('no horizontal overflow',"document.documentElement.scrollWidth<=innerWidth");
   await screenshot('05-relaunched');
   await round2();
+  await round3();
   if(errors.length) throw new Error('Android WebView runtime exceptions: '+JSON.stringify(errors));
   console.log('Android APK smoke test passed');
 })().catch(async error=>{
@@ -197,6 +262,6 @@ async function round2() {
   process.exitCode=1;
 }).finally(()=>{
   try{fs.writeFileSync(path.join(out,'logcat.txt'),adb('logcat','-d','-s','Capacitor:V','Capacitor/Console:V','chromium:V','AndroidRuntime:V'));}catch{}
-  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({date:new Date().toISOString(),round:2,run_id:process.env.GITHUB_RUN_ID,source_commit:process.env.GITHUB_SHA,platform:'Android emulator API 35 x86_64',checks,errors,environmentEvents},null,2));
+  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({date:new Date().toISOString(),round:3,run_id:process.env.GITHUB_RUN_ID,source_commit:process.env.GITHUB_SHA,platform:'Android emulator API 35 x86_64',checks,errors,environmentEvents},null,2));
   if(socket) socket.close();
 });

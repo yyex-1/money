@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-28",
+  "repository": "yyex-1/money",
+  "stable_key_created": true,
+  "private_key_in_git": false,
+  "local_password_protected_by": "Windows DPAPI current user",
+  "repository_secret": "JIANJI_SIGNING_BUNDLE",
+  "old_apks_use_same_key": false,
+  "upgrade_test_fixture": "same third-round source compiled with versionCode 2, then upgrade to actual final versionCode 3"
+}

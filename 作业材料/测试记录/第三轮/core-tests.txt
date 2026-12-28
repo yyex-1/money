@@ -1,0 +1,29 @@
+﻿
+> jianji-ledger@0.3.0 test
+> node --check mobile-web/app.js && node --check scripts/android-smoke.cjs && node --test tests/mobile-core.test.cjs
+
+✔ original stores: create -> reload storage -> edit -> delete (25.1846ms)
+✔ integer cents and original monthly summary preserve negative balance (4.6818ms)
+✔ zero, excessive amount and impossible date do not write records (4.3238ms)
+✔ storage quota failure is returned, never reported as successful save (4.3456ms)
+✔ malformed existing JSON is reported and is not overwritten by record writes (4.1193ms)
+✔ income and expense use separate original category lists; month shift crosses years (4.8759ms)
+✔ native storage is used across fresh contexts without browser storage (6.1097ms)
+✔ native disk commit failure is returned as a failed save (2.6134ms)
+✔ wallet calibration preserves records; invalid precision and bounds never write (5.3995ms)
+✔ account balances count only new entries after calibration and honor signed amounts (4.0566ms)
+✔ budget persists and uses expense only; overspend is distinct from income (7.3952ms)
+✔ backup round trip restores records, budget and baseline and keeps undo snapshot (12.5893ms)
+✔ legacy six-key backup clears missing new fields rather than retaining stale baselines (4.6413ms)
+✔ invalid backup versions, IDs, money and dates are rejected before writes (6.1874ms)
+✔ unreadable original data cannot be silently exported as an empty backup (1.0921ms)
+✔ browser import rolls back preceding keys if a later quota write fails (6.2209ms)
+✔ native restore uses one commit; failed batch never reports success (4.0963ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 416.1776

@@ -2,7 +2,7 @@ async (page) => {
   const context=await page.context().browser().newContext({viewport:{width:390,height:844},acceptDownloads:true});
   const p=await context.newPage();
   const root='C:/Users/yyex1/Desktop/记账apk';
-  const screens=root+'/作业材料/截图/第二轮/';
+  const screens=root+'/作业材料/截图/第三轮/回归/';
   const results=[];const errors=[];
   p.on('pageerror',error=>errors.push(error.message));
   const check=(name,value)=>{if(!value)throw new Error(name);results.push({name,passed:true});};
@@ -33,7 +33,7 @@ async (page) => {
     await click('#prev-month');check('historical month hides current budget',await p.locator('#home-budget').isHidden());
     await click('#next-month');check('return to current month shows budget',await p.locator('#home-budget').isVisible());
     await go('backup');const downloadWait=p.waitForEvent('download');await click('#export-backup');const download=await downloadWait;
-    const backupPath=root+'/作业材料/测试记录/第二轮/browser-export.json';await download.saveAs(backupPath);
+    const backupPath=root+'/作业材料/测试记录/第三轮/browser-export.json';await download.saveAs(backupPath);
     const saved=await p.locator('#backup-text').inputValue();const snapshot=JSON.parse(saved);
     check('backup includes all eight original keys',Object.keys(snapshot.data).length===8 && snapshot.data['ledger:records:v1'].length===1 && snapshot.data['ledger:budget:v1'].total===2000);
     check('export provides actual JSON download',download.suggestedFilename().endsWith('.json'));

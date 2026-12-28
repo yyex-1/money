@@ -40,20 +40,38 @@ jobs:
           npx cap sync android
       - name: Install matching Android SDK
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Load stable coursework signing key
+        env:
+          JIANJI_SIGNING_BUNDLE: ${{ secrets.JIANJI_SIGNING_BUNDLE }}
+        run: |
+          python - <<'PY'
+          import os,json,base64,pathlib
+          bundle=json.loads(os.environ['JIANJI_SIGNING_BUNDLE'])
+          print('::add-mask::'+bundle['password'])
+          key=pathlib.Path(os.environ['RUNNER_TEMP'])/'jianji-coursework.p12'
+          key.write_bytes(base64.b64decode(bundle['keystore']))
+          key.chmod(0o600)
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write('JIANJI_KEYSTORE='+str(key)+'\nJIANJI_STORE_PASSWORD='+bundle['password']+'\nJIANJI_KEY_ALIAS='+bundle['alias']+'\n')
+          PY
       - name: Build installable debug APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
+          mkdir -p ../artifacts
+          cp app/build/outputs/apk/debug/app-debug.apk ../artifacts/jianji-round3.apk
+          ./gradlew assembleDebug -PledgerVersionCode=2 -PledgerVersionName=0.2.99-upgrade-probe --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../artifacts/jianji-upgrade-probe.apk
       - name: Prepare APK with checksum
         run: |
           mkdir -p artifacts
-          cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/jianji-round2.apk
-          sha256sum artifacts/jianji-round2.apk > artifacts/SHA256SUMS.txt
-          printf 'Commit: %s\nBuild: %s\nType: debug signed; coursework preview\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > artifacts/BUILD.txt
+          sha256sum artifacts/jianji-round3.apk artifacts/jianji-upgrade-probe.apk > artifacts/SHA256SUMS.txt
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs artifacts/jianji-round3.apk > artifacts/SIGNING.txt
+          printf 'Commit: %s\nBuild: %s\nType: stable-key signed debug; coursework\nVersion: 0.3.0 / 3\nUpgrade probe: same source; versionCode 2; not the old round2 APK\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > artifacts/BUILD.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: jianji-round2-apk
+          name: jianji-round3-apk
           path: artifacts/*
           retention-days: 30
           if-no-files-found: error
@@ -72,7 +90,7 @@ jobs:
           java-version: '21'
       - uses: actions/download-artifact@v4
         with:
-          name: jianji-round2-apk
+          name: jianji-round3-apk
           path: artifacts
       - name: Enable emulator acceleration
         run: |

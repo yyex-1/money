@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-28T03:49:44.608Z",
+  "round": 3,
+  "type": "isolated browser; native failure branches explicitly mocked",
+  "results": [
+    {
+      "name": "round3 version shown",
+      "passed": true
+    },
+    {
+      "name": "amount accepts keyboard input",
+      "passed": true
+    },
+    {
+      "name": "tab navigation prompts before losing input",
+      "passed": true
+    },
+    {
+      "name": "continue editing is initial dialog focus",
+      "passed": true
+    },
+    {
+      "name": "continue keeps amount and note",
+      "passed": true
+    },
+    {
+      "name": "Escape cancels leaving without data loss",
+      "passed": true
+    },
+    {
+      "name": "discard follows requested destination",
+      "passed": true
+    },
+    {
+      "name": "discard does not create a transaction",
+      "passed": true
+    },
+    {
+      "name": "discarded form starts empty",
+      "passed": true
+    },
+    {
+      "name": "untouched form leaves directly",
+      "passed": true
+    },
+    {
+      "name": "precision error remains in form",
+      "passed": true
+    },
+    {
+      "name": "rapid double save writes one transaction",
+      "passed": true
+    },
+    {
+      "name": "notes displayed as text",
+      "passed": true
+    },
+    {
+      "name": "unchanged existing record needs no discard prompt",
+      "passed": true
+    },
+    {
+      "name": "discarding edit preserves stored amount",
+      "passed": true
+    },
+    {
+      "name": "oversize file clears old restore candidate",
+      "passed": true
+    },
+    {
+      "name": "empty candidate cannot open restore dialog",
+      "passed": true
+    },
+    {
+      "name": "failed import preserves original transaction",
+      "passed": true
+    },
+    {
+      "name": "Escape cancels backup replacement",
+      "passed": true
+    },
+    {
+      "name": "saved record survives reload",
+      "passed": true
+    },
+    {
+      "name": "320px discard dialog fits viewport",
+      "passed": true
+    },
+    {
+      "name": "390px discard dialog fits viewport",
+      "passed": true
+    },
+    {
+      "name": "mock native read failure clears previous candidate",
+      "passed": true
+    },
+    {
+      "name": "mock native cancellation leaves no stale candidate",
+      "passed": true
+    },
+    {
+      "name": "no uncaught browser error",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

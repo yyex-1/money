@@ -49,7 +49,7 @@
           <button data-type="expense" class="selected">支出</button>
           <button data-type="income">收入</button>
         </div>
-        <label class="amount-label">金额（元）<input id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off"></label>
+        <label class="amount-label">金额（元）<input id="amount" inputmode="decimal" enterkeyhint="done" placeholder="0.00" autocomplete="off" aria-describedby="form-error"></label>
         <label>分类<select id="category"></select></label>
         <label>账户<select id="account"></select></label>
         <label>日期<input id="date" type="date"></label>
@@ -121,7 +121,7 @@
         <button id="open-backup">备份与恢复<span>导出 / 导入 ›</span></button>
         <div><span>记录总数</span><strong id="all-count">0</strong></div>
         <div><span>数据存储</span><strong>本地</strong></div>
-        <div><span>当前版本</span><strong>第二轮 · 0.2.0</strong></div>
+        <div><span>当前版本</span><strong>第三轮 · 0.3.0</strong></div>
       </div>
       <p class="storage-note">账单保存在当前应用内。卸载应用或清除应用数据会删除本机账单。</p>
     </section>
@@ -146,6 +146,12 @@
     <button id="cancel-delete" class="secondary-button">保留账单</button>
   </dialog>
   <p id="status-message" role="status" aria-live="polite" hidden></p>
+  <dialog id="discard-dialog" aria-labelledby="discard-title">
+    <h2 id="discard-title">这笔账还没保存</h2>
+    <p>离开会丢弃刚才填写的内容。可以继续编辑并保存，或放弃本次修改。</p>
+    <button id="keep-editing" class="primary-button" autofocus>继续编辑</button>
+    <button id="discard-changes" class="secondary-button">放弃修改并离开</button>
+  </dialog>
   <dialog id="restore-dialog" aria-labelledby="restore-title">
     <h2 id="restore-title">确认替换账本？</h2>
     <p id="restore-preview"></p><p>当前数据将被替换，恢复前会自动保留一份本机快照。</p>

@@ -1,8 +1,8 @@
 {
   "name": "jianji-ledger",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "简记 Android 第二轮：账户余额、预算与备份恢复",
+  "description": "简记 Android 第三轮：防误退出、文件失败处理与固定签名交付",
   "scripts": {
     "build": "node scripts/build-web.cjs",
     "preview": "node scripts/preview.cjs",
