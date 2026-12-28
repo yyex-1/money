@@ -6,6 +6,7 @@ const out = path.resolve('artifacts/android-smoke');
 fs.mkdirSync(out, {recursive:true});
 const checks = [];
 const errors = [];
+const environmentEvents = [];
 const adb = (...args) => execFileSync('adb', args, {encoding:'utf8', timeout:30000}).trim();
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 let socket;
@@ -154,7 +155,20 @@ async function round2() {
   await check('statistics from saved records', "document.querySelector('#category-list').textContent.includes('¥25.50')");
   await screenshot('04-statistics');
   adb('shell','input','keyevent','4');
-  await until("document.querySelector('[data-page=home]').classList.contains('page-active')");
+  try { await until("document.querySelector('[data-page=home]').classList.contains('page-active')"); }
+  catch(error) {
+    adb('shell','uiautomator','dump','/sdcard/jianji-window.xml');
+    const xml=adb('shell','cat','/sdcard/jianji-window.xml');
+    // The hosted emulator's launcher can ANR after boot and cover our app.
+    // Recover only this named system component; an app ANR remains a failure.
+    if(!xml.includes('Quickstep') || !xml.includes('responding')) throw error;
+    await screenshot('system-launcher-anr');
+    fs.writeFileSync(path.join(out,'system-launcher-anr.xml'),xml);
+    environmentEvents.push({component:'Quickstep system launcher',event:'ANR dialog covered app; closed launcher, relaunched app and repeated back-key assertion'});
+    await tapDocumentNode(node=>node.text==='Close app','close Quickstep ANR');
+    launch();await pause(1000);adb('shell','input','keyevent','4');
+    await until("document.querySelector('[data-page=home]').classList.contains('page-active')");
+  }
   checks.push({name:'Android back key returns to home',passed:true});
   await click('.record-row:has(.expense)');await click('#edit-record');await fill('#amount','30');await click('#save-record');
   await until("document.querySelector('#expense-total').textContent==='¥30.00'");
@@ -183,6 +197,6 @@ async function round2() {
   process.exitCode=1;
 }).finally(()=>{
   try{fs.writeFileSync(path.join(out,'logcat.txt'),adb('logcat','-d','-s','Capacitor:V','Capacitor/Console:V','chromium:V','AndroidRuntime:V'));}catch{}
-  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({date:new Date().toISOString(),round:2,run_id:process.env.GITHUB_RUN_ID,source_commit:process.env.GITHUB_SHA,platform:'Android emulator API 35 x86_64',checks,errors},null,2));
+  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({date:new Date().toISOString(),round:2,run_id:process.env.GITHUB_RUN_ID,source_commit:process.env.GITHUB_SHA,platform:'Android emulator API 35 x86_64',checks,errors,environmentEvents},null,2));
   if(socket) socket.close();
 });

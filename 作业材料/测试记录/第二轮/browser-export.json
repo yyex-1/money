@@ -1,12 +1,12 @@
 {
   "version": 1,
   "app": "ledger-mp",
-  "exportedAt": 1798426452932,
+  "exportedAt": 1798426860515,
   "count": 1,
   "data": {
     "ledger:records:v1": [
       {
-        "id": "r17984264527081",
+        "id": "r17984268602231",
         "type": "expense",
         "amount": 2550,
         "categoryId": "exp_food",
@@ -14,8 +14,8 @@
         "date": "2026-12-28",
         "account": "wechat",
         "sourceId": "",
-        "createdAt": 1798426452708,
-        "updatedAt": 1798426452708
+        "createdAt": 1798426860223,
+        "updatedAt": 1798426860223
       }
     ],
     "ledger:categories:v1": [
@@ -173,7 +173,7 @@
     "ledger:budget:v1": {
       "total": 2000,
       "categoryLimits": {},
-      "updatedAt": 1798426452833
+      "updatedAt": 1798426860377
     },
     "ledger:recurring:v1": null,
     "ledger:goals:v1": null,
@@ -181,11 +181,11 @@
     "ledger:account-baseline:v1": {
       "wechat": {
         "amount": 100000,
-        "at": 1798426452548
+        "at": 1798426860028
       },
       "cash": {
         "amount": -2000,
-        "at": 1798426452750
+        "at": 1798426860279
       }
     },
     "ledger:account-last:v1": null

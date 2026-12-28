@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-28T02:54:13.812Z",
+  "date": "2026-12-28T03:01:01.439Z",
   "type": "round2 browser, isolated context; not Android device",
   "results": [
     {
@@ -72,6 +72,10 @@
     },
     {
       "name": "automatic pre-restore snapshot can be restored",
+      "passed": true
+    },
+    {
+      "name": "invalid selected file clears the previous restore candidate",
       "passed": true
     },
     {

@@ -31,7 +31,7 @@ function validate(snapshot) {
     for (const field of ['createdAt','updatedAt']) requireValue(row[field] == null || integer(row[field],0,Number.MAX_SAFE_INTEGER),'账单时间戳无效');
     if (row.type==='transfer') requireValue(ACCOUNT_IDS.includes(row.accountFrom) && ACCOUNT_IDS.includes(row.accountTo) && row.accountFrom!==row.accountTo,'转账账户无效');
     else {
-      requireValue(typeof row.categoryId==='string' && row.categoryId.length>0 && row.categoryId.length<=100,'账单分类无效');
+      requireValue(typeof row.categoryId==='string' && /^[\w:-]{1,100}$/.test(row.categoryId) && !['__proto__','constructor','prototype'].includes(row.categoryId),'账单分类无效');
       requireValue(!row.account || ACCOUNT_IDS.includes(row.account),'账单账户无效');
     }
   }

@@ -2,23 +2,23 @@
 > jianji-ledger@0.2.0 test
 > node --check mobile-web/app.js && node --check scripts/android-smoke.cjs && node --test tests/mobile-core.test.cjs
 
-✔ original stores: create -> reload storage -> edit -> delete (4.5156ms)
-✔ integer cents and original monthly summary preserve negative balance (0.7114ms)
-✔ zero, excessive amount and impossible date do not write records (0.6964ms)
-✔ storage quota failure is returned, never reported as successful save (1.0656ms)
-✔ malformed existing JSON is reported and is not overwritten by record writes (0.4869ms)
-✔ income and expense use separate original category lists; month shift crosses years (0.8354ms)
-✔ native storage is used across fresh contexts without browser storage (0.892ms)
-✔ native disk commit failure is returned as a failed save (0.4215ms)
-✔ wallet calibration preserves records; invalid precision and bounds never write (0.7667ms)
-✔ account balances count only new entries after calibration and honor signed amounts (0.6817ms)
-✔ budget persists and uses expense only; overspend is distinct from income (1.0974ms)
-✔ backup round trip restores records, budget and baseline and keeps undo snapshot (2.1183ms)
-✔ legacy six-key backup clears missing new fields rather than retaining stale baselines (0.9604ms)
-✔ invalid backup versions, IDs, money and dates are rejected before writes (0.7636ms)
-✔ unreadable original data cannot be silently exported as an empty backup (0.385ms)
-✔ browser import rolls back preceding keys if a later quota write fails (0.9254ms)
-✔ native restore uses one commit; failed batch never reports success (0.6053ms)
+✔ original stores: create -> reload storage -> edit -> delete (24.272ms)
+✔ integer cents and original monthly summary preserve negative balance (2.8233ms)
+✔ zero, excessive amount and impossible date do not write records (0.9565ms)
+✔ storage quota failure is returned, never reported as successful save (2.6327ms)
+✔ malformed existing JSON is reported and is not overwritten by record writes (0.809ms)
+✔ income and expense use separate original category lists; month shift crosses years (1.4148ms)
+✔ native storage is used across fresh contexts without browser storage (2.2105ms)
+✔ native disk commit failure is returned as a failed save (0.7743ms)
+✔ wallet calibration preserves records; invalid precision and bounds never write (2.4452ms)
+✔ account balances count only new entries after calibration and honor signed amounts (1.1697ms)
+✔ budget persists and uses expense only; overspend is distinct from income (4.8887ms)
+✔ backup round trip restores records, budget and baseline and keeps undo snapshot (16.3741ms)
+✔ legacy six-key backup clears missing new fields rather than retaining stale baselines (6.6723ms)
+✔ invalid backup versions, IDs, money and dates are rejected before writes (6.4827ms)
+✔ unreadable original data cannot be silently exported as an empty backup (2.4059ms)
+✔ browser import rolls back preceding keys if a later quota write fails (6.2906ms)
+✔ native restore uses one commit; failed batch never reports success (5.238ms)
 ℹ tests 17
 ℹ suites 0
 ℹ pass 17
@@ -26,4 +26,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 83.0522
+ℹ duration_ms 417.2162

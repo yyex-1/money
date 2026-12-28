@@ -281,6 +281,8 @@
     } catch(error) { backupError(error); }
   });
   function acceptBackupText(text,name) {
+    $('#backup-text').value='';
+    $('#backup-source').textContent='正在检查所选备份文件';
     backup.parse(text);
     $('#backup-text').value=text;$('#backup-error').textContent='';
     $('#backup-source').textContent=`已读取 ${name}，请检查并预览恢复。`;

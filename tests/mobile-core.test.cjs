@@ -178,7 +178,7 @@ test('invalid backup versions, IDs, money and dates are rejected before writes',
   const saved=JSON.stringify(core.backup.create());const before=JSON.stringify([...data]);
   const changes=[s=>{s.version=2;},s=>{s.data['ledger:records:v1'][0].amount=-1;},
     s=>{s.data['ledger:records:v1'][0].date='2026-02-30';},s=>{s.data['ledger:records:v1'].push(s.data['ledger:records:v1'][0]);},
-    s=>{s.data['ledger:budget:v1']={total:1.5};},s=>{s.data['ledger:account-baseline:v1']={wechat:{amount:'100',at:1}};}];
+    s=>{s.data['ledger:budget:v1']={total:1.5};},s=>{s.data['ledger:account-baseline:v1']={wechat:{amount:'100',at:1}};},s=>{s.data['ledger:records:v1'][0].categoryId='__proto__';}];
   for(const change of changes) {const snapshot=JSON.parse(saved);change(snapshot);assert.throws(()=>core.backup.restore(snapshot));}
   assert.throws(()=>core.backup.parse('{broken'));
   assert.throws(()=>core.backup.parse(saved.replace('"data":{','"data":{"__proto__":{},')));

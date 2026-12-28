@@ -48,6 +48,9 @@ async (page) => {
     check('confirmed restore replaces rather than duplicates',await p.evaluate(()=>window.wx.getStorageSync('ledger:records:v1')[0].note==='午饭'));
     await click('#undo-restore');await click('#confirm-restore');await p.waitForFunction(()=>window.wx.getStorageSync('ledger:records:v1').length===2);
     check('automatic pre-restore snapshot can be restored',await p.evaluate(()=>window.wx.getStorageSync('ledger:records:v1').some(x=>x.type==='income')));
+    await p.locator('#backup-file').setInputFiles(root+'/tests/fixtures/invalid-backup.json');
+    await p.waitForFunction(()=>document.querySelector('#backup-error').textContent.includes('JSON'));
+    check('invalid selected file clears the previous restore candidate',await p.locator('#backup-text').inputValue()==='');
     await p.locator('summary').click();await p.locator('#backup-text').fill('{broken');await click('#review-backup');
     check('malformed backup rejected without changes',(await text('#backup-error')).includes('JSON') && await p.evaluate(()=>window.wx.getStorageSync('ledger:records:v1').length===2));
     await screenshot('04-backup-error.png');
