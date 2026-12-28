@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-12-28T10:13:22.337746+00:00",
+  "generated_utc": "2026-12-28T10:17:26.493274+00:00",
   "name": "闫雅欣",
   "student_id": "1025007563",
   "class": "数字经济2501",
   "version": "0.3.0",
-  "source_archive_commit": "f1ea5c025921b5ddc8fc2b81b2598a6d3be1ba1a",
+  "source_archive_commit": "ee8c9f608843f04be3bf5569290a067f9c0e1ad5",
   "apk_source_commit": "c9661e6e04529abcf1262d2210b054b53e6a874a",
   "ci_run_id": "52255655856",
   "apk_sha256": "9c2eba34ed3313a50416c3b930c9a5f4bf95013fca98c15b2e6c95fc4cbcca1a",
@@ -13,8 +13,8 @@
   "submitted_video_duration_seconds": 169,
   "video_observation": "User-provided 2:49 handset recording shows matching final APK installation, account calibration, expense, budget, unsaved-exit dialog, file picker and summary; force-stop/relaunch not shown.",
   "zip_path": "交付/闫雅欣（标志性成果）.zip",
-  "zip_sha256": "82bb03b6eef1f076e355bcbca6af999e37fe791cc2e891412c0af25bf9b9030e",
-  "zip_size": 24000786,
+  "zip_sha256": "cfc16d647a3dfbdde2d6791e94fba54b340d4481fbba3e0936c698d9eee0b118",
+  "zip_size": 24002042,
   "file_count": 155,
   "crc_and_all_file_hashes_verified": true
 }
