@@ -104,13 +104,13 @@ def main():
         '03：本人演示视频及提纲；详见视频状态.txt。\n'
         '04：Git已提交源码快照和版本索引。\n'
         '05：三轮原始记录、截图、测试和失败修复证据。\n\n'
-        '待本人：补充班级并同步Word/PDF、验收最终APK、录制本人声音视频。\n'
+        '待本人：验收最终APK、录制本人声音视频。\n'
         '视频加入展开目录后，在项目根目录执行 python scripts/package-submission.py 更新ZIP。\n'
         '提交包已整理不代表作业全部完成；两个指定渠道均需本人提交。\n', encoding='utf-8')
     include(index, Path('00-先读我.txt'))
     manifest = {
         'generated_utc': datetime.now(timezone.utc).isoformat(),
-        'name': '闫雅欣', 'student_id': '1025007563', 'class': '待本人填写',
+        'name': '闫雅欣', 'student_id': '1025007563', 'class': '数字经济2501',
         'version': '0.3.0', 'source_archive_commit': source_commit,
         'apk_source_commit': verification['source_commit'], 'ci_run_id': verification['run_id'],
         'apk_sha256': EXPECTED_APK,
