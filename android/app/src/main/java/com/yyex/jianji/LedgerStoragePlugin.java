@@ -3,6 +3,8 @@ package com.yyex.jianji;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.webkit.JavascriptInterface;
+import org.json.JSONObject;
+import java.util.Iterator;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
@@ -43,6 +45,22 @@ public class LedgerStoragePlugin extends Plugin {
         public boolean removeItem(String key) {
             requireLedgerKey(key);
             return preferences.edit().remove(key).commit();
+        }
+        @JavascriptInterface
+        public boolean applyBatch(String json) {
+            try {
+                JSONObject values = new JSONObject(json);
+                if (values.length() > 9) throw new IllegalArgumentException("Too many keys");
+                SharedPreferences.Editor editor = preferences.edit();
+                Iterator<String> keys = values.keys();
+                while (keys.hasNext()) {
+                    String key = keys.next();
+                    requireLedgerKey(key);
+                    if (values.isNull(key)) editor.remove(key);
+                    else editor.putString(key, values.getString(key));
+                }
+                return editor.commit();
+            } catch (Exception error) { throw new IllegalArgumentException("Invalid backup batch",error); }
         }
     }
 }

@@ -1,8 +1,8 @@
 {
   "name": "jianji-ledger",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "简记 Android 第一轮：离线记账主线",
+  "description": "简记 Android 第二轮：账户余额、预算与备份恢复",
   "scripts": {
     "build": "node scripts/build-web.cjs",
     "preview": "node scripts/preview.cjs",

@@ -11,10 +11,11 @@ function load(data = new Map(), failWrites = false, nativeStorage = null) {
     setItem: (key, value) => { if (failWrites) throw new Error('QuotaExceededError'); data.set(key, value); },
     removeItem: key => data.delete(key),
   };
-  const context = vm.createContext({ window: { localStorage: storage, LedgerNativeStorage: nativeStorage } });
+  const context = vm.createContext({ TextEncoder, window: { localStorage: storage, LedgerNativeStorage: nativeStorage } });
   context.wx = { getStorageSync: key => context.window.wx.getStorageSync(key),
     setStorageSync: (key, value) => context.window.wx.setStorageSync(key, value),
-    removeStorageSync: key => context.window.wx.removeStorageSync(key) };
+    removeStorageSync: key => context.window.wx.removeStorageSync(key),
+    applyStorageBatch: values => context.window.wx.applyStorageBatch(values) };
   vm.runInContext(bundle, context);
   return { core: context.window.LedgerCore, data };
 }
@@ -107,4 +108,104 @@ test('native disk commit failure is returned as a failed save', async () => {
   assert.ok(result.error);
   assert.equal(result.data, null);
   assert.equal(data.size, 0);
+});
+
+test('wallet calibration preserves records; invalid precision and bounds never write',async()=>{
+  const {core,data}=load();
+  await core.records.create(payload(core));
+  const before=data.get('ledger:records:v1');
+  core.wallet.calibrate('wechat','-20.50');
+  assert.equal(core.wallet.read().wechat.amount,-2050);
+  assert.equal(data.get('ledger:records:v1'),before);
+  const baseline=data.get('ledger:account-baseline:v1');
+  for(const text of ['1.234','','100000000.00','1e3','--1']) assert.throws(()=>core.wallet.calibrate('wechat',text));
+  assert.equal(data.get('ledger:account-baseline:v1'),baseline);
+});
+
+test('account balances count only new entries after calibration and honor signed amounts',()=>{
+  const {core}=load();
+  const rows=[{type:'expense',account:'wechat',amount:500,createdAt:100},
+    {type:'expense',account:'wechat',amount:2550,createdAt:201},
+    {type:'income',account:'wechat',amount:10000,createdAt:202},
+    {type:'transfer',accountFrom:'wechat',accountTo:'cash',amount:1000,createdAt:203}];
+  const balances=core.ledger.accountBalances(rows,{wechat:{amount:100000,at:200}});
+  assert.equal(balances.find(x=>x.id==='wechat').balance,106450);
+  assert.equal(balances.find(x=>x.id==='cash').balance,1000);
+});
+
+test('budget persists and uses expense only; overspend is distinct from income',async()=>{
+  const {core,data}=load();
+  await core.budget.save({total:2000});
+  await core.records.create(payload(core));
+  await core.records.create(payload(core,{type:'income',amount:10000,categoryId:'inc_salary'}));
+  const next=load(data).core;
+  const budget=(await next.budget.get()).data;
+  const summary=next.ledger.monthSummary((await next.records.list()).data);
+  const progress=next.ledger.budgetProgress(summary.expense,budget.total);
+  assert.equal(progress.remainNegative,true);
+  assert.equal(progress.tipText,'超支 ¥5.50');
+  assert.equal(progress.barWidth,'100%');
+});
+
+test('backup round trip restores records, budget and baseline and keeps undo snapshot',async()=>{
+  const {core,data}=load();core.categories.ensureSeed();
+  core.wallet.calibrate('wechat','1000');await core.budget.save({total:2000});
+  await core.records.create(payload(core));
+  const saved=core.backup.parse(JSON.stringify(core.backup.create()));
+  const id=(await core.records.list()).data[0].id;
+  await core.records.remove(id);await core.budget.save({total:999});
+  assert.equal(core.backup.restore(saved),1);
+  const fresh=load(data).core;
+  assert.equal((await fresh.records.list()).data.length,1);
+  assert.equal((await fresh.budget.get()).data.total,2000);
+  assert.equal(fresh.wallet.read().wechat.amount,100000);
+  const previous=fresh.backup.previous();
+  assert.equal(previous.data['ledger:records:v1'].length,0);
+  fresh.backup.restore(previous);
+  assert.equal((await fresh.records.list()).data.length,0);
+  assert.equal((await fresh.budget.get()).data.total,999);
+});
+
+test('legacy six-key backup clears missing new fields rather than retaining stale baselines',()=>{
+  const {core}=load();const snapshot=core.backup.create();
+  delete snapshot.data['ledger:account-baseline:v1'];delete snapshot.data['ledger:account-last:v1'];
+  core.wallet.calibrate('wechat','500');core.backup.restore(snapshot);
+  assert.equal(Object.keys(core.wallet.read()).length,0);
+});
+
+test('invalid backup versions, IDs, money and dates are rejected before writes',async()=>{
+  const {core,data}=load();await core.records.create(payload(core));
+  const saved=JSON.stringify(core.backup.create());const before=JSON.stringify([...data]);
+  const changes=[s=>{s.version=2;},s=>{s.data['ledger:records:v1'][0].amount=-1;},
+    s=>{s.data['ledger:records:v1'][0].date='2026-02-30';},s=>{s.data['ledger:records:v1'].push(s.data['ledger:records:v1'][0]);},
+    s=>{s.data['ledger:budget:v1']={total:1.5};},s=>{s.data['ledger:account-baseline:v1']={wechat:{amount:'100',at:1}};}];
+  for(const change of changes) {const snapshot=JSON.parse(saved);change(snapshot);assert.throws(()=>core.backup.restore(snapshot));}
+  assert.throws(()=>core.backup.parse('{broken'));
+  assert.throws(()=>core.backup.parse(saved.replace('"data":{','"data":{"__proto__":{},')));
+  assert.equal(JSON.stringify([...data]),before);
+});
+
+test('unreadable original data cannot be silently exported as an empty backup',()=>{
+  const {core}=load(new Map([['ledger:records:v1','{broken']]));
+  assert.throws(()=>core.backup.create());
+});
+
+test('browser import rolls back preceding keys if a later quota write fails',()=>{
+  const adapter=require('../mobile-web/storage-adapter.cjs');
+  const values=new Map([['ledger:a','"original"'],['ledger:b','"before"']]);
+  let calls=0;
+  const wxAdapter=adapter({getItem:key=>values.get(key)??null,setItem:(key,value)=>{if(++calls===2)throw new Error('quota');values.set(key,value);},removeItem:key=>values.delete(key)});
+  assert.throws(()=>wxAdapter.applyStorageBatch({'ledger:a':'new','ledger:b':'bad'}),/已回滚/);
+  assert.equal(values.get('ledger:a'),'"original"');assert.equal(values.get('ledger:b'),'"before"');
+});
+
+test('native restore uses one commit; failed batch never reports success',()=>{
+  const saved=new Map();let reject=false;let batches=0;
+  const native={getItem:key=>saved.get(key)??'null',setItem:(key,value)=>{saved.set(key,value);return true;},removeItem:key=>{saved.delete(key);return true;},
+    applyBatch:json=>{batches++;if(reject)return false;for(const [key,value]of Object.entries(JSON.parse(json))){if(value===null)saved.delete(key);else saved.set(key,value);}return true;}};
+  const {core}=load(new Map(),true,native);const snapshot=core.backup.create();
+  core.backup.restore(snapshot);assert.equal(batches,1);
+  const before=JSON.stringify([...saved]);reject=true;
+  assert.throws(()=>core.backup.restore(snapshot),/批量保存失败/);
+  assert.equal(JSON.stringify([...saved]),before);
 });

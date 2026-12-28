@@ -32,6 +32,11 @@
         <div><span>结余</span><strong id="balance-total">¥0.00</strong></div>
         <div><span>笔数</span><strong id="record-count">0</strong></div>
       </div>
+      <button class="budget-card" id="home-budget" type="button" aria-label="设置当月预算">
+        <span class="card-heading"><strong>当月预算</strong><span id="home-budget-label">去设置</span></span>
+        <span class="progress-track"><span id="home-budget-bar"></span></span>
+        <span class="muted" id="home-budget-tip">设置预算，让每一笔更有数</span>
+      </button>
       <div class="section-heading"><span>本月记录</span><span class="muted">点账单可编辑或删除</span></div>
       <div id="record-list" class="record-list"></div>
       <div id="empty-state" class="empty-state">还没有记录，先记一笔吧</div>
@@ -61,12 +66,62 @@
       <div id="category-list" class="category-list"></div>
     </section>
 
+    <section class="page" data-page="wallet">
+      <p class="page-intro">四个账户，一眼看清。余额按全部账单计算，与首页所选月份无关。</p>
+      <div class="wallet-total"><span>账户余额合计</span><strong id="wallet-total">¥0.00</strong></div>
+      <div id="wallet-list" class="wallet-list"></div>
+      <div class="form-card">
+        <h2>校准当前余额</h2>
+        <p class="hint">把账户对齐到你现在的真实余额。此刻之前录入的账单不再重复计入，之后新增的收支才改变余额；历史明细和月度统计保持原样。</p>
+        <label>校准账户<select id="baseline-account"></select></label>
+        <label>当前余额（元）<input id="baseline-amount" inputmode="text" placeholder="可填负数，例如 -20.50" autocomplete="off"></label>
+        <button id="save-baseline" class="primary-button">保存余额校准</button>
+        <p id="baseline-error" class="form-error" role="alert"></p>
+      </div>
+    </section>
+
+    <section class="page" data-page="budget">
+      <div class="form-card">
+        <h2>当月支出预算</h2>
+        <p class="hint">预算只用于当前月份，后续月份沿用此额度。收入不占预算，历史月份不显示预算进度。</p>
+        <label>预算金额（元）<input id="budget-amount" inputmode="decimal" placeholder="例如 1500.00" autocomplete="off"></label>
+        <button id="save-budget" class="primary-button">保存预算</button>
+        <button id="clear-budget" class="secondary-button">取消预算</button>
+        <p id="budget-error" class="form-error" role="alert"></p>
+      </div>
+      <div class="budget-card" id="budget-detail">
+        <span class="card-heading"><strong>本月使用情况</strong><span id="budget-percent">未设置</span></span>
+        <span class="progress-track"><span id="budget-bar"></span></span>
+        <strong id="budget-remaining">尚未设置预算</strong>
+        <p id="budget-used" class="hint"></p>
+      </div>
+    </section>
+
+    <section class="page" data-page="backup">
+      <div class="form-card">
+        <h2>备份与恢复</h2>
+        <p class="hint">将账单、分类、预算和账户校准等保存为 JSON 文件，可用于换机或重装。备份包含你的账单，请妥善保管。</p>
+        <button id="export-backup" class="primary-button">导出备份文件</button>
+        <button id="pick-backup" class="secondary-button">选择备份文件</button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+        <details><summary>也可粘贴备份内容</summary><label>备份 JSON 内容<textarea id="backup-text" rows="6" placeholder="粘贴简记导出的 JSON（最多 2 MB）" spellcheck="false"></textarea></label><button id="generate-backup" class="secondary-button">生成当前备份内容</button></details>
+        <p id="backup-source" class="hint">支持简记版本 1 的备份格式，包括原小程序导出的快照。</p>
+        <button id="review-backup" class="primary-button">检查并预览恢复</button>
+        <button id="undo-restore" class="secondary-button" hidden>恢复到上次导入前</button>
+        <p id="backup-error" class="form-error" role="alert"></p>
+      </div>
+      <p class="storage-note">恢复会替换当前账本，不合并、不追加。恢复前自动保留一份本机快照；卸载或清除应用数据也会删除该快照。</p>
+    </section>
+
     <section class="page" data-page="mine">
       <div class="profile-block"><div class="avatar">简</div><div><strong>我的账本</strong><span>离线记账，收支心中有数</span></div></div>
       <div class="settings-list">
+        <button id="open-wallet">账户余额<span>查看与校准 ›</span></button>
+        <button id="open-budget">当月预算<span>额度与超支提醒 ›</span></button>
+        <button id="open-backup">备份与恢复<span>导出 / 导入 ›</span></button>
         <div><span>记录总数</span><strong id="all-count">0</strong></div>
         <div><span>数据存储</span><strong>本地</strong></div>
-        <div><span>当前版本</span><strong>第一轮 · 0.1.0</strong></div>
+        <div><span>当前版本</span><strong>第二轮 · 0.2.0</strong></div>
       </div>
       <p class="storage-note">账单保存在当前应用内。卸载应用或清除应用数据会删除本机账单。</p>
     </section>
@@ -91,6 +146,12 @@
     <button id="cancel-delete" class="secondary-button">保留账单</button>
   </dialog>
   <p id="status-message" role="status" aria-live="polite" hidden></p>
+  <dialog id="restore-dialog" aria-labelledby="restore-title">
+    <h2 id="restore-title">确认替换账本？</h2>
+    <p id="restore-preview"></p><p>当前数据将被替换，恢复前会自动保留一份本机快照。</p>
+    <button id="confirm-restore" class="danger-button">确认恢复并替换</button>
+    <button id="cancel-restore" class="secondary-button">取消，保留当前账本</button>
+  </dialog>
   <script>window.addEventListener('error',function(event){window.LedgerStartupError=event.message;var el=document.getElementById('status-message');el.textContent='应用启动失败：'+event.message;el.hidden=false;});</script>
   <script src="capacitor.js"></script>
   <script src="core.bundle.js"></script>

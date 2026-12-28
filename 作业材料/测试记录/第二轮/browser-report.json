@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-28T02:54:13.812Z",
+  "type": "round2 browser, isolated context; not Android device",
+  "results": [
+    {
+      "name": "fresh ledger has no demo data",
+      "passed": true
+    },
+    {
+      "name": "four accounts initially zero",
+      "passed": true
+    },
+    {
+      "name": "calibration does not create fictitious income",
+      "passed": true
+    },
+    {
+      "name": "three-decimal calibration rejected",
+      "passed": true
+    },
+    {
+      "name": "new expense reduces calibrated wallet",
+      "passed": true
+    },
+    {
+      "name": "negative account and total balance",
+      "passed": true
+    },
+    {
+      "name": "budget expense overspend and capped progress",
+      "passed": true
+    },
+    {
+      "name": "home shows current budget",
+      "passed": true
+    },
+    {
+      "name": "historical month hides current budget",
+      "passed": true
+    },
+    {
+      "name": "return to current month shows budget",
+      "passed": true
+    },
+    {
+      "name": "backup includes all eight original keys",
+      "passed": true
+    },
+    {
+      "name": "export provides actual JSON download",
+      "passed": true
+    },
+    {
+      "name": "income does not consume budget",
+      "passed": true
+    },
+    {
+      "name": "file input reads exported backup",
+      "passed": true
+    },
+    {
+      "name": "restore preview shows incoming and current counts",
+      "passed": true
+    },
+    {
+      "name": "cancel restore preserves records",
+      "passed": true
+    },
+    {
+      "name": "confirmed restore replaces rather than duplicates",
+      "passed": true
+    },
+    {
+      "name": "automatic pre-restore snapshot can be restored",
+      "passed": true
+    },
+    {
+      "name": "malformed backup rejected without changes",
+      "passed": true
+    },
+    {
+      "name": "calibration and transactions survive browser reload",
+      "passed": true
+    },
+    {
+      "name": "budget survives reload",
+      "passed": true
+    },
+    {
+      "name": "budget edits work offline",
+      "passed": true
+    },
+    {
+      "name": "cancel budget keeps expense history",
+      "passed": true
+    },
+    {
+      "name": "390px wallet no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "390px budget no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "390px backup no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "320px wallet no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "320px budget no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "320px backup no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "no uncaught browser errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "download": "C:/Users/yyex1/Desktop/记账apk/作业材料/测试记录/第二轮/browser-export.json"
+}

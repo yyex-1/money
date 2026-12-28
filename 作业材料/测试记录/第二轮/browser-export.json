@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "app": "ledger-mp",
+  "exportedAt": 1798426452932,
+  "count": 1,
+  "data": {
+    "ledger:records:v1": [
+      {
+        "id": "r17984264527081",
+        "type": "expense",
+        "amount": 2550,
+        "categoryId": "exp_food",
+        "note": "午饭",
+        "date": "2026-12-28",
+        "account": "wechat",
+        "sourceId": "",
+        "createdAt": 1798426452708,
+        "updatedAt": 1798426452708
+      }
+    ],
+    "ledger:categories:v1": [
+      {
+        "id": "exp_food",
+        "type": "expense",
+        "name": "餐饮",
+        "icon": "🍜",
+        "color": "#A66959",
+        "sort": 1,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "exp_transport",
+        "type": "expense",
+        "name": "交通",
+        "icon": "🚌",
+        "color": "#4F7092",
+        "sort": 2,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "exp_shopping",
+        "type": "expense",
+        "name": "购物",
+        "icon": "🛍️",
+        "color": "#AD9567",
+        "sort": 3,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "exp_home",
+        "type": "expense",
+        "name": "居住",
+        "icon": "🏠",
+        "color": "#735298",
+        "sort": 4,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "exp_fun",
+        "type": "expense",
+        "name": "娱乐",
+        "icon": "🎮",
+        "color": "#A96078",
+        "sort": 5,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "exp_medical",
+        "type": "expense",
+        "name": "医疗",
+        "icon": "💊",
+        "color": "#4F8B92",
+        "sort": 6,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "exp_study",
+        "type": "expense",
+        "name": "学习",
+        "icon": "📚",
+        "color": "#60A978",
+        "sort": 7,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "exp_phone",
+        "type": "expense",
+        "name": "通讯",
+        "icon": "📱",
+        "color": "#69924F",
+        "sort": 8,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "exp_gift",
+        "type": "expense",
+        "name": "人情",
+        "icon": "🎁",
+        "color": "#B181A1",
+        "sort": 9,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "exp_other",
+        "type": "expense",
+        "name": "其他",
+        "icon": "📦",
+        "color": "#97989B",
+        "sort": 10,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "inc_salary",
+        "type": "income",
+        "name": "工资",
+        "icon": "💰",
+        "color": "#2E9E77",
+        "sort": 1,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "inc_parttime",
+        "type": "income",
+        "name": "兼职",
+        "icon": "💼",
+        "color": "#4F7092",
+        "sort": 2,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "inc_invest",
+        "type": "income",
+        "name": "理财",
+        "icon": "📈",
+        "color": "#AD9567",
+        "sort": 3,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "inc_redpack",
+        "type": "income",
+        "name": "红包",
+        "icon": "🧧",
+        "color": "#A96078",
+        "sort": 4,
+        "hidden": false,
+        "builtin": true
+      },
+      {
+        "id": "inc_other",
+        "type": "income",
+        "name": "其他",
+        "icon": "🪙",
+        "color": "#97989B",
+        "sort": 5,
+        "hidden": false,
+        "builtin": true
+      }
+    ],
+    "ledger:budget:v1": {
+      "total": 2000,
+      "categoryLimits": {},
+      "updatedAt": 1798426452833
+    },
+    "ledger:recurring:v1": null,
+    "ledger:goals:v1": null,
+    "ledger:draft:v1": null,
+    "ledger:account-baseline:v1": {
+      "wechat": {
+        "amount": 100000,
+        "at": 1798426452548
+      },
+      "cash": {
+        "amount": -2000,
+        "at": 1798426452750
+      }
+    },
+    "ledger:account-last:v1": null
+  }
+}

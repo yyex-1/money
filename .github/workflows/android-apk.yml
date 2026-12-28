@@ -48,12 +48,12 @@ jobs:
       - name: Prepare APK with checksum
         run: |
           mkdir -p artifacts
-          cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/jianji-round1.apk
-          sha256sum artifacts/jianji-round1.apk > artifacts/SHA256SUMS.txt
+          cp android/app/build/outputs/apk/debug/app-debug.apk artifacts/jianji-round2.apk
+          sha256sum artifacts/jianji-round2.apk > artifacts/SHA256SUMS.txt
           printf 'Commit: %s\nBuild: %s\nType: debug signed; coursework preview\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" > artifacts/BUILD.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: jianji-round1-apk
+          name: jianji-round2-apk
           path: artifacts/*
           retention-days: 30
           if-no-files-found: error
@@ -72,7 +72,7 @@ jobs:
           java-version: '21'
       - uses: actions/download-artifact@v4
         with:
-          name: jianji-round1-apk
+          name: jianji-round2-apk
           path: artifacts
       - name: Enable emulator acceleration
         run: |
