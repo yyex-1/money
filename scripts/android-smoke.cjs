@@ -46,7 +46,7 @@ async function connect() {
       return;
     } catch (error) {
       const pageLoaded = socket?.readyState===WebSocket.OPEN;
-      if (socket) socket.close();
+      if (socket && !pageLoaded) socket.close();
       // A loaded but broken page should fail immediately with evidence.
       if (pageLoaded || attempt===29) throw error;
       await pause(1000);
@@ -106,11 +106,15 @@ function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity
   console.log('Android APK smoke test passed');
 })().catch(async error=>{
   errors.push({message:error.message});console.error(error);
+  try {
+    const state = await evaluate(`({readyState:document.readyState,storageKind:window.LedgerStorageKind,startupError:window.LedgerStartupError,core:typeof window.LedgerCore,nativeStorage:typeof window.LedgerNativeStorage,status:document.querySelector('#status-message')?.textContent})`);
+    fs.writeFileSync(path.join(out,'startup-state.json'),JSON.stringify(state,null,2));
+  } catch(e) { errors.push({diagnostics:e.message}); }
   try{fs.writeFileSync(path.join(out,'failure-state.json'),JSON.stringify(await evaluate("({readyState:document.readyState,month:document.querySelector('#month-label')?.textContent,count:document.querySelector('#record-count')?.textContent,income:document.querySelector('#income-total')?.textContent,storageKind:window.LedgerStorageKind,records:window.wx?.getStorageSync('ledger:records:v1')})"),null,2));}catch{}
   try{screenshot('failure');}catch{}
   process.exitCode=1;
 }).finally(()=>{
-  try{fs.writeFileSync(path.join(out,'logcat.txt'),adb('logcat','-d','-t','1200'));}catch{}
+  try{fs.writeFileSync(path.join(out,'logcat.txt'),adb('logcat','-d','-s','Capacitor:V','Capacitor/Console:V','chromium:V','AndroidRuntime:V'));}catch{}
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({date:new Date().toISOString(),platform:'Android emulator API 35 x86_64',checks,errors},null,2));
   if(socket) socket.close();
 });

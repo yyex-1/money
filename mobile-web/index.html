@@ -91,6 +91,7 @@
     <button id="cancel-delete" class="secondary-button">保留账单</button>
   </dialog>
   <p id="status-message" role="status" aria-live="polite" hidden></p>
+  <script>window.addEventListener('error',function(event){window.LedgerStartupError=event.message;var el=document.getElementById('status-message');el.textContent='应用启动失败：'+event.message;el.hidden=false;});</script>
   <script src="capacitor.js"></script>
   <script src="core.bundle.js"></script>
   <script src="app.js"></script>
