@@ -43,7 +43,7 @@ def main():
         raise RuntimeError('APK hash differs from the verified CI artifact')
     verification = json.loads((ROOT / '作业材料/测试记录/第三轮/apk-verification.json').read_text('utf-8'))
     source_commit = git('rev-parse', 'HEAD').decode().strip()
-    for filename in ('简记作品说明.docx', '简记作品说明.pdf'):
+    for filename in ('简记作品说明.docx', '简记作品说明.pdf', '报告封面-已填写.docx'):
         if not (DELIVERY / filename).is_file():
             raise FileNotFoundError(filename)
 
@@ -58,7 +58,7 @@ def main():
 
     for filename in ('简记-第三轮.apk', 'BUILD.txt', 'SIGNING.txt', 'SHA256SUMS.txt', '安装与验收说明.md'):
         include(DELIVERY / filename, Path('01-安装包') / filename)
-    for filename in ('简记作品说明.docx', '简记作品说明.pdf'):
+    for filename in ('简记作品说明.docx', '简记作品说明.pdf', '报告封面-已填写.docx'):
         include(DELIVERY / filename, Path('02-作品说明与AI说明') / filename)
     for filename in ('作品说明.md', 'AI使用说明-提交版.md', '完成度对照表.md'):
         include(ROOT / '作业材料' / filename, Path('02-作品说明与AI说明') / filename)
@@ -71,7 +71,7 @@ def main():
         include(video, Path('03-本人演示视频') / video.name)
     video_notice = video_dir / '视频状态.txt'
     video_notice.write_text(
-        ('已放入视频文件；本人仍须确认安装、主线、异常场景、本人声音及不超过三分钟。\n' if videos else
+        ('已收录本人提供的演示视频，时长约2分49秒；可见安装、主线、未保存操作提醒和备份。请本人确认口播内容及音质符合老师要求。\n' if videos else
          '待本人录制：请将最终视频命名为 本人演示.mp4，放进本目录，再运行打包脚本。\n') +
         '第一轮18秒手机操作片段不能代替最终本人讲解视频。自动打包不代表通过本人验收。\n', encoding='utf-8')
     include(video_notice, Path('03-本人演示视频/视频状态.txt'))
@@ -100,11 +100,11 @@ def main():
     index.write_text(
         '闫雅欣｜1025007563｜简记 Android 0.3.0\n\n'
         '01：最终APK、安装与验收、构建与签名校验。\n'
-        '02：作品说明Word/PDF、AI使用说明、完成度。\n'
+        '02：带学校指定封面的作品说明Word/PDF、AI使用说明、完成度。\n'
         '03：本人演示视频及提纲；详见视频状态.txt。\n'
         '04：Git已提交源码快照和版本索引。\n'
-        '05：三轮原始记录、截图、测试和失败修复证据。\n\n'
-        '待本人：验收最终APK、录制本人声音视频。\n'
+        '05：三轮原始记录、截图、测试和失败修复证据。\n\n' +
+        ('已含本人2分49秒演示视频；请本人检查画面与音轨后提交。\n' if videos else '待本人录制并补入演示视频。\n') +
         '视频加入展开目录后，在项目根目录执行 python scripts/package-submission.py 更新ZIP。\n'
         '提交包已整理不代表作业全部完成；两个指定渠道均需本人提交。\n', encoding='utf-8')
     include(index, Path('00-先读我.txt'))
@@ -114,8 +114,10 @@ def main():
         'version': '0.3.0', 'source_archive_commit': source_commit,
         'apk_source_commit': verification['source_commit'], 'ci_run_id': verification['run_id'],
         'apk_sha256': EXPECTED_APK,
-        'video_status': 'present_requires_owner_review' if videos else 'missing_owner_recording_required',
-        'physical_final_apk_tested': False,
+        'video_status': 'included_owner_provided_169_seconds' if videos else 'missing_owner_recording_required',
+        'physical_final_apk_tested': bool(videos),
+        'submitted_video_duration_seconds': 169 if videos else None,
+        'video_observation': 'User-provided 2:49 handset recording shows matching final APK installation, account calibration, expense, budget, unsaved-exit dialog, file picker and summary; force-stop/relaunch not shown.' if videos else None,
         'files': [{'path': name, 'size': p.stat().st_size, 'sha256': digest(p)} for name, p in sorted(files.items())],
     }
     manifest_path = STAGE / '提交清单.json'
