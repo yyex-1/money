@@ -28,7 +28,9 @@ public class LedgerStoragePlugin extends Plugin {
         @JavascriptInterface
         public String getItem(String key) {
             requireLedgerKey(key);
-            return preferences.getString(key, null);
+            // Return explicit JSON null rather than Java null across WebView's
+            // JavaScript interface, whose null conversion can differ by engine.
+            return preferences.getString(key, "null");
         }
         @JavascriptInterface
         public boolean setItem(String key, String value) {

@@ -107,7 +107,7 @@ function launch() { adb('shell','am','start','-n','com.yyex.jianji/.MainActivity
 })().catch(async error=>{
   errors.push({message:error.message});console.error(error);
   try {
-    const state = await evaluate(`({readyState:document.readyState,storageKind:window.LedgerStorageKind,startupError:window.LedgerStartupError,core:typeof window.LedgerCore,nativeStorage:typeof window.LedgerNativeStorage,status:document.querySelector('#status-message')?.textContent})`);
+    const state = await evaluate(`({readyState:document.readyState,storageKind:window.LedgerStorageKind,startupError:window.LedgerStartupError,readError:window.LedgerReadError,core:typeof window.LedgerCore,nativeStorage:typeof window.LedgerNativeStorage,status:document.querySelector('#status-message')?.textContent})`);
     fs.writeFileSync(path.join(out,'startup-state.json'),JSON.stringify(state,null,2));
   } catch(e) { errors.push({diagnostics:e.message}); }
   try{fs.writeFileSync(path.join(out,'failure-state.json'),JSON.stringify(await evaluate("({readyState:document.readyState,month:document.querySelector('#month-label')?.textContent,count:document.querySelector('#record-count')?.textContent,income:document.querySelector('#income-total')?.textContent,storageKind:window.LedgerStorageKind,records:window.wx?.getStorageSync('ledger:records:v1')})"),null,2));}catch{}

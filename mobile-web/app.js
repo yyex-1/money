@@ -30,6 +30,8 @@
     const [recordResult, categoryResult] = await Promise.all([store.list(), categoryStore.list({ includeHidden: true })]);
     if (generation !== refreshGeneration) return false;
     if (recordResult.error || categoryResult.error) {
+      window.LedgerReadError = {records:recordResult.error,categories:categoryResult.error};
+      console.error('Ledger read failed', JSON.stringify(window.LedgerReadError));
       notify('账单读取失败，请检查本机存储后重试');
       return false;
     }
